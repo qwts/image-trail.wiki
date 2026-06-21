@@ -41,6 +41,9 @@ Repo handling:
 
 ## Later Batches
 
+- Batch 2 moved archived top-level milestone planning notes:
+  - `docs/milestone-user-stories.md` -> [Milestone User Story Plan](Milestone-User-Story-Plan)
+  - `docs/milestone-user-stories.updated.md` -> [Milestone User Story Plan Updated](Milestone-User-Story-Plan-Updated)
 - Evaluate whether `docs/brave-extension-port-plan.md` should move once its
   remaining architecture constraints are reflected in milestone/source docs.
 - Keep `docs/acceptance-tests/` in repo.

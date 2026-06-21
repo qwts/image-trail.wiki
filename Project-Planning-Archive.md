@@ -6,6 +6,8 @@ Long-lived planning records and historical planning drafts live here.
 
 - [Extension Port Use Cases](Extension-Port-Use-Cases)
 - [Milestone Zero Baseline Plan](Milestone-Zero-Baseline-Plan)
+- [Milestone User Story Plan](Milestone-User-Story-Plan)
+- [Milestone User Story Plan Updated](Milestone-User-Story-Plan-Updated)
 - [User Story Split Plan](User-Story-Split-Plan)
 
 ## Related Repo Docs
