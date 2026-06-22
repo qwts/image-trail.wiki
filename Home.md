@@ -5,6 +5,7 @@ with source code.
 
 ## Start Here
 
+- [Contributing](Contributing)
 - [Docs Migration Plan](Docs-Migration-Plan)
 - [Project Planning Archive](Project-Planning-Archive)
 - [Retrospectives And Debugging Notes](Retrospectives-and-Debugging-Notes)
