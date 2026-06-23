@@ -117,10 +117,11 @@ human contributors, plus these extra rules:
 
   The plan can be brief, but it must be specific enough that another developer
   can tell what files/behavior are likely to change before implementation
-  begins. If the issue looks too broad, split follow-up issues before coding and
-  name what remains in scope for the current branch. If the plan changes
-  materially during the work, update the issue with a follow-up comment before
-  continuing down the new path.
+  begins. If the issue looks too broad, agents may split it into two tracked
+  issues without asking first; document the split on the original issue and name
+  what remains in scope for the current branch. If the plan changes materially
+  during the work, update the issue with a follow-up comment before continuing
+  down the new path.
 
 - If work is abandoned before merge, release the claim with a comment, remove
   `[WIP]` or in-progress labels, and close/delete stale development branches
