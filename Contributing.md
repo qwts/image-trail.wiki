@@ -87,11 +87,19 @@ human contributors, plus these extra rules:
   first write. Check for active claim signals first: `[WIP]` in the title, an
   assignee, an in-progress/status label, an open linked PR, or a recent claim
   comment. Treat any active claim as a stop sign and ask before taking over.
-- If the issue is unclaimed, prefer assigning the active developer/agent when
-  possible. If assignment is unavailable or unclear, prefix the issue title with
-  `[WIP]` and add this claim comment before branch work begins. Create the
-  branch before posting the claim when practical, and record the exact branch
-  name on the issue so the active work is discoverable before a PR exists:
+- If the issue is unclaimed, create or link the working branch through GitHub's
+  Development sidebar before implementation. Prefer `gh issue develop` so the
+  issue shows the branch before a PR exists:
+
+  ```sh
+  gh issue develop <issue-number> --base codex/dev --name codex/<issue-number>-<short-slug> --checkout
+  ```
+
+  If the branch already exists, list the issue's linked branches with
+  `gh issue develop --list <issue-number>` and add a claim comment naming the
+  existing branch. Prefer assigning the active developer/agent when possible. If
+  assignment is unavailable or unclear, prefix the issue title with `[WIP]` and
+  add this claim comment before branch work begins:
 
   ```
   Claiming this for implementation.
@@ -101,8 +109,9 @@ human contributors, plus these extra rules:
   Expected PR: normal PR when local validation passes
   ```
 
-- If work is abandoned before merge, release the claim with a comment and remove
-  `[WIP]` or in-progress labels:
+- If work is abandoned before merge, release the claim with a comment, remove
+  `[WIP]` or in-progress labels, and close/delete stale development branches
+  where appropriate:
   ```
   Releasing this claim without a PR. No remaining branch work is active from me.
   ```
