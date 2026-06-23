@@ -106,8 +106,21 @@ human contributors, plus these extra rules:
 
   Branch: `codex/<branch-name>`
   Scope: <one sentence>
+  Plan:
+  - <implementation step 1>
+  - <implementation step 2>
+  - <validation/manual test focus>
+  Split risk: <none, or what may need separate issues/PRs>
+  Out of scope: <anything intentionally deferred>
   Expected PR: normal PR when local validation passes
   ```
+
+  The plan can be brief, but it must be specific enough that another developer
+  can tell what files/behavior are likely to change before implementation
+  begins. If the issue looks too broad, split follow-up issues before coding and
+  name what remains in scope for the current branch. If the plan changes
+  materially during the work, update the issue with a follow-up comment before
+  continuing down the new path.
 
 - If work is abandoned before merge, release the claim with a comment, remove
   `[WIP]` or in-progress labels, and close/delete stale development branches
