@@ -88,14 +88,17 @@ human contributors, plus these extra rules:
   assignee, an in-progress/status label, an open linked PR, or a recent claim
   comment. Treat any active claim as a stop sign and ask before taking over.
 - If the issue is unclaimed, create or link the working branch through GitHub's
-  Development sidebar before implementation. Prefer `gh issue develop` so the
-  issue shows the branch before a PR exists:
+  Development sidebar before implementation. This is required for GitHub's
+  issue/PR relationship and automatic close-out behavior; a text-only branch
+  comment is useful context, but it is not enough. Prefer `gh issue develop` so
+  the issue shows the branch before a PR exists:
 
   ```sh
   gh issue develop <issue-number> --base codex/dev --name codex/<issue-number>-<short-slug> --checkout
   ```
 
-  If the branch already exists, list the issue's linked branches with
+  If the branch already exists, link it from the issue's Development sidebar
+  before opening a PR, then list linked branches with
   `gh issue develop --list <issue-number>` and add a claim comment naming the
   existing branch. Prefer assigning the active developer/agent when possible. If
   assignment is unavailable or unclear, prefix the issue title with `[WIP]` and
@@ -134,10 +137,12 @@ human contributors, plus these extra rules:
   ```
   Releasing this claim after closing PR #<number>. No remaining branch work is active from me.
   ```
-- When a PR opens, link the issue with an explicit close/fix reference if the PR
-  is intended to complete it. The linked PR becomes the active claim signal until
-  merge or abandonment. After merge, verify the issue closed and remove any stale
-  `[WIP]` or in-progress markers.
+- When a PR opens, ensure the PR is linked in the issue's Development sidebar
+  and link the issue with an explicit close/fix reference if the PR is intended
+  to complete it. The Development relationship plus the close/fix reference is
+  what lets GitHub close the issue automatically on merge. The linked PR becomes
+  the active claim signal until merge or abandonment. After merge, verify the
+  issue closed and remove any stale `[WIP]` or in-progress markers.
 - If the branch name changes before a PR opens, update the issue claim comment
   or add a follow-up issue comment with the replacement branch name.
 - Do not merge unrelated user changes into the task. If the worktree is dirty,
