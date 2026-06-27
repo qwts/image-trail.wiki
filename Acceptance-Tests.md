@@ -16,6 +16,7 @@ Canonical manual acceptance scenarios for Image Trail. Repo files are pointer st
 | `docs/acceptance-tests/oversized-original-is-bounded.md` | [Oversized Original Is Bounded](Acceptance-Test-Oversized-Original-Is-Bounded) |
 | `docs/acceptance-tests/panel-layout-stability.md` | [Panel Layout Stability](Acceptance-Test-Panel-Layout-Stability) |
 | `docs/acceptance-tests/pcloud-api-spike.md` | [pCloud API Spike](Acceptance-Test-pCloud-API-Spike) |
+| `docs/acceptance-tests/pcloud-provider-boundary.md` | [pCloud Provider Boundary](Acceptance-Test-pCloud-Provider-Boundary) |
 | `docs/acceptance-tests/queue-recall-clear-delete.md` | [Queue And Recall Clear/Delete Semantics](Acceptance-Test-Queue-And-Recall-Clear-Delete-Semantics) |
 | `docs/acceptance-tests/recents-retention-settings.md` | [Recents Retention Settings](Acceptance-Test-Recents-Retention-Settings) |
 | `docs/acceptance-tests/row-list-visual-system.md` | [Row And List Visual System](Acceptance-Test-Row-And-List-Visual-System) |
