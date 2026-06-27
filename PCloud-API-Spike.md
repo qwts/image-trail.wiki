@@ -51,8 +51,8 @@ Two OAuth paths were tested:
 
 - Authorization code flow works end-to-end with localhost callback and local
   client-secret exchange.
-- Token/implicit flow began working after the redirect host was added in the
-  pCloud app settings.
+- Token/implicit flow works end-to-end after the redirect host is configured in
+  the pCloud app settings.
 
 Important caveat:
 
@@ -64,11 +64,11 @@ Important caveat:
 
 Product implication:
 
-- If token flow is reliable, a browser extension may be able to authenticate
-  without a backend.
-- If pCloud production apps require code flow, the extension must not embed the
-  client secret. Use a pCloud-approved extension-safe OAuth setup or a small
-  backend/token broker.
+- Token flow is the preferred production direction for a browser extension
+  because the extension should not embed a client secret.
+- Code flow is useful for local/server-side tests, but a production extension
+  should use a pCloud-approved extension-safe OAuth setup rather than shipping a
+  client secret.
 
 ## Successful Code-Flow Run
 
@@ -95,30 +95,39 @@ The code-flow run completed the full API round trip:
   `0647a3efd3d3e174472626dcc741403bba343071b0750ad916ea0710b0473681`.
 - Cleanup succeeded with `deletefile`.
 
-## Token-Flow Retry Run
+## Successful Token-Flow Run
 
-After the redirect host was configured, token flow authenticated and uploaded
-successfully, but did not complete the full round trip:
+After the redirect host was configured and the probe was hardened, token flow
+completed the full API round trip:
 
-- OAuth token flow callback succeeded on localhost.
-- Token flow authenticated against `api.pcloud.com`.
-- Folder create/reuse worked.
+- OAuth token-flow callback succeeded on localhost.
+- API host: `api.pcloud.com`.
+- `userinfo` authenticated successfully.
+- Account was premium.
+- Quota observed: `13194139533312` bytes.
+- Used quota observed: `1685485185054` bytes.
+- Root folder reused: `Image Trail API Spike` (`folderid=32051336548`).
+- Backup folder reused: `backups` (`folderid=32051336570`).
 - Uploaded generated artifact:
-  `image-trail-pcloud-spike-2026-06-24T14-01-30Z.image-trail-encrypted.json`.
-- Uploaded file ID: `89622824130`.
+  `image-trail-pcloud-spike-2026-06-27T01-43-28Z.image-trail-encrypted.json`.
+- Uploaded file ID: `89729479133`.
 - Uploaded size: `347` bytes.
-- `listfolder` did not show the just-uploaded artifact in that run.
-- The probe stopped before checksum/download/delete.
-- Manual cleanup was needed for `fileid=89622824130`.
+- `listfolder` showed the uploaded artifact.
+- `checksumfile` returned SHA-1 and MD5, but not SHA-256.
+- Download via `getfilelink` matched byte-for-byte.
+- Local SHA-256:
+  `e6d1525dba1c512b9d27d9a16a7260d07791953aa707e8996ffe070c34838305`.
+- Cleanup succeeded with `deletefile`.
 
-Follow-up interpretation:
+Earlier token-flow hiccup:
 
-- Token flow is no longer blocked at OAuth once redirect host configuration is
-  correct.
-- The list miss may be propagation delay, token-flow scope behavior, or an API
-  consistency edge.
-- The local probe was hardened after this run with list retries, string-normalized
-  file ID comparison, failure cleanup, and targeted cleanup mode.
+- A prior token-flow run on 2026-06-24 authenticated and uploaded file
+  `89622824130`, but `listfolder` did not show the just-uploaded artifact in that
+  run.
+- The probe was hardened afterward with list retries, string-normalized file ID
+  comparison, failure cleanup, and targeted cleanup mode.
+- The successful 2026-06-27 run suggests the earlier miss was transient or caused
+  by pre-hardening probe behavior, not a blocker for token-flow OAuth.
 
 ## Script Behavior
 
@@ -173,12 +182,12 @@ pCloud backup must not change these Image Trail rules:
 
 ## Next Steps
 
-1. Rerun token flow with the hardened probe to determine whether the previous
-   `listfolder` miss was transient.
-2. Clean up any retained test artifact by file ID if needed.
-3. Decide whether product implementation can use extension-only OAuth or needs a
-   backend/token broker.
-4. If proceeding, open a product implementation issue for a manual
-   `Back up to pCloud` / `Restore from pCloud` provider boundary.
+1. Clean up any retained test artifact by file ID if needed.
+2. Treat token/implicit OAuth as the preferred production direction unless pCloud
+   changes the app's allowed flow behavior.
+3. Open a product implementation issue for a manual `Back up to pCloud` /
+   `Restore from pCloud` provider boundary.
+4. During implementation, decide token storage, disconnect/revoke behavior,
+   backup naming, restore picker behavior, and local SHA-256 verification.
 5. Defer scheduled sync, retention policy, conflict resolution, and multi-provider
    design to separate issues.
