@@ -8,6 +8,7 @@ Long-lived planning records and historical planning drafts live here.
 - [Milestone Zero Baseline Plan](Milestone-Zero-Baseline-Plan)
 - [Milestone User Story Plan](Milestone-User-Story-Plan)
 - [Milestone User Story Plan Updated](Milestone-User-Story-Plan-Updated)
+- [pCloud API Spike](PCloud-API-Spike)
 - [User Story Split Plan](User-Story-Split-Plan)
 
 ## Related Repo Docs
