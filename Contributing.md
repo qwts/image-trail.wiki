@@ -75,6 +75,10 @@ engineers must keep PRs intentionally small:
   - fixed in code, with the commit/test named in a reply;
   - explicitly deferred to a linked issue, with why it is outside this PR;
   - intentionally rejected, with a short technical rationale.
+  After the response is posted, mark the review thread resolved in GitHub. If
+  no code action is needed, leave the rationale as a PR review-thread reply
+  before resolving it; do not leave the thread open, and do not resolve it
+  without a visible explanation.
 
 ## Agent operating rules
 
