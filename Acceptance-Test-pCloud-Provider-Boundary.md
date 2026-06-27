@@ -8,7 +8,11 @@ Issue: #199
 - Connect pCloud uses the browser extension OAuth token flow through `chrome.identity.launchWebAuthFlow`.
 - The pCloud OAuth access token is stored only in background-owned extension storage and is not returned to the content script or panel UI.
 - Only `api.pcloud.com` and `eapi.pcloud.com` are accepted as API hosts.
-- Back up now and Choose restore file intentionally surface next-slice messages until upload/list/download work lands.
+- Back up now creates a password-encrypted durable bookmarks/pins export and uploads it through the background pCloud provider.
+- The backup password is entered for that upload only and is not stored.
+- The background provider creates or reuses `/Image Trail/backups`, uploads with `nopartial=1` and `renameifexists=1`, waits for the uploaded file to appear in `listfolder`, downloads the uploaded bytes through `getfilelink`, and compares local SHA-256 before reporting success.
+- On verification failure, the background provider attempts to delete the unverified pCloud file and returns a cleanup warning with the file id if deletion fails.
+- Choose restore file intentionally surfaces a next-slice message until restore listing/import work lands.
 
 ## Manual Check
 
@@ -16,13 +20,18 @@ Issue: #199
 2. Expand Cloud backup and confirm pCloud starts disconnected.
 3. Click Connect pCloud and complete the pCloud authorization.
 4. Confirm the provider returns to connected state with the API host visible.
-5. Click Back up now and Choose restore file.
-   Expected: each button reports that the file-transfer step is a later implementation slice.
-6. Click Disconnect.
+5. Capture or pin at least one durable queue record.
+6. Enter a cloud backup password of at least 4 characters.
+7. Click Back up now.
+   Expected: the button enters a backing-up state, then reports an uploaded and verified pCloud file.
+8. Confirm the Cloud backup metadata shows filename, size, local SHA-256, API host, and `/Image Trail/backups`.
+9. Confirm pCloud contains the uploaded encrypted JSON file under `/Image Trail/backups`.
+10. Click Choose restore file.
+   Expected: the panel reports that restore selection is a later implementation slice.
+11. Click Disconnect.
    Expected: provider returns to disconnected state and no token is exposed in the panel state or message payloads.
 
 ## Follow-On Work
 
-- Upload encrypted export files to pCloud.
 - List and select restore candidates.
 - Add restore preview, duplicate detection, and backup history.
