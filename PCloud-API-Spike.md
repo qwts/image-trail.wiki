@@ -70,6 +70,16 @@ Product implication:
   should use a pCloud-approved extension-safe OAuth setup rather than shipping a
   client secret.
 
+Host-safety finding from the PR review:
+
+- Token-bearing API calls should be limited to pCloud's documented API hosts:
+  `api.pcloud.com` and `eapi.pcloud.com`.
+- Code-flow redirects can include a `hostname` parameter. The localhost helper
+  should carry that value into the token exchange unless the user explicitly
+  provides a safe pCloud API host.
+- Any value from `PCLOUD_API_HOST`, the OAuth redirect, or the token response
+  should be normalized and rejected if it is not one of the pCloud API hosts.
+
 ## Successful Code-Flow Run
 
 The code-flow run completed the full API round trip:
