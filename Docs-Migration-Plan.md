@@ -1,31 +1,58 @@
 # Docs Migration Plan
 
-Tracking issue: [#71](https://github.com/qwtm/image-trail/issues/71)
+Tracking issues:
+
+- [#71](https://github.com/qwtm/image-trail/issues/71): original long-lived docs migration
+- [#213](https://github.com/qwtm/image-trail/issues/213): strict repo-docs-as-pointers migration
 
 ## Goal
 
-Move long-lived planning, operating procedures, retrospectives, and narrative
-project documentation into this wiki while keeping source-adjacent documentation
-versioned in the repository.
+Make Image Trail documentation wiki-first.
+
+Repository markdown documentation should be a short pointer to a canonical wiki
+page, not the long-form source of truth. The only standing repo exceptions are:
+
+- `AGENTS.md`, because agent instructions need a compact repo-local orientation
+  layer;
+- `CONTRIBUTING.md`, as a GitHub-discoverable pointer to this wiki guide;
+- root `README.md`, as a compact project entrypoint and wiki pointer.
 
 ## Repo Docs Policy
 
-Keep these in the repo:
+Keep canonical documentation in the wiki:
 
-- Architecture contracts
-- Acceptance tests
-- Milestone and user-story criteria until milestone tracking is redesigned
-- Migration, schema, and storage notes that must change with code
+- acceptance tests;
+- ADRs;
+- milestone and user-story criteria;
+- migration, schema, and storage notes;
+- planning archives;
+- operating procedures;
+- retrospectives and debugging notes.
 
-Move these to the wiki:
+Keep repository paths as pointer stubs where they may already be linked from
+issues, PRs, comments, or external notes. Update the linked wiki page, not the
+stub.
 
-- Retrospectives
-- Debugging notes
-- Manual testing narratives
-- Planning archives
-- Operating procedures
+## Batch 2
 
-## Batch 1
+Moved all existing repository markdown documentation into wiki pages and
+replaced repo files with pointer stubs. The canonical mapping is:
+
+- [Repo Documentation Pointer Map](Repo-Documentation-Pointer-Map)
+
+This batch includes:
+
+- `docs/*.md`
+- `docs/acceptance-tests/*.md`
+- `docs/adr/*.md`
+- `docs/user-stories/*.md`
+- `deprecated/bookmarklet/**/*.md`
+
+The migration also updates agent workflow guidance so issue and review feedback
+gets answered directly instead of being fixed only in code or summarized only in
+chat.
+
+## Batch 1 Archive
 
 Moved to wiki:
 
@@ -39,14 +66,8 @@ Repo handling:
 - Keep pointer stubs for likely linked notes.
 - Delete archived plan files after copying them to the wiki.
 
-## Later Batches
+## Prior Later-Batch Notes
 
 - Batch 2 moved archived top-level milestone planning notes:
   - `docs/milestone-user-stories.md` -> [Milestone User Story Plan](Milestone-User-Story-Plan)
   - `docs/milestone-user-stories.updated.md` -> [Milestone User Story Plan Updated](Milestone-User-Story-Plan-Updated)
-- Evaluate whether `docs/brave-extension-port-plan.md` should move once its
-  remaining architecture constraints are reflected in milestone/source docs.
-- Keep `docs/acceptance-tests/` in repo.
-- Keep `docs/user-stories/` and `docs/milestones.md` in repo until milestone
-  tracking has a separate migration plan.
-- Review schema/storage drafts individually before moving them.

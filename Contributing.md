@@ -4,16 +4,16 @@ This wiki page is the canonical contributor and agent workflow guide. Read it
 before starting tracked work, and update this wiki page when workflow,
 documentation, issue-claim, branch, PR, or validation rules change.
 
-Image Trail is built in small, milestone-scoped slices (see `docs/milestones.md` and
-`docs/user-stories/`). Long-lived project notes live in the
-[GitHub wiki](https://github.com/qwtm/image-trail/wiki). This document codifies the
-rules that recent PRs (#15–#19) have repeatedly needed in review, so they're
-enforced _before_ a PR is opened instead of caught after the fact.
+Image Trail is built in small, milestone-scoped slices. The canonical milestone,
+user-story, acceptance-test, ADR, and project notes live in the
+[GitHub wiki](https://github.com/qwtm/image-trail/wiki). Repository markdown docs
+are pointer stubs unless they are `AGENTS.md`, `CONTRIBUTING.md`, or root
+`README.md`.
 
 ## Before you open a PR
 
-1. **Read the relevant user story** in `docs/user-stories/` and the matching milestone
-   section in `docs/milestones.md`. Scope your change to that milestone's deliverables
+1. **Read the relevant user story** and matching milestone page in the wiki.
+   Scope your change to that milestone's deliverables
    and exit criteria — do not pull forward work from a later milestone unless the
    exit criteria explicitly require it.
 2. **Don't reopen unresolved review feedback under a new PR.** Several PRs in this
@@ -36,12 +36,13 @@ enforced _before_ a PR is opened instead of caught after the fact.
    the repo has a single `npm run ci` wrapper.
 4. **Review documentation before merge.** If the PR changes behavior,
    architecture, storage, security boundaries, automation checks, or CI
-   expectations, update the relevant repo doc, user story, acceptance test, or
-   ADR in the same PR. If no doc update is needed, say why in the PR description.
+   expectations, update the relevant wiki page in the same PR workflow. If a repo
+   pointer exists, leave it as a stub and update the linked wiki page. If no doc
+   update is needed, say why in the PR description.
 5. **Capture development decisions as durable rules.** When implementation work
    clarifies product behavior, data flow, security/storage constraints, UI
    invariants, or edge-case handling, write those decisions into the relevant
-   repo doc before opening the PR. Scope the note to the area actually touched:
+   wiki page before opening the PR. Scope the note to the area actually touched:
    UI work should capture UI behavior, service-worker work should capture image
    loading flow, DB/crypto work should capture storage and encryption
    invariants, and cross-cutting work should document each affected boundary.
@@ -77,8 +78,8 @@ engineers must keep PRs intentionally small:
   - intentionally rejected, with a short technical rationale.
   After the response is posted, mark the review thread resolved in GitHub. If
   no code action is needed, leave the rationale as a PR review-thread reply
-  before resolving it; do not leave the thread open, and do not resolve it
-  without a visible explanation.
+  before resolving it. Do not leave the user guessing from chat summaries, and
+  do not resolve feedback without a visible explanation on the feedback itself.
 
 ## Agent operating rules
 
@@ -162,6 +163,31 @@ human contributors, plus these extra rules:
   what remains.
 - Create tracking issues for legitimate follow-ups that are not fixed in the PR.
   Do not leave "we should later" only in chat.
+- When an agent repeats or discovers a local pitfall, record the lesson in the
+  issue, PR, or relevant wiki guidance. Fixes and lessons should not live only in
+  chat.
+
+## Documentation policy
+
+- Canonical documentation lives in the wiki.
+- Repository markdown files are pointer stubs unless they are `AGENTS.md`,
+  `CONTRIBUTING.md`, or root `README.md`.
+- Preserve existing repo paths as stubs when issues, PRs, or comments may link to
+  them.
+- Update the wiki page linked from a stub, not the stub itself.
+- Use [Repo Documentation Pointer Map](Repo-Documentation-Pointer-Map) when
+  looking for the canonical page behind a repo path.
+
+## Local environment notes
+
+- Storybook should be run with the repository's expected Node/npm environment and
+  the plain command `npm run storybook`.
+- If Storybook, browser probes, or dev-server checks fail in an agent sandbox,
+  report the exact command and failure. Do not infer visual state from a failed
+  sandbox run.
+- Known Storybook traps should be added to
+  [Agent Feedback And Environment Notes](Agent-Feedback-And-Environment-Notes)
+  so future agents do not repeat them.
 
 ## Branching and PR hygiene
 

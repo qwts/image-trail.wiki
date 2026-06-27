@@ -1,24 +1,28 @@
 # Image Trail Wiki
 
-This wiki holds long-lived project documentation that does not need to version
-with source code.
+This wiki holds Image Trail's canonical documentation. Repository markdown docs
+are pointer stubs unless they are compact agent instructions or entrypoints.
 
 ## Start Here
 
 - [Contributing](Contributing)
 - [Docs Migration Plan](Docs-Migration-Plan)
+- [Repo Documentation Pointer Map](Repo-Documentation-Pointer-Map)
+- [Agent Feedback And Environment Notes](Agent-Feedback-And-Environment-Notes)
 - [Project Planning Archive](Project-Planning-Archive)
 - [Retrospectives And Debugging Notes](Retrospectives-and-Debugging-Notes)
 
-## Repo Docs That Stay With Code
+## Canonical Repo Documentation Groups
 
-Source-adjacent docs remain in the repository:
+- [Acceptance Tests](Acceptance-Tests)
+- [User Stories](User-Stories)
+- [Architecture Decision Records](Architecture-Decision-Records)
+- [Deprecated Bookmarklet](Deprecated-Bookmarklet)
+- [Extension Build Milestones](Extension-Build-Milestones)
 
-- Acceptance tests: `docs/acceptance-tests/`
-- Milestone criteria: `docs/milestones.md`
-- User stories: `docs/user-stories/`
-- Architecture, schema, and storage drafts that constrain implementation
+Repo paths are retained as pointer stubs so existing issue, PR, and comment
+links continue to work.
 
 ## Current Migration Issue
 
-- [Issue #71: Migrate long-lived project docs from repo docs to GitHub wiki](https://github.com/qwtm/image-trail/issues/71)
+- [Issue #213: Migrate repo docs to wiki pointers and tighten agent feedback workflow](https://github.com/qwtm/image-trail/issues/213)
