@@ -180,7 +180,7 @@ Failed/remote-only: 37 records
 - Content-script UI can be affected by hostile or unusual page CSS unless the panel uses strong style isolation.
 - Shadow DOM would improve UI isolation but can complicate event handling and styling. Plain DOM is simpler for the first pass.
 - Brave-specific protections may need manual verification beyond Chromium.
-- Importing old plaintext bookmarklet data into encrypted storage requires a migration path and a clear one-time trust boundary.
+- Old plaintext localStorage migration is retired from the current UI; encrypted extension export/import is the supported portability path.
 - Password wrapping without external libraries likely means PBKDF2 via WebCrypto. That is acceptable for a browser-native first pass but should be parameterized for future upgrades.
 
 ## Proposed Implementation Phases
@@ -234,7 +234,7 @@ Failed/remote-only: 37 records
 - Support optional encrypted-history keywording; do not expose broad plaintext domain/path indexes by default.
 - Add visible lists, load item, remove item, favorite current URL, and basic dedupe.
 - Add encrypted thumbnails only after the core record flow is stable.
-- Add migration/import from old plaintext bookmarklet JSON as an explicit user action.
+- Add encrypted extension export/import as the supported data-portability path.
 
 ### Phase 5: DOM Reactivity And Page Augmentation
 

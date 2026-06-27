@@ -186,7 +186,6 @@ Deliverables:
 
 - Recall/decrypt flow that brings selected encrypted records into the active history view.
 - Optional encrypted-history keywording without broad plaintext domain/path indexes by default.
-- Explicit import of old plaintext bookmarklet history/favorites JSON.
 - Encrypted history/bookmark export and import.
 - Key export/import with password wrapping.
 - Manual symmetric-password export/import mode.
@@ -194,7 +193,6 @@ Deliverables:
 
 Exit criteria:
 
-- Old bookmarklet JSON is imported only through an explicit user action.
 - Exported encrypted data can be imported with the correct password.
 - Import failures leave existing local records intact.
 - Encrypted downloads have enough header metadata to be imported or opened later.

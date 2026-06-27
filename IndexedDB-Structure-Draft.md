@@ -202,7 +202,7 @@ Privacy rule:
 
 ## `bookmarks`
 
-Stores durable pin/bookmark queue rows. New extension code should use `bookmarks`; legacy import/export can map bookmarklet `favorites`.
+Stores durable pin/bookmark queue rows. New extension code should use `bookmarks`; bookmarklet `favorites` is historical naming context only.
 
 Current implementation note:
 

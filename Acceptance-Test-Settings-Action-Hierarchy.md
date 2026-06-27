@@ -17,11 +17,10 @@ Purpose: verify that Settings utility actions are grouped by workflow and that r
 2. In `Image utilities`, verify image file import actions are grouped separately from selection/download export actions.
 3. In `Import / Export`, verify record export actions are grouped separately from URL review status clear actions.
 4. Verify URL review status clear buttons still show explicit scopes: current site, current page, selected URL, and all review status.
-5. Verify `Import / Export` does not show old bookmarklet import as a normal record import action.
-6. Expand `Advanced import` and verify legacy bookmarklet JSON import remains available only as a deliberate migration action.
-7. In `Encrypted originals`, verify key backup actions, maintenance actions, and key removal actions are visually distinct when available.
-8. Click `Clear key` once and verify it requires a second confirmation click before dispatching the destructive clear action.
-9. Exercise one routine export/import action and one clear action in a test profile; verify the same status messages and data behavior as before.
+5. Verify `Import / Export` does not show retired legacy migration controls as a normal record action or advanced action.
+6. In `Encrypted originals`, verify key backup actions, maintenance actions, and key removal actions are visually distinct when available.
+7. Click `Clear key` once and verify it requires a second confirmation click before dispatching the destructive clear action.
+8. Exercise one routine export/import action and one clear action in a test profile; verify the same status messages and data behavior as before.
 
 ## Expected Result
 

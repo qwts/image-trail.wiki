@@ -136,7 +136,7 @@ This checklist is derived from `docs/bookmarklet-behavior-map.md`. Items are gro
 - [ ] `getVisibleHistoryEntries` returns at most 30 items for session display.
 - [ ] `updateHistoryForUrl` patches a history entry in place without reordering.
 - [ ] `addFavorite` (renamed `addBookmark` in extension) deduplicates by URL and prepends.
-- [ ] The bookmarklet's `favorites` key is accepted as an import source; extension writes to `bookmarks`.
+- [ ] Extension code writes durable queue records to `bookmarks`; the old `favorites` naming remains historical context only.
 - [ ] Download records are checked for both URL match and fingerprint match before a download is allowed.
 - [ ] `downloadedAt` is set on the history entry only after a successful blob download, not on a canvas fallback.
 - [ ] Thumbnails are generated from the currently loaded image when available; blob fetch fallback otherwise.
@@ -186,7 +186,7 @@ These are acknowledged areas that the first vertical slice does not cover. Each 
 | ------------------------------------- | ------------------------- |
 | Stored original image bytes           | M06                       |
 | Cross-origin host permission requests | M06                       |
-| Import bookmarklet localStorage data  | M07 (import UI)           |
+| Legacy localStorage data              | Not supported in current UI |
 | Export encrypted archive              | M07                       |
 | History recall / search               | M07                       |
 | Slideshow and 404 auto-advance        | M08                       |
@@ -194,7 +194,7 @@ These are acknowledged areas that the first vertical slice does not cover. Each 
 | LLM metadata fetch                    | M09                       |
 | Encrypted metadata cache              | M09                       |
 | React/Vite decision                   | M10                       |
-| Automatic bookmarklet data migration  | Not in scope; import-only |
+| Automatic bookmarklet data migration  | Not in scope              |
 | WebAuthn key wrapping                 | Placeholder; post-M11     |
 
 ---

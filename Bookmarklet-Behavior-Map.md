@@ -235,9 +235,9 @@ Source of truth: `deprecated/bookmarklet/image-url-token-editor.bookmarklet.src/
 - The 30-item visible cap may grow; the bookmarklet cap of 30 is a UI rendering limit, not a storage limit.
 - History ordering remains newest first.
 
-#### Import compatibility note
+#### Historical ordering note
 
-The bookmarklet import handler uses `push` (not `unshift`), so imported entries land at the tail of the array. The extension import must handle this ordering correctly when migrating or importing legacy data.
+The bookmarklet stored entries in append order. Current extension UI no longer exposes legacy migration controls; this note remains only as behavior-history context.
 
 #### Known deferrals
 
@@ -639,5 +639,5 @@ The following behaviors from the bookmarklet exist but are intentionally deferre
 | Bulk history download                                 | Deferred to after M05 download records exist                         |
 | Metafield split                                       | Deferred to after M03 URL navigation is stable                       |
 | React/Vite UI framework                               | Decision gate at M10; plain DOM first                                |
-| Automatic migration of existing localStorage data     | No migration in the first slice; import from bookmarklet export only |
+| Automatic migration of existing localStorage data     | Not in scope |
 | WebAuthn key wrapping                                 | Placeholder only; deferred past M11                                  |

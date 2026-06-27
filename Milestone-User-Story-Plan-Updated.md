@@ -281,7 +281,7 @@ As a user, I want recent image activity and bookmarks to survive normal browsing
 - Preserve display fields: URL, title, label, thumbnail reference when available, timestamp, and downloaded/captured metadata placeholders.
 - Add bounded visible history behavior.
 - Add delete/remove actions and session undo for accidental UI actions.
-- Keep favorites naming compatibility for imported bookmarklet data while using `bookmarks` in new code.
+- Use `bookmarks` in new code; `favorites` remains historical bookmarklet terminology only.
 
 ### Out Of Scope
 
@@ -379,13 +379,13 @@ These can be added if the existing repository names become too ambiguous:
 **Order:** 7
 **Type:** Data portability
 
-As a user, I want to recover older encrypted records and move data between installs without exposing plaintext. This milestone adds recall/decrypt flows, explicit bookmarklet JSON import, encrypted import/export, password wrapping, key import/export, and encrypted download envelopes.
+As a user, I want to recover older encrypted records and move data between installs without exposing plaintext. This milestone adds recall/decrypt flows, encrypted import/export, password wrapping, key import/export, and encrypted download envelopes.
 
 ### Scope
 
 - Add recall/decrypt flow for older encrypted history/bookmark records.
 - Allow selected encrypted records to be brought into the visible runtime history view.
-- Import old bookmarklet JSON as an explicit user action.
+- Keep retired legacy migration controls out of the current UI; use encrypted extension import/export for portability.
 - Export/import encrypted history and bookmarks.
 - Add key export/import with password wrapping.
 - Add manually password-protected export/import mode for selected payloads or groups.
@@ -402,7 +402,7 @@ As a user, I want to recover older encrypted records and move data between insta
 ### Exit Criteria
 
 - User can recall selected encrypted records into the visible session view.
-- Bookmarklet JSON import works only through an explicit trust-boundary action.
+- Encrypted extension import/export works through explicit user actions and fails closed.
 - Encrypted export can be imported into a clean install with the correct password/key material.
 - Failed import/export operations fail closed and surface useful recovery status.
 - Encrypted download files have enough header metadata to identify format, algorithm, salt, IV, wrapping mode, and key reference.

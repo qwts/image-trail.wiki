@@ -46,7 +46,7 @@ As a user, I want cross-origin image capture failures to be understandable and r
 
 Order: 7
 
-As a user, I want to recover older encrypted records and move data between installs without exposing plaintext. This milestone adds recall/decrypt flows, bookmarklet JSON import, encrypted import/export, key wrapping, and encrypted download envelopes.
+As a user, I want to recover older encrypted records and move data between installs without exposing plaintext. This milestone adds recall/decrypt flows, encrypted import/export, key wrapping, and encrypted download envelopes.
 
 ## M08: Automation And Keyboard Controls
 

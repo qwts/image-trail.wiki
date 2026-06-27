@@ -26,7 +26,7 @@ This milestone ports runtime history and favorites/bookmarks into the extension 
 - Preserve display fields: URL, title, label, thumbnail reference when available, timestamp, and downloaded/captured metadata placeholders.
 - Add bounded visible history behavior.
 - Add delete/remove actions and session undo for accidental UI actions.
-- Keep favorites naming compatibility for imported bookmarklet data while using `bookmarks` in new code.
+- Use `bookmarks` in new code; `favorites` remains historical bookmarklet terminology only.
 
 ## Out Of Scope
 

@@ -395,7 +395,7 @@ The build output should stay reviewable and avoid bundling unnecessary dependenc
 
 ## Naming Notes
 
-- Use `bookmarks` in new extension code even if the bookmarklet called them `favorites`; preserve `favorites` only when importing old data or matching old UI labels.
+- Use `bookmarks` in new extension code even if the bookmarklet called them `favorites`; keep `favorites` only as historical terminology when comparing old behavior.
 - Use `history` for durable encrypted records and `runtimeHistory` for the active session-visible list.
 - Use `targetImage` for the page image being controlled.
 - Use `fieldPattern` for domain/folder-specific split rules.
