@@ -13,6 +13,8 @@ Purpose: verify that parsed-field navigation can optionally warm nearby image UR
 - When enabled with ahead/behind value `1`, a successful parsed-field projection from image `10` warms image `9` and image `11` when those URLs can be produced from the included parsed field.
 - Speculative preload results are in memory only and must not create Recents, URL review status records, parsed-field restore records, selected-target changes, panel messages, pins, bookmarks, Recall entries, downloads, or captured originals.
 - Failed or stale speculative preloads are silent and do not replace the active projection session.
+- Image request policy is intent-based. Speculative parsed-field probes use bounded HEAD-style existence checks first, while explicit URL editor, Recent, bookmark, pin, and capture loads use materializing GET-style requests and are not blocked by speculative failure cache entries.
+- Speculative request cache entries are scoped to the current parsed-field navigation context, including base URL, included field ids, split specs, digit-width specs, selected target identity, direction, and run id. Results from stale contexts must not update the current buffer, visible URL/editor state, Recents, URL review status, selected target state, or parsed-field restore state.
 - Rapid direction changes start a newer preload batch and do not create unbounded requests.
 - In-radius preload candidates run as parallel background work under the request caps; one slow or failed neighbor must not prevent later neighbors in the same batch from starting.
 - Preload batches start nearest neighbors first and keep filling the configured ahead/behind buffer with non-failed loaded or loading URLs. Known failed URLs do not count as filled buffer slots, and failed speculative requests must immediately refill from farther candidates in the same direction.
@@ -44,11 +46,15 @@ Purpose: verify that parsed-field navigation can optionally warm nearby image UR
 13. Expected: requested movements are applied in order from the latest successful parsed-field state; stale speculative loads do not update Recents, URL review status, selected target state, parsed-field restore state, or panel messages.
 14. Navigate near missing images in either direction.
 15. Expected: failed active and speculative neighbors are remembered only in memory and do not update Recents, selected target state, or panel messages from speculative work. Later neighbors should still be able to warm until the configured ahead/behind buffer has that many non-failed loaded or loading URLs.
-16. If several consecutive neighbors are known failed and a later in-radius neighbor is not known failed, press Previous/Next toward the failed range.
-17. Expected: active navigation skips the known failed range and tries the later in-radius neighbor.
-18. Set cache to `0`, navigate through a few warmed or failed neighbors, then navigate back through the same range.
-19. Expected: warmed successes and known failures are retained for the page session without oldest-entry eviction.
-20. Click Preload more repeatedly with Ahead/behind set to `5`.
-21. Expected: each click adds up to five more preload attempts ahead and five more behind from farther candidates, skipping entries already loaded, loading, or failed.
-22. Disable neighbor preloading.
-23. Expected: in-memory preload cache is cleared, no further speculative neighbor loads are started, and normal active navigation still works.
+16. Load a Recent, bookmark, pin, or URL editor value for a URL that previously failed speculative parsed-field probing.
+17. Expected: the explicit user load still starts a materializing image request and is not poisoned by the speculative failure result.
+18. Apply or clear a split pattern or digit-width setting while speculative neighbor work is in flight.
+19. Expected: stale speculative completions from the old parsed-field context are ignored and do not alter the visible URL/editor state or current navigation buffer.
+20. If several consecutive neighbors are known failed and a later in-radius neighbor is not known failed, press Previous/Next toward the failed range.
+21. Expected: active navigation skips the known failed range and tries the later in-radius neighbor.
+22. Set cache to `0`, navigate through a few warmed or failed neighbors, then navigate back through the same range.
+23. Expected: warmed successes and known failures are retained for the page session without oldest-entry eviction.
+24. Click Preload more repeatedly with Ahead/behind set to `5`.
+25. Expected: each click adds up to five more preload attempts ahead and five more behind from farther candidates, skipping entries already loaded, loading, or failed.
+26. Disable neighbor preloading.
+27. Expected: in-memory preload cache is cleared, no further speculative neighbor loads are started, and normal active navigation still works.
