@@ -38,14 +38,28 @@ treated as optional cleanup after approval.
 
 ## Automation Check Use Cases
 
-| Check                  | Protected use case                                                                         | Documentation update trigger                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| `npm run format:check` | Prevent formatting-only churn and unreviewable diffs.                                      | Formatter rules or generated-file expectations change.                            |
-| `npm run lint`         | Catch unsafe TypeScript, unused code, and policy drift before review.                      | Lint rules, allowed exceptions, or module-boundary conventions change.            |
-| `npm test`             | Protect parser, crypto, storage, UI state, request governance, and import/export behavior. | Test coverage expectations or regression fixtures change.                         |
-| `npm run build`        | Verify the extension can compile and package source assets.                                | Build pipeline, module format, manifest handling, or asset-copy behavior changes. |
-| CodeQL                 | Catch security and dependency-analysis findings before merge.                              | Security posture, ignored findings, or required query coverage changes.           |
-| CODEOWNERS review      | Keep governance files and broad repo changes under owner review.                           | Ownership rules, protected branches, or required reviewer policy changes.         |
+| Check                  | Protected use case                                                                                       | Documentation update trigger                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `npm run format:check` | Prevent formatting-only churn and unreviewable diffs.                                                    | Formatter rules or generated-file expectations change.                            |
+| `npm run lint`         | Catch unsafe TypeScript, unused code, and policy drift before review.                                    | Lint rules, allowed exceptions, or module-boundary conventions change.            |
+| `npm test`             | Protect parser, crypto, storage, UI state, request governance, and import/export behavior.               | Test coverage expectations or regression fixtures change.                         |
+| `npm run build`        | Verify the extension can compile and package source assets.                                              | Build pipeline, module format, manifest handling, or asset-copy behavior changes. |
+| `npm run test:e2e`     | Protect the browser-extension smoke harness and keep manual acceptance coverage mapped to owned checks. | Playwright specs, E2E fixtures, CI browser setup, or coverage-map entries change. |
+| CodeQL                 | Catch security and dependency-analysis findings before merge.                                            | Security posture, ignored findings, or required query coverage changes.           |
+| CODEOWNERS review      | Keep governance files and broad repo changes under owner review.                                         | Ownership rules, protected branches, or required reviewer policy changes.         |
+
+## Playwright E2E Gate
+
+Playwright E2E is a maintained merge gate for the extension harness. CI installs the Chromium browser
+only for the post-build browser-test phase, then runs `npm run test:e2e` before Storybook interaction
+tests. The default `npm test` command remains unit/DOM focused and must not absorb Playwright unless a
+future issue explicitly changes the local default.
+
+The E2E gate includes `tests/e2e/coverage-map.json`, validated by
+`scripts/check-e2e-coverage-map.mjs`. The map links canonical manual acceptance flows to one or more
+owned coverage sources: Playwright E2E, Storybook, unit/DOM tests, intentional manual coverage, or a
+deferred linked issue. Deleting a Playwright spec or referencing a missing repo path must fail
+`npm run test:e2e` until the map is updated.
 
 ## Issue Close-Out Automation
 
