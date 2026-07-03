@@ -8,7 +8,7 @@ This note summarizes the image bookmark/preview regressions fixed on June 20, 20
 ## Pull Request
 
 - Draft PR: https://github.com/qwtm/image-trail/pull/68
-- Base branch: `codex/dev`
+- Base branch: `codex/dev` (historical; development is now trunk-based on `main`)
 - Head branch: `codex/fix-m09-prereqs`
 
 ## Problems Fixed

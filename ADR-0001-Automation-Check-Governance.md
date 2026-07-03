@@ -63,13 +63,12 @@ deferred linked issue. Deleting a Playwright spec or referencing a missing repo 
 
 ## Issue Close-Out Automation
 
-GitHub only auto-closes issues from closing keywords when a PR lands on the
-repository default branch. Image Trail's active integration branch is
-`codex/dev`, so PRs that correctly include `Closes #<issue>` can still leave
-issues open after merge.
+Development is trunk-based on `main`, which is also the repository default
+branch. GitHub auto-closes issues from standard closing keywords when a PR
+merges into `main`.
 
-The `Close linked issues` workflow treats merged PRs into `codex/dev` as issue
-close-out events for this repository. It parses the merged PR body for standard
+The `Close linked issues` workflow still runs on merged PRs into `main` as
+explicit close-out automation. It parses the merged PR body for standard
 closing keywords, closes same-repo referenced issues, comments with the merged
 PR number and target branch, and removes stale leading `[WIP]` issue-title
 markers. PR authors must keep explicit closing keywords in PR bodies because
@@ -87,6 +86,5 @@ the workflow uses them as the source of truth.
 ## Follow-Up Decisions To Track
 
 - Whether to add a single `npm run ci` command that mirrors GitHub Actions.
-- Whether branch protection should require CODEOWNERS review on `main`,
-  `codex/dev`, or both.
+- Whether branch protection should require CODEOWNERS review on `main`.
 - Whether future automation checks need their own ADRs or can extend this record.
