@@ -150,8 +150,20 @@ human contributors, plus these extra rules:
   explicit close/fix reference such as `Closes #123` in the PR body when the PR
   is intended to complete the issue. The linked PR plus the close/fix reference
   is what lets GitHub close the issue automatically on merge. The linked PR
-  becomes the active claim signal until merge or abandonment. After merge,
-  verify the issue closed and remove any stale `[WIP]` or in-progress markers.
+  becomes the active claim signal until merge or abandonment.
+- After merge, verify the issue closed and remove any stale `[WIP]` or
+  in-progress markers.
+- When a PR merges or work is abandoned and no local follow-up remains, clean up
+  the task worktree from the **main checkout** so worktrees are not left
+  registered indefinitely:
+  1. If the worktree directory still exists, remove it with
+     `git worktree remove <path>` (add `--force` only when the work is truly done
+     and local changes can be discarded).
+  2. Run `git worktree prune` to drop stale worktree metadata for directories
+     already deleted out of band.
+  Agents often work in isolated paths such as Codex worktrees under
+  `~/.codex/worktrees/`; treat those the same way. Run both steps from the
+  repository that owns the worktree list, not from inside the task worktree.
 - If the branch name changes before a PR opens, update the issue claim comment
   or add a follow-up issue comment with the replacement branch name.
 - Do not merge unrelated user changes into the task. If the worktree is dirty,
