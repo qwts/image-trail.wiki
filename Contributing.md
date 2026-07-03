@@ -86,8 +86,9 @@ engineers must keep PRs intentionally small:
 Automated coding agents working in this repository must follow the same hygiene as
 human contributors, plus these extra rules:
 
-- Start from a clean branch off the intended base branch unless the user explicitly
-  asks to continue an existing branch.
+- Start from a clean branch off `main` unless the user explicitly asks to continue
+  an existing branch. Development is trunk-based: there is no separate integration
+  branch.
 - Before starting implementation from a GitHub issue, claim the issue as the
   first write. Check for active claim signals first: `[WIP]` in the title, an
   assignee, an in-progress/status label, an open linked PR, or a recent claim
@@ -100,7 +101,7 @@ human contributors, plus these extra rules:
   the issue shows the branch before a PR exists:
 
   ```sh
-  gh issue develop <issue-number> --base codex/dev --name codex/<issue-number>-<short-slug> --checkout
+  gh issue develop <issue-number> --base main --name <issue-number>-<short-slug> --checkout
   ```
 
   If the branch already exists, link it from the issue's Development sidebar
@@ -113,7 +114,7 @@ human contributors, plus these extra rules:
   ```
   Claiming this for implementation.
 
-  Branch: `codex/<branch-name>`
+  Branch: `<issue-number>-<short-slug>`
   Scope: <one sentence>
   Plan:
   - <implementation step 1>
@@ -206,10 +207,9 @@ human contributors, plus these extra rules:
 - One PR = one user story / one milestone slice. Don't bundle unrelated modules.
 - Don't force-push a stale branch with unrelated content over an open PR. If the
   scope changes substantially, close the PR and open a new one with a clean diff.
-- Rebase onto the latest commit of the PR's base branch before requesting review (check
-  the PR's own "base" field — it is not always the same branch for every PR in this
-  repo). A PR in `dirty` or `blocked` mergeable state will not be reviewed until it's
-  rebased.
+- Rebase onto the latest commit of `main` before requesting review. PRs should target
+  `main` unless an issue explicitly calls for a different base. A PR in `dirty` or
+  `blocked` mergeable state will not be reviewed until it's rebased.
 - PR descriptions must include, at minimum:
   - **Motivation** — why this change exists, tied to a milestone/user story.
   - **Description** — what changed, file by file or module by module.
