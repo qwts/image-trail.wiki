@@ -71,7 +71,22 @@ Runs the full stack, in order:
 5. `build`
 6. `playwright install --with-deps chromium`
 7. `test:e2e`  ← coverage-map gate **then** Playwright specs
-8. `test:stories:ci`  ← builds + serves static Storybook, runs `play` tests
+8. upload `playwright-report/` artifact (14-day history; uploads on red runs too)
+9. `test:stories:ci`  ← builds + serves static Storybook, runs `play` tests
+
+A follow-up `e2e-report` job then publishes the Playwright HTML report — per-test
+steps, plus screenshots/videos/time-travel traces on failure — to GitHub Pages at
+a stable per-PR URL, linked from the run summary:
+
+```
+https://qwtm.github.io/image-trail/reports/pr-<number>/
+```
+
+Safeguards: deploys are serialized across PRs, skipped when the run's commit is
+no longer the PR head (stale-run guard), and **verified against the Pages API**
+before the link is printed — with one automatic rerun of GitHub's managed deploy
+if it flakes ("Deployment failed, try again later"). The link only appears when
+the page is confirmed serving that run's deploy.
 
 There is **no scheduled/nightly run** — all automation is PR-triggered.
 
@@ -135,12 +150,13 @@ When a user-facing flow is **introduced or fixed**:
 3. **No forcing function for new-feature coverage.** The ledger validates existing
    entries; nothing flags a feature that shipped with no entry.
    → Institutionalize via PR template + review checklist (tracked in issue #343).
-4. **Coverage isn't visible on the PR.** The c8 report is only uploaded as the
-   `coverage/lcov.info` CI artifact — you must download it to read it, and the
-   coverage-map state isn't surfaced at all.
-   → Write a Markdown summary to `$GITHUB_STEP_SUMMARY` (and/or a sticky PR
-   comment) with c8 totals vs. floor and the coverage-map distribution; no
-   third-party service needed (tracked alongside issue #343).
+4. **Coverage numbers aren't visible on the PR.** ~~E2E results~~ — **closed
+   2026-07-04**: Playwright reports are now published per-PR to GitHub Pages,
+   linked from the run summary, and verified live before linking (see the CI
+   section above). Still open for the *c8 side*: line/branch totals vs. the
+   floor and the coverage-map distribution are not surfaced on the PR.
+   → Write a Markdown summary to `$GITHUB_STEP_SUMMARY` with c8 totals vs.
+   floor and the coverage-map distribution (tracked alongside issue #343).
 5. **No scheduled smoke on `main`.** PR-only runs miss environment/dependency drift.
    → Consider a nightly `test:e2e` against `main`.
 6. **Coverage floor is low (lines 54%).** By design a ratchet — only ever raise it.
