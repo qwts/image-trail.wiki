@@ -4,6 +4,7 @@ This page maps repository markdown documentation stubs to their canonical wiki p
 
 | Repository path | Canonical wiki page |
 | --- | --- |
+| `DESIGN.md` | Root design brief for AI design editors; canonical in the repository, not a pointer stub |
 | `deprecated/bookmarklet/README.md` | [Deprecated Bookmarklet](Deprecated-Bookmarklet) |
 | `deprecated/bookmarklet/docs/architecture-notes.md` | [Architecture Notes](Deprecated-Bookmarklet-Architecture-Notes) |
 | `deprecated/bookmarklet/docs/bugs-and-fixes.md` | [Bugs & Fixes](Deprecated-Bookmarklet-Bugs-And-Fixes) |

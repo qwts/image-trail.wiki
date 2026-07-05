@@ -8,7 +8,7 @@ Image Trail is built in small, milestone-scoped slices. The canonical milestone,
 user-story, acceptance-test, ADR, and project notes live in the
 [GitHub wiki](https://github.com/qwtm/image-trail/wiki). Repository markdown docs
 are pointer stubs unless they are `AGENTS.md`, `CONTRIBUTING.md`, or root
-`README.md`.
+`README.md` or root `DESIGN.md`.
 
 ## Before you open a PR
 
