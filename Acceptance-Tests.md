@@ -5,6 +5,7 @@ Canonical manual acceptance scenarios for Image Trail. Repo files are pointer st
 | Repository path | Canonical wiki page |
 | --- | --- |
 | `docs/acceptance-tests/bounded-neighbor-preloading.md` | [Bounded Neighbor Preloading](Acceptance-Test-Bounded-Neighbor-Preloading) |
+| `docs/acceptance-tests/detachable-sections.md` | [Detachable Sections](Acceptance-Test-Detachable-Sections) |
 | `docs/acceptance-tests/encrypted-image-downloads.md` | [Encrypted Image Downloads](Acceptance-Test-Encrypted-Image-Downloads) |
 | `docs/acceptance-tests/form-control-consistency.md` | [Form Control Consistency](Acceptance-Test-Form-Control-Consistency) |
 | `docs/acceptance-tests/grab-mode-strategies.md` | [Grab Mode Strategies](Acceptance-Test-Grab-Mode-Strategies) |
