@@ -90,6 +90,35 @@ the page is confirmed serving that run's deploy.
 
 There is **no scheduled/nightly run** — all automation is PR-triggered.
 
+### E2E execution model & the parallelism ceiling
+
+The Playwright suite is parallelized at the **spec-file** level (PR #380):
+
+- The extension is built **once** in `tests/e2e/global-setup.ts`; each worker loads
+  the prebuilt `extension/dist` read-only. (Previously the worker fixture rebuilt
+  it — which is exactly why the suite couldn't be parallelized: concurrent
+  `npm run build` runs each start with `rm -rf dist` and would clobber each other.)
+- `fullyParallel: false` with `workers: 3` on CI: tests **within** a spec run
+  serially and in order — each spec shares one worker-scoped persistent profile and
+  depends on that order — but **distinct spec files run concurrently**, each in its
+  own isolated `mkdtemp` profile.
+- Result: the E2E CI step dropped from ~3m21s to ~46s.
+
+**The ceiling:** because parallelism is file-level, wall-clock ≈ the **slowest
+single spec file**. With only six spec files we are already near that ceiling —
+adding workers beyond ~3 buys nothing. **The next real lever as flows grow is to
+split the larger spec files** (e.g. `image-utilities`, `import-export-settings`)
+into smaller focused specs so more workers can actually help; only then do more
+workers / matrix sharding pay off. When adding an acceptance flow, prefer a new
+focused spec file over piling onto an existing large one.
+
+Planned follow-ups that **do not** reduce per-PR coverage (issue #379): (a) split
+E2E into its own CI job, run in parallel with lint/unit/build — requires adding the
+new job as a required check on the branch ruleset, or E2E silently becomes
+non-blocking; (b) path-filter the E2E job to skip docs-/test-/config-only PRs. A
+`@smoke` subset per PR + full suite on merge/nightly is a later, coverage-trading
+option, held until file-level parallelism is exhausted.
+
 ## The coverage-map ledger (the important part)
 
 See also the [Acceptance Tests](Acceptance-Tests) hub (the canonical flows) and
