@@ -131,4 +131,4 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 ## Open Questions
 
 - What should default request cap/minimum interval be for safe initial release?
-- Which bookmarklet keyboard shortcuts are intentionally deferred or remapped?
+- Resolved in #391: `p` is the in-page hide/close shortcut, panel open/hide is exposed as the browser action command for Chromium extension shortcuts, and legacy `a`–`z` field jumps plus `h` hide/grayscale are intentionally not assigned.

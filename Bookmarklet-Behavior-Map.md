@@ -427,6 +427,13 @@ The global keydown handler is registered in **capture phase** (`true` as the thi
 | `Enter` in field input  | Field input focused                                       | `applyCurrentUrl()`                                               |
 | `Escape` in field input | Field input focused                                       | Blur                                                              |
 
+#### Extension shortcut decisions
+
+- `p` is the extension's in-page hide/close shortcut. It closes the panel; reopening is handled by the toolbar action or the browser-level Image Trail shortcut command exposed in Chromium extension shortcuts.
+- Legacy `h` hide/grayscale is intentionally not assigned (#391). It duplicates panel hiding and would add a separate selected-image grayscale style state outside the current target display controls.
+- Legacy `a`–`z` field jumps are intentionally not assigned (#391). Letter keys already carry extension actions, and current navigation uses explicit field selection, per-field `+`/`-`, and Prev/Next/arrows over included navigable fields.
+- The Settings Shortcuts group is the user-facing reference for in-page shortcuts that Chromium cannot register as extension commands.
+
 #### Helpers
 
 | Symbol                            | Role                                                                           |

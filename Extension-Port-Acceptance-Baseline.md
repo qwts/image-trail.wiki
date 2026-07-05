@@ -148,8 +148,10 @@ This checklist is derived from `docs/bookmarklet-behavior-map.md`. Items are gro
 - [ ] Arrow keys move history selection when a selection exists and no input is focused.
 - [ ] `ArrowLeft` / `ArrowRight` move the active field down/up.
 - [ ] `Space` stops a running slideshow; if not running, steps once in the configured direction.
-- [ ] Letter keys `a`–`z` jump to the corresponding field index.
-- [ ] `h` toggles panel hidden; grayscale filter is applied to the target image when hidden.
+- [x] Letter keys `a`–`z` are intentionally not assigned (#391); field selection is explicit and Prev/Next/arrows step included navigable fields together.
+- [x] `h` hide/grayscale is intentionally not assigned (#391); `p` hides/closes the panel, and selected-image styling remains controlled by target display settings.
+- [x] Browser-level panel open/hide is exposed through the Image Trail action command for Chromium extension shortcuts.
+- [x] In-page shortcuts are listed in Settings so users can see available page-level keys.
 - [ ] Opposite-direction manual navigation stops a running slideshow and disables 404 auto-advance.
 - [ ] Slideshow step counter is consumed; slideshow stops at `autoCount` if non-zero.
 - [ ] 404 auto-advance fires after `autoDelay` ms; stops at `auto404Count` if non-zero.
