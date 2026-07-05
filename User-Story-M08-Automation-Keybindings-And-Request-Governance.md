@@ -39,6 +39,7 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 
 - Keyboard shortcuts work without breaking input typing.
 - Browser extension keyboard shortcut settings expose the build-info overlay toggle command.
+- Settings exposes a build-info overlay visibility toggle for local/debug builds.
 - Automation can be started, stopped, and interrupted reliably.
 - 404 retry/advance behavior follows configured limits.
 - Request caps prevent uncontrolled request bursts.
@@ -74,6 +75,7 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 - Hard request caps and minimum intervals apply across manual clicks, keyboard actions, preloads, slideshow, 404 traversal, and auto-download.
 - UI surfaces throttled, paused, stopped, exhausted, and failed states clearly.
 - Chromium extension keyboard shortcut settings list the Image Trail build-info overlay toggle; Alt/Option+Shift+B remains the suggested page shortcut and command binding when the browser accepts it.
+- The panel Settings Maintenance section surfaces the build-info overlay display toggle and applies it without requiring `chrome://extensions/shortcuts`.
 
 ## Planning Discipline To Apply Before Build
 
@@ -90,6 +92,7 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 - Use a shared Request Governor service so no caller bypasses caps.
 - Use a Keyboard Router with target classification (`typing`, `button`, `panel`, `page`) before action dispatch.
 - Register browser-visible extension commands in `extension/manifest.json` when a shortcut needs to be discoverable or user-reassignable in Chromium settings.
+- Keep the build-info overlay visible through a normal Settings control as well as the shortcut command; Settings is the discoverable in-extension surface.
 - Make automation commands cancellable and idempotent because MV3/content lifecycles can interrupt work.
 - Keep keybindings configurable through settings contracts, not hardcoded in views.
 
@@ -97,6 +100,7 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 
 - Verify shortcuts in panel controls, history buttons, and text inputs.
 - Verify browser-visible extension commands through `chrome.commands.getAll()` rather than brittle `chrome://extensions/shortcuts` DOM assertions.
+- Verify the build-info overlay Settings checkbox hides and restores the overlay in a Chromium extension smoke test.
 - Start slideshow, interrupt with stop/opposite direction, and verify no pending runaway timer.
 - Trigger 404 auto-advance with low limit and verify stop at count.
 - Stress rapid manual plus automation actions and verify request cap status.
