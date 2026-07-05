@@ -13,6 +13,8 @@ Purpose: verify the detachable-section pattern (issue #215, epic #393) — eligi
 - The window header carries standard chrome (#397): a minimize toggle (collapses to the title bar, `aria-expanded`, session-transient) and a close (X) whose action restores the section into the panel.
 - Settings is detachable (#217): the header gear keeps toggling `settingsOpen` wherever Settings lives (open ⇒ window + placeholder, closed ⇒ neither; duplicates impossible), the Settings window uses the wider 420px default, and privacy masking / advanced-migration affordances are unchanged because the same component renders in both hosts.
 - Escape originating inside an editable control (input/textarea/select) belongs to that control — it never restores the window mid-edit. Text committed on change/blur behaves the same detached as attached.
+- Eligible sections (#215 complete): Recent history, Queue, Settings. Adding a section is one `DetachableSectionId` entry plus a renderer-map entry in `ui/render.ts`.
+- Drag-out (#215): press-and-drag the detach control past a small threshold shows a dashed drop ghost; releasing detaches with the window at the drop point. A plain click (or Enter/Space) detaches at the default position — the keyboard path never requires the gesture.
 - Detached window geometry does not persist across browser sessions (explicitly out of scope for the first slices).
 
 ## Manual Script (Recent History Pilot)
@@ -38,8 +40,17 @@ Purpose: verify the detachable-section pattern (issue #215, epic #393) — eligi
 5. Focus a text input in the window and press Escape — the window stays; press Escape from a button or the window itself — Settings restores to the panel.
 6. Restore Settings (X, Escape, or placeholder) and confirm changed settings persist.
 
+## Manual Script (Drag-Out)
+
+1. Press the detach control beside any eligible section's heading and drag ~10px.
+   - A dashed drop ghost follows the pointer, clamped to the viewport.
+2. Release over empty page space.
+   - The section detaches; its window opens at the drop point; exactly one detach occurs.
+3. Press and release without moving — the plain-click detach at the default position still works.
+
 ## Automated Coverage
 
 - Reducer: `tests/detachable-sections.test.ts` (detach/restore idempotence).
-- DOM: `tests/dom/detachable-section.test.ts` (control/placeholder/window rendering, dispatches, Escape, drag position, scroll preservation, minimized clearing).
-- Storybook: `Extension UI/Detachable sections` (window, narrow, placeholder, control; play tests for detach/restore dispatch) and `Extension UI/Panel layout → HistoryDetachedPlaceholder`.
+- DOM: `tests/dom/detachable-section.test.ts` (control/placeholder/window rendering for Recent history, Queue, and Settings; dispatches; Escape incl. the editable-control guard; drag-out threshold/ghost/drop position/click suppression; window drag; scroll preservation; minimize; minimized clearing) and `tests/dom/settings-section.test.ts`.
+- E2E: `tests/e2e/detachable-sections.spec.ts` (browser-level detach/restore, minimize, drag-out placement, Escape, detached Settings following the gear toggle without duplication).
+- Storybook: `Extension UI/Detachable sections` (window, narrow, minimized, placeholder, control; play tests) and `Extension UI/Panel layout` (HistoryDetachedPlaceholder, SettingsDetached, SettingsDetachedPrivacyMasked).
