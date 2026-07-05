@@ -13,8 +13,9 @@ Purpose: verify the detachable-section pattern (issue #215, epic #393) — eligi
 - The window header carries standard chrome (#397): a minimize toggle (collapses to the title bar, `aria-expanded`, session-transient) and a close (X) whose action restores the section into the panel.
 - Settings is detachable (#217): the header gear keeps toggling `settingsOpen` wherever Settings lives (open ⇒ window + placeholder, closed ⇒ neither; duplicates impossible), the Settings window uses the wider 420px default, and privacy masking / advanced-migration affordances are unchanged because the same component renders in both hosts.
 - Escape originating inside an editable control (input/textarea/select) belongs to that control — it never restores the window mid-edit. Text committed on change/blur behaves the same detached as attached.
-- Eligible sections (#215 complete): Recent history, Queue, Settings. Adding a section is one `DetachableSectionId` entry plus a renderer-map entry in `ui/render.ts`.
-- Drag-out (#215): press-and-drag the detach control past a small threshold shows a dashed drop ghost; releasing detaches with the window at the drop point. A plain click (or Enter/Space) detaches at the default position — the keyboard path never requires the gesture.
+- Eligible sections (#408): ALL major sections — URL editor, Host target, Parsed fields, Manual controls, Recent history, Queue, Settings. Eligibility is registry-driven (`SECTIONS` in `ui/render.ts`): one declarative entry per section drives the attached composition, detach control injection, surface drag, placeholder, and window; views know nothing about detachment.
+- Drag-out (#215/#408): press-and-drag the ⧉ control — or grab the section itself by its heading/any non-interactive surface — past a small threshold to show the dashed drop ghost; releasing detaches with the window at the drop point. Presses that start on buttons, form controls, summaries, or list rows never start a drag; sub-threshold presses stay inert. A plain click on ⧉ (or Enter/Space) detaches at the default position — the keyboard path never requires the gesture.
+- Escape cancels an in-progress drag: a section drag-out dissolves the ghost and detaches nothing; a detached-window title drag reverts the window to where it started.
 - Detached window geometry does not persist across browser sessions (explicitly out of scope for the first slices).
 
 ## Manual Script (Recent History Pilot)
@@ -42,11 +43,15 @@ Purpose: verify the detachable-section pattern (issue #215, epic #393) — eligi
 
 ## Manual Script (Drag-Out)
 
-1. Press the detach control beside any eligible section's heading and drag ~10px.
-   - A dashed drop ghost follows the pointer, clamped to the viewport.
+1. Grab any section by its heading (or press its ⧉ control) and drag ~10px.
+   - A dashed drop ghost sized like the section's window follows the pointer, clamped to the viewport.
 2. Release over empty page space.
    - The section detaches; its window opens at the drop point; exactly one detach occurs.
-3. Press and release without moving — the plain-click detach at the default position still works.
+3. Repeat, but press Escape before releasing.
+   - The ghost disappears; nothing detaches; a later release does nothing.
+4. Start a drag from a button, input, select, summary, or a list row — no drag engages; the control behaves normally.
+5. Press and release without moving — inert on section surfaces; on ⧉ it detaches at the default position.
+6. Drag a detached window by its title, press Escape mid-move — the window snaps back to where it started.
 
 ## Automated Coverage
 
