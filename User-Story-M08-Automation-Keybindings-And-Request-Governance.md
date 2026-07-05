@@ -21,6 +21,7 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 
 - Restore core keyboard shortcuts for field movement, image movement, panel hide/show, selection, load, and download actions.
 - Preserve normal typing behavior in inputs and editable UI fields.
+- Expose extension-level keyboard commands that should appear in Chromium's extension shortcut settings.
 - Add slideshow state machine.
 - Add 404 retry/advance behavior.
 - Add optional preload above/below current URL structure.
@@ -37,6 +38,7 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 ## Exit Criteria
 
 - Keyboard shortcuts work without breaking input typing.
+- Browser extension keyboard shortcut settings expose the build-info overlay toggle command.
 - Automation can be started, stopped, and interrupted reliably.
 - 404 retry/advance behavior follows configured limits.
 - Request caps prevent uncontrolled request bursts.
@@ -71,6 +73,7 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 - Preload is opt-in/bounded and uses the same throttle/cap model as manual and automated navigation.
 - Hard request caps and minimum intervals apply across manual clicks, keyboard actions, preloads, slideshow, 404 traversal, and auto-download.
 - UI surfaces throttled, paused, stopped, exhausted, and failed states clearly.
+- Chromium extension keyboard shortcut settings list the Image Trail build-info overlay toggle; Alt/Option+Shift+B remains the suggested page shortcut and command binding when the browser accepts it.
 
 ## Planning Discipline To Apply Before Build
 
@@ -86,12 +89,14 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 - Use State Machine pattern for slideshow/404 automation; avoid boolean soup.
 - Use a shared Request Governor service so no caller bypasses caps.
 - Use a Keyboard Router with target classification (`typing`, `button`, `panel`, `page`) before action dispatch.
+- Register browser-visible extension commands in `extension/manifest.json` when a shortcut needs to be discoverable or user-reassignable in Chromium settings.
 - Make automation commands cancellable and idempotent because MV3/content lifecycles can interrupt work.
 - Keep keybindings configurable through settings contracts, not hardcoded in views.
 
 ## Test Notes
 
 - Verify shortcuts in panel controls, history buttons, and text inputs.
+- Verify browser-visible extension commands through `chrome.commands.getAll()` rather than brittle `chrome://extensions/shortcuts` DOM assertions.
 - Start slideshow, interrupt with stop/opposite direction, and verify no pending runaway timer.
 - Trigger 404 auto-advance with low limit and verify stop at count.
 - Stress rapid manual plus automation actions and verify request cap status.
