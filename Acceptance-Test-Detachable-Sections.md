@@ -11,6 +11,8 @@ Purpose: verify the detachable-section pattern (issue #215, epic #393) — eligi
 - The panel keeps a stable placeholder in the section's slot so the surrounding layout does not jump.
 - Detach and restore are keyboard accessible; the floating window is `role="dialog"` with a descriptive label; Escape restores.
 - The window header carries standard chrome (#397): a minimize toggle (collapses to the title bar, `aria-expanded`, session-transient) and a close (X) whose action restores the section into the panel.
+- Settings is detachable (#217): the header gear keeps toggling `settingsOpen` wherever Settings lives (open ⇒ window + placeholder, closed ⇒ neither; duplicates impossible), the Settings window uses the wider 420px default, and privacy masking / advanced-migration affordances are unchanged because the same component renders in both hosts.
+- Escape originating inside an editable control (input/textarea/select) belongs to that control — it never restores the window mid-edit. Text committed on change/blur behaves the same detached as attached.
 - Detached window geometry does not persist across browser sessions (explicitly out of scope for the first slices).
 
 ## Manual Script (Recent History Pilot)
@@ -25,6 +27,16 @@ Purpose: verify the detachable-section pattern (issue #215, epic #393) — eligi
    - The section returns to its original slot; focus lands on the section's detach control.
 6. Minimize the main panel — the window disappears; expand — it returns at its last position.
 7. Privacy mode on: detached rows mask exactly like attached rows.
+
+## Manual Script (Settings)
+
+1. Open Settings with the header gear, then click the detach control beside the "Settings" heading.
+   - Settings moves into a wider floating window; a placeholder holds its panel slot.
+2. Change a harmless setting in the window (e.g. privacy mode) — the change routes through the normal settings path and the panel reflects it.
+3. Click the header gear: the window (and placeholder) disappear; click again: they return. `aria-pressed` on the gear tracks open state throughout; no duplicate Settings surface can appear.
+4. With privacy masking active, inspect masked values in the window — masking is identical to attached Settings; advanced/migration actions stay behind the advanced surface.
+5. Focus a text input in the window and press Escape — the window stays; press Escape from a button or the window itself — Settings restores to the panel.
+6. Restore Settings (X, Escape, or placeholder) and confirm changed settings persist.
 
 ## Automated Coverage
 
