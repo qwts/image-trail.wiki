@@ -112,6 +112,13 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 - A governor wait longer than ~3s abandons manual-only queued intent with a
   visible status message instead of applying a load long after input stopped.
   Automation sources still ride out the request window.
+- Buffered prewarming responsiveness: when a seek blocks past known-failed
+  neighbors, the controller probes the whole remaining skip budget
+  concurrently (probe-only; GETs stay reserved for the landing index), so a
+  run of failures resolves in about one round-trip and the first good frontier
+  image is landed in a single step. Requests the user's navigation is parked
+  on (`advanceOnResolve`) bypass the speculative window-refill queue and its
+  concurrency cap — prefetch work must never delay the active step.
 - `automation.navigationBusy` is the visible in-flight signal: it drives the
   panel `is-waiting` state and a "Loading the next image." waiting toast.
   Waiting toasts enter on a short (150ms) delay so near-instant buffered steps
