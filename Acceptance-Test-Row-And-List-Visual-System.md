@@ -47,4 +47,13 @@ Purpose: verify that Recents, the visible bookmark queue, and Recall rows share 
   the SAME row. Collapsing hides only the section content — the header row
   stays visible and usable. Collapse is session-local and applies to the
   attached panel only; detached windows always render open.
+- Re-expanding a collapsed Recents or Queue section restores the list scroll
+  position from before the collapse (#443), not scrollTop 0. Collapse removes
+  the list element entirely, so the render scroll snapshot (which only bridges
+  renders where the list exists before and after) cannot carry it; the offset
+  is instead parked in the session-transient `PanelLayoutState` and reapplied
+  when the list reappears. An open list still follows its live snapshot across
+  ordinary re-renders, so a mid-session scroll is honored rather than reverted
+  to a stale parked value. Session-local, matching the detached-window scroll
+  preservation contract (not persisted across reloads).
 - Row actions, selection behavior, Recall paging, Recents transience, durable pin/bookmark semantics, queue ordering, and encrypted-original storage behavior are unchanged.
