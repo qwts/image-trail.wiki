@@ -13,6 +13,10 @@ Purpose: verify that Gallery albums are durable ordered collections of existing 
 - All Images remains the default Gallery view.
 - Selecting an album shows only durable records referenced by that album.
 - Search in an album filters within that album, not across the whole durable library.
+- The Gallery search control lives in the header with the page controls.
+- Add-to-album is a styled per-card popover, not a native browser selector.
+- Pending add-to-album choices are per record; applying one record must not reset pending choices for other visible records.
+- Dragging a Gallery card onto an album adds that record to the album when the browser supports drag/drop.
 - Missing or deleted referenced records are omitted and reported without breaking the album view.
 - Privacy mode must continue masking URL-derived labels, titles, thumbnails, status text, and hidden/title attributes.
 - Bookmark-only export remains bookmark-only.
@@ -26,22 +30,27 @@ Purpose: verify that Gallery albums are durable ordered collections of existing 
 3. Open Gallery from the Queue menu.
 4. Verify All Images is selected by default and the durable records are visible.
 5. Create a new album.
-6. Add both durable records to the album from All Images.
-7. Select the album and verify only the album members are shown.
-8. Search inside the selected album and verify results are filtered within the album only.
-9. Remove one record from the album and verify it disappears from the album view but remains in All Images and the queue.
-10. Rename the album and verify the selected album keeps its membership.
-11. Delete the album and verify the durable records remain in All Images and the queue.
-12. Recreate an album, add records, then delete one referenced durable record outside the album flow.
-13. Reopen the album and verify the missing reference is omitted with status text.
-14. Enable privacy mode and verify album controls remain usable while record URL-derived labels, titles, thumbnails, and hidden/title attributes stay masked.
-15. Verify Recents, Recall ordering, visible queue order, stored-original indicators, and encrypted original bytes did not change during album membership edits.
-16. Run a pCloud/full-backup export and restore into a clean profile with one duplicate durable record already present.
-17. Verify albums restore with memberships remapped to imported or duplicate local records, unmapped memberships are skipped, and encrypted originals are not duplicated or resealed by album restore.
+6. Verify search is in the Gallery header, not a standalone page section.
+7. Use the `+` popover on each card to add both durable records to the album; verify the controls use the Gallery styling rather than native browser selectors.
+8. Open `+` popovers for multiple cards, choose different albums, apply only one card, and verify the other cards keep their pending choices.
+9. Drag a card onto an album chip and verify the record is added without opening the record preview.
+10. Select the album and verify only the album members are shown.
+11. Search inside the selected album and verify results are filtered within the album only.
+12. Remove one record from the album and verify it disappears from the album view but remains in All Images and the queue.
+13. Rename the album and verify the selected album keeps its membership.
+14. Delete the album and verify the durable records remain in All Images and the queue.
+15. Recreate an album, add records, then delete one referenced durable record outside the album flow.
+16. Reopen the album and verify the missing reference is omitted with status text.
+17. Enable privacy mode and verify album controls remain usable while record URL-derived labels, titles, thumbnails, and hidden/title attributes stay masked.
+18. Verify the Gallery uses the panel-like dark surface with green highlights instead of the previous light/tan theme.
+19. Verify Recents, Recall ordering, visible queue order, stored-original indicators, and encrypted original bytes did not change during album membership edits.
+20. Run a pCloud/full-backup export and restore into a clean profile with one duplicate durable record already present.
+21. Verify albums restore with memberships remapped to imported or duplicate local records, unmapped memberships are skipped, and encrypted originals are not duplicated or resealed by album restore.
 
 ## Expected Result
 
 - Users can organize durable Gallery records into named albums.
+- Users can add records through per-card popovers or supported drag/drop without global add-state resets.
 - Album membership is durable and ordered by append position.
 - Album operations do not affect Recents, queue ordering, Recall paging, thumbnails, or encrypted original storage.
 - Full backup restores album metadata safely across imported, duplicate, and missing durable records.
