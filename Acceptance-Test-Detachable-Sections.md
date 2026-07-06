@@ -53,9 +53,22 @@ Purpose: verify the detachable-section pattern (issue #215, epic #393) — eligi
 5. Press and release without moving — inert on section surfaces; on ⧉ it detaches at the default position.
 6. Drag a detached window by its title, press Escape mid-move — the window snaps back to where it started.
 
+## Manual Script (Per-Site Workspace Layout)
+
+1. Open Settings → Maintenance → Panel layout. Confirm **Restore workspace layout per site** is off by default, and detached arrangements do NOT survive a reload while it stays off.
+2. Turn the setting on. Detach two sections (e.g. Recent history and Queue), drag their windows to distinct spots, and minimize one.
+3. Reload the page and reopen the panel.
+   - Both sections open detached, at their saved positions, with the minimized one still collapsed. The saved layout contains section names and geometry only — no image data, URLs, or record content.
+4. Visit a different site: the arrangement there is independent (layouts are per hostname, like the saved panel position).
+5. Shrink the browser window well below the saved positions and reload — restored windows clamp fully into view instead of opening off-screen.
+6. Rearrange windows: changes save automatically (debounced) while the setting is on. Turn the setting off — the panel behaves exactly as before (session-transient geometry), and the stored layout stays put until reset.
+7. Click **Reset workspace layout**: the saved layout for this site clears, every detached section reattaches, and the panel reports "Workspace layout reset for this site."
+
 ## Automated Coverage
 
 - Reducer: `tests/detachable-sections.test.ts` (detach/restore idempotence).
 - DOM: `tests/dom/detachable-section.test.ts` (control/placeholder/window rendering for Recent history, Queue, and Settings; dispatches; Escape incl. the editable-control guard; drag-out threshold/ghost/drop position/click suppression; window drag; scroll preservation; minimize; minimized clearing) and `tests/dom/settings-section.test.ts`.
 - E2E: `tests/e2e/detachable-sections.spec.ts` (browser-level detach/restore, minimize, drag-out placement, Escape, detached Settings following the gear toggle without duplication).
-- Storybook: `Extension UI/Detachable sections` (window, narrow, minimized, placeholder, control; play tests) and `Extension UI/Panel layout` (HistoryDetachedPlaceholder, SettingsDetached, SettingsDetachedPrivacyMasked).
+- Storybook: `Extension UI/Detachable sections` (window, narrow, minimized, placeholder, control; play tests) and `Extension UI/Panel layout` (HistoryDetachedPlaceholder, SettingsDetached, SettingsDetachedPrivacyMasked); `Extension UI/Panel layout settings` (#398 workspace restore off/on states with a toggle/reset dispatch play test).
+- #398 unit/DOM: `tests/workspace-layout.test.ts` (sanitize/capture/equality helpers), `tests/workspace-layout-controller.test.ts` (restore gated on the opt-in flag, hydration, debounced change-only saves, immediate capture on opt-in, reset, teardown-invalidated restores), `tests/dom/panel-layout-settings-view.test.ts` (toggle + reset dispatch).
+- #398 E2E: the reload round-trip in `tests/e2e/detachable-sections.spec.ts` (opt in, detach + drag + minimize, reload restores at the saved position, reset reattaches).
