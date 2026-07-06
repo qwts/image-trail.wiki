@@ -33,3 +33,24 @@ This page captures operating notes that should not live only in chat.
   command used.
 - Do not claim a visual state from a failed Storybook run. Ask for, use, or
   verify the visible local browser state instead.
+
+## Local Playwright E2E traps
+
+- `playwright.config.ts` sets `reuseExistingServer: !CI` for the fixture
+  `http-server` on port 4173. Overlapping or rapidly repeated local E2E runs
+  can share (or race the teardown of) that server, producing phantom
+  `Image failed to load: Network request failed.` errors across unrelated
+  specs — including on a clean `main`. Before attributing intermittent local
+  E2E failures to a code change, check `lsof -i :4173` for stray servers and
+  re-run once in a quiet environment; use CI (isolated per run) as the
+  arbiter.
+- Spec files with a shared serial context can leak the panel status title
+  between tests. A wait like `expectPanelStatusMessage(/Loaded .*asset-one\.svg/)`
+  can match a STALE message from an earlier test or iteration and let the test
+  race ahead of in-flight loads. Wait on per-action unique signals instead:
+  the load's full URL (query string included) or a state change such as the
+  Recents row count (see the #422 recents-queue-recall fix).
+- `lint-staged` backs up the working tree to a git stash on every commit. If a
+  commit chain aborts partway, unstaged edits can be left sitting in
+  `stash@{0}` ("WIP on <branch>") while the working tree looks clean — check
+  `git stash list` before concluding edits were lost.
