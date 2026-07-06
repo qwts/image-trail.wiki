@@ -38,4 +38,10 @@ Purpose: verify that Recents, the visible bookmark queue, and Recall rows share 
 - Selecting a Recents row must not reset the recents list scroll position; the
   list participates in the render scroll snapshot like the queue and
   parsed-field lists (#425).
+- The Recents and Queue section headings are collapse toggles (#438): a real
+  button with aria-expanded, Show/Hide hint in the reserved column. Collapsing
+  hides only the section content — the header row (heading + toolbar + detach)
+  stays visible and its toolbar clicks never toggle the collapse. Collapse is
+  session-local and applies to the attached panel only; detached windows
+  always render open.
 - Row actions, selection behavior, Recall paging, Recents transience, durable pin/bookmark semantics, queue ordering, and encrypted-original storage behavior are unchanged.
