@@ -58,3 +58,5 @@ Purpose: verify that parsed-field navigation can optionally warm nearby image UR
 25. Expected: each click adds up to five more preload attempts ahead and five more behind from farther candidates, skipping entries already loaded, loading, or failed.
 26. Disable neighbor preloading.
 27. Expected: in-memory preload cache is cleared, no further speculative neighbor loads are started, and normal active navigation still works.
+28. Press Previous/Next into a run of failed neighbors with no loadable neighbor beyond it (a dead run), so the drain stops after skipping (#447).
+29. Expected: the field rests on its last-good value with no stray red failed-field outline — the transient quiet-skip failed-field marker is reconciled when the drain comes to rest, so it is not stranded on a field showing a successful value, and the next press bases from the last-good URL.

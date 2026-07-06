@@ -41,6 +41,20 @@ Manual coverage for issue #180.
 2. Expected: the panel reports the failed load.
 3. Expected: the previous successful projection is not silently restored unless the user releases/closes the target.
 
+## Skip-Then-Stop Leaves No Stray Failed Marker (#447)
+
+1. Load a parseable image URL and lock a numeric parsed field into the trail.
+2. Set up the neighbors in one direction so a short run of them fails to load (a "dead run").
+3. Press Next (or Prev / arrow) so parsed-field navigation steps into that direction.
+4. Expected: the panel skips the failed candidates ("Skipped a failed image candidate." /
+   "Stopped after skipping N unavailable images…") and comes to rest on the last **successfully**
+   loaded value.
+5. Expected: the field shows its last-good value with **no** red failed-field outline — the
+   transient quiet-skip failure marker is reconciled when the navigation drain stops, not stranded.
+6. Expected: the next press bases navigation from the last-good URL, not the failed candidate draft.
+7. Note: a single per-field +/- step into a failure still shows the failed marker (that value is the
+   one the user asked for); only the skip-to-next-good traversal reconciles a non-landed marker.
+
 ## Projection Loop Guard
 
 1. Trigger repeated projection of the same source into the same host image, or simulate a host-image ownership loop.
