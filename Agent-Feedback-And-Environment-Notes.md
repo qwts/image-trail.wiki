@@ -54,3 +54,11 @@ This page captures operating notes that should not live only in chat.
   commit chain aborts partway, unstaged edits can be left sitting in
   `stash@{0}` ("WIP on <branch>") while the working tree looks clean — check
   `git stash list` before concluding edits were lost.
+
+- When running Playwright locally, don't trust a bare "N passed" summary from a
+  chained or filtered run — verify N against the expected test count (or grep
+  the ✓ lines for the specific new test). A locally "passing" run can silently
+  not include the test you just added (observed on #440: a role-name locator
+  that could never match still "passed" locally because the test never ran),
+  while CI runs the full set strictly. CI is the arbiter for both flake and
+  coverage.
