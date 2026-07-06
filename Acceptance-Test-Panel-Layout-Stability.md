@@ -23,6 +23,9 @@ Purpose: verify that panel sections keep predictable sizing while the user inter
 - Clicking the compact Image Trail button expands the full panel again.
 - Opening the panel on a page with exactly one qualifying image auto-selects that image into the persisted preview layout.
 - The selected-image preview layout defaults to fullscreen `contain`, can be toggled back to page layout, and lets the user choose the image object-fit mode.
+- The attached Settings section is a layout-reserved scroll region (#367): while Settings is open it always occupies the same block size (`min(420px, 45vh)`), settings groups expand and collapse inside that region, and opening or closing a group never moves the clicked group control or any section rendered below Settings.
+- The Settings region's internal scroll position survives the full-panel rerender caused by applying a setting (it participates in the render scroll snapshot alongside the parsed-field list and the queue list).
+- A detached Settings window keeps its natural window-sized layout; the reserved-height rule applies only to the attached panel.
 
 ## Steps
 
