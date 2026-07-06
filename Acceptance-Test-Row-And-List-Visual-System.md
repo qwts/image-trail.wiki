@@ -28,4 +28,14 @@ Purpose: verify that Recents, the visible bookmark queue, and Recall rows share 
 - Thumbnail and extension-label treatments stay stable across queue and Recall rows.
 - Long names truncate without pushing action controls or changing row height unexpectedly.
 - Hover and focus affordances do not erase selected state.
+- Row preview/projection requires a REAL double-click (#426): a single click only
+  selects, a second click on the same row within ~500ms previews, and a later
+  click on a still-selected row re-selects instead of projecting. The window is
+  tracked outside the row element (module-level) because the first click's
+  selection rerender swaps the row node before the second click. Applies
+  identically to Recents, queue, and Recall rows; Enter/Space preview on a
+  selected row is unchanged.
+- Selecting a Recents row must not reset the recents list scroll position; the
+  list participates in the render scroll snapshot like the queue and
+  parsed-field lists (#425).
 - Row actions, selection behavior, Recall paging, Recents transience, durable pin/bookmark semantics, queue ordering, and encrypted-original storage behavior are unchanged.
