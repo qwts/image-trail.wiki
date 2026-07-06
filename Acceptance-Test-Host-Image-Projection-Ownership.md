@@ -55,6 +55,25 @@ Manual coverage for issue #180.
 7. Note: a single per-field +/- step into a failure still shows the failed marker (that value is the
    one the user asked for); only the skip-to-next-good traversal reconciles a non-landed marker.
 
+## Failure Feedback Mode: Alert / Display / Mute (#450)
+
+Settings → Automation → Preload has a **Failure feedback** control governing how loudly a parsed-field
+image-load failure surfaces. It applies to ALL load failures — next/prev/arrow traversal AND direct
+per-field +/- or URL-editor applies.
+
+1. Set Failure feedback to **Alert**. Apply an unavailable URL (or step into a dead neighbor).
+2. Expected: the red field ring appears AND the status shows the error (e.g. HTTP 404); traversal
+   also toasts "Skipped a failed image candidate." per skip.
+3. Set Failure feedback to **Display**. Repeat.
+4. Expected: the red field ring appears, but there is no error status/toast; a traversal ring is
+   cleared when the drain comes to rest (per #447).
+5. Set Failure feedback to **Mute** (the default). Repeat.
+6. Expected: nothing visible — no red ring, no error status, no skip toast.
+7. Expected in every mode: the failure is still captured under the hood — it is written to the saved
+   URL review status (exportable as `failed`) and logged — and it still drives skip-to-next-good
+   navigation. `failedFieldId` stays set internally (it re-bases the next step off the last-good URL);
+   the mode gates only the visible ring and the toast/status error, never the underlying behavior.
+
 ## Projection Loop Guard
 
 1. Trigger repeated projection of the same source into the same host image, or simulate a host-image ownership loop.

@@ -60,3 +60,5 @@ Purpose: verify that parsed-field navigation can optionally warm nearby image UR
 27. Expected: in-memory preload cache is cleared, no further speculative neighbor loads are started, and normal active navigation still works.
 28. Press Previous/Next into a run of failed neighbors with no loadable neighbor beyond it (a dead run), so the drain stops after skipping (#447).
 29. Expected: the field rests on its last-good value with no stray red failed-field outline — the transient quiet-skip failed-field marker is reconciled when the drain comes to rest, so it is not stranded on a field showing a successful value, and the next press bases from the last-good URL.
+30. With Failure feedback (Settings → Automation → Preload) set to Alert, step past a failed neighbor; then set it to Display or Mute and repeat (#450).
+31. Expected: the "Skipped a failed image candidate." toast appears only in Alert. In Display/Mute the navigation still skips past the failed neighbor to the next good candidate — the skip is driven by the request-policy cache, not the toast — but does so silently.

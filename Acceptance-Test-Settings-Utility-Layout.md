@@ -29,3 +29,10 @@ Purpose: verify that utility-heavy controls live behind Settings while the main 
 
 - Utility controls are findable from Settings without cluttering the normal image workflow.
 - Existing import/export, key backup, encrypted originals, and image transfer actions remain available and unchanged.
+
+## Failure Feedback Control (#450)
+
+1. Open Settings → Automation → Preload.
+2. Expected: a **Failure feedback** dropdown with Alert / Display / Mute, defaulting to Mute.
+3. Change it; expected: the choice applies immediately (no separate Apply needed) and persists across a panel reopen.
+4. See Acceptance-Test-Host-Image-Projection-Ownership for the per-mode visible-feedback behavior it drives.
