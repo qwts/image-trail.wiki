@@ -96,6 +96,28 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 - Make automation commands cancellable and idempotent because MV3/content lifecycles can interrupt work.
 - Keep keybindings configurable through settings contracts, not hardcoded in views.
 
+### Bounded Manual Navigation Input (#373)
+
+- Repeated MANUAL navigation input (Next/Previous clicks, ArrowLeft/ArrowRight
+  repeats, parsed-field `-`/`+` steps) is **latest wins with coalescing**, not a
+  queue of per-press image loads: the parsed-field navigation drain claims the
+  whole queued manual delta as one net-distance jump per iteration, and the
+  field editor folds queued `-`/`+` steps per field into one net transform
+  (a netted-out `+`/`-` pair loads nothing). When input stops, at most the
+  in-flight load plus one coalesced load ever apply.
+- Slideshow and retry sources keep single-step cadence — coalescing applies to
+  live manual gestures only, never scheduled automation.
+- `stop-all` (Escape/Stop) clears queued manual navigation; the single
+  in-flight load may still complete.
+- A governor wait longer than ~3s abandons manual-only queued intent with a
+  visible status message instead of applying a load long after input stopped.
+  Automation sources still ride out the request window.
+- `automation.navigationBusy` is the visible in-flight signal: it drives the
+  panel `is-waiting` state and a "Loading the next image." waiting toast.
+  Waiting toasts enter on a short (150ms) delay so near-instant buffered steps
+  never flash them, and the status toast only rebuilds when its content
+  changes so stale messages cannot replay their enter animation each render.
+
 ## Test Notes
 
 - Verify shortcuts in panel controls, history buttons, and text inputs.
