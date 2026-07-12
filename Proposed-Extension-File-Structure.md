@@ -148,6 +148,12 @@ extension/src/
       bookmarks-view.ts
       lock-view.ts
       import-export-view.ts
+      settings-view.ts
+      display-settings-view.ts
+      privacy-settings-view.ts
+      automation-settings-view.ts
+      maintenance-settings-view.ts
+      url-learning-settings-view.ts
       target-picker-view.ts
     styles/
       panel.css
@@ -159,6 +165,12 @@ extension/src/
     urls.ts
     sample-history.json
 ```
+
+`settings-view.ts` is the Settings composition boundary: it owns group ordering,
+collapsible-group state, and utility-child placement. Display, Privacy,
+Automation, Maintenance, and URL-learning DOM/event wiring lives in the matching
+typed group module so setting persistence remains behind the shared panel action
+contract rather than inside the rendering orchestrator.
 
 ## Runtime Layout
 
@@ -241,6 +253,12 @@ extension/dist/
       bookmarks-view.js
       lock-view.js
       import-export-view.js
+      settings-view.js
+      display-settings-view.js
+      privacy-settings-view.js
+      automation-settings-view.js
+      maintenance-settings-view.js
+      url-learning-settings-view.js
       target-picker-view.js
     styles/
       panel.css
