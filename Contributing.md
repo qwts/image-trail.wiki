@@ -81,6 +81,24 @@ engineers must keep PRs intentionally small:
   before resolving it. Do not leave the user guessing from chat summaries, and
   do not resolve feedback without a visible explanation on the feedback itself.
 
+## File-size and architecture ratchet
+
+`npm run lint:size` compares changed source, test, and tooling files with the
+merge base on `main`. New production/tooling files are capped at 400 physical
+lines and new test files at 600. A legacy file already above its ceiling may
+stay the same size or shrink, but must not grow. The report includes a
+non-blocking next reduction target so cleanup can proceed incrementally without
+forcing cosmetic edits into feature work.
+
+When practical, a change that touches an oversized file should extract one
+coherent responsibility. Split by architectural role — domain rules,
+reducer/state transitions, adapters or repositories, controllers, views,
+registries, or shared test support — and preserve the existing import-layer
+boundaries. Do not satisfy the check by moving unrelated code into a generic
+helper or by deleting useful comments and whitespace. If a safe extraction is
+outside the PR's objective, leave the file no larger and create or link a
+focused follow-up issue.
+
 ## Agent operating rules
 
 Automated coding agents working in this repository must follow the same hygiene as
