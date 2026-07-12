@@ -26,4 +26,4 @@ links continue to work.
 
 ## Current Migration Issue
 
-- [Issue #213: Migrate repo docs to wiki pointers and tighten agent feedback workflow](https://github.com/qwtm/image-trail/issues/213)
+- [Issue #213: Migrate repo docs to wiki pointers and tighten agent feedback workflow](https://github.com/qwts/image-trail/issues/213)

@@ -6,7 +6,7 @@ documentation, issue-claim, branch, PR, or validation rules change.
 
 Image Trail is built in small, milestone-scoped slices. The canonical milestone,
 user-story, acceptance-test, ADR, and project notes live in the
-[GitHub wiki](https://github.com/qwtm/image-trail/wiki). Repository markdown docs
+[GitHub wiki](https://github.com/qwts/image-trail/wiki). Repository markdown docs
 are pointer stubs unless they are `AGENTS.md`, `CONTRIBUTING.md`, or root
 `README.md` or root `DESIGN.md`.
 
@@ -323,8 +323,8 @@ round-trip:
   feedback.
 - Longer-lived planning notes, retrospectives, operating procedures, and narrative
   project documentation should live in the
-  [GitHub wiki](https://github.com/qwtm/image-trail/wiki). The current migration is
-  tracked in [issue #71](https://github.com/qwtm/image-trail/issues/71). Link from
+  [GitHub wiki](https://github.com/qwts/image-trail/wiki). The current migration is
+  tracked in [issue #71](https://github.com/qwts/image-trail/issues/71). Link from
   repo docs to the wiki rather than duplicating content in both places.
 - If your change affects a milestone's deliverables or exit criteria, update
   `docs/milestones.md` and the relevant file in `docs/user-stories/` in the same PR

@@ -1,5 +1,5 @@
 > Originally moved from `docs/extension-port-use-cases.md` during issue
-> [#71](https://github.com/qwtm/image-trail/issues/71).
+> [#71](https://github.com/qwts/image-trail/issues/71).
 
 # Extension Port Use Cases for Test Automation
 

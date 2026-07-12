@@ -2,8 +2,8 @@
 
 This page captures the pCloud API investigation for Image Trail cloud backup
 support. It is the durable project note for issues
-[#122](https://github.com/qwtm/image-trail/issues/122) and
-[#166](https://github.com/qwtm/image-trail/issues/166).
+[#122](https://github.com/qwts/image-trail/issues/122) and
+[#166](https://github.com/qwts/image-trail/issues/166).
 
 ## Goal
 

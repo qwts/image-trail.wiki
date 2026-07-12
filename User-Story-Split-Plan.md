@@ -15,7 +15,7 @@ isProject: false
 ---
 
 > Originally moved from `docs/plans/user_story_split_a437f424.plan.md` during
-> issue [#71](https://github.com/qwtm/image-trail/issues/71).
+> issue [#71](https://github.com/qwts/image-trail/issues/71).
 
 # User Story Split Plan
 
@@ -62,4 +62,4 @@ After creating the files, verify that all 12 milestones from the source document
 # Moved From Repo
 
 Originally moved from `docs/plans/user_story_split_a437f424.plan.md` during
-issue [#71](https://github.com/qwtm/image-trail/issues/71).
+issue [#71](https://github.com/qwts/image-trail/issues/71).

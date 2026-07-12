@@ -79,7 +79,7 @@ steps, plus screenshots/videos/time-travel traces on failure — to GitHub Pages
 a stable per-PR URL, linked from the run summary:
 
 ```
-https://qwtm.github.io/image-trail/reports/pr-<number>/
+https://qwts.github.io/image-trail/reports/pr-<number>/
 ```
 
 Safeguards: deploys are serialized across PRs, skipped when the run's commit is

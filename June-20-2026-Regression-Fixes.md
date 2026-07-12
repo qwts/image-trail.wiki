@@ -1,5 +1,5 @@
 > Originally moved from `docs/2026-06-20-regression-fixes.md` during issue
-> [#71](https://github.com/qwtm/image-trail/issues/71).
+> [#71](https://github.com/qwts/image-trail/issues/71).
 
 # June 20 Regression Fix Notes
 
@@ -7,7 +7,7 @@ This note summarizes the image bookmark/preview regressions fixed on June 20, 20
 
 ## Pull Request
 
-- Draft PR: https://github.com/qwtm/image-trail/pull/68
+- Draft PR: https://github.com/qwts/image-trail/pull/68
 - Base branch: `codex/dev` (historical; development is now trunk-based on `main`)
 - Head branch: `codex/fix-m09-prereqs`
 

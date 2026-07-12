@@ -2,8 +2,8 @@
 
 Tracking issues:
 
-- [#71](https://github.com/qwtm/image-trail/issues/71): original long-lived docs migration
-- [#213](https://github.com/qwtm/image-trail/issues/213): strict repo-docs-as-pointers migration
+- [#71](https://github.com/qwts/image-trail/issues/71): original long-lived docs migration
+- [#213](https://github.com/qwts/image-trail/issues/213): strict repo-docs-as-pointers migration
 
 ## Goal
 

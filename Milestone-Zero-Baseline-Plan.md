@@ -21,7 +21,7 @@ isProject: false
 ---
 
 > Originally moved from `docs/plans/milestone_zero_baseline_fd2e7653.plan.md`
-> during issue [#71](https://github.com/qwtm/image-trail/issues/71).
+> during issue [#71](https://github.com/qwts/image-trail/issues/71).
 
 # Milestone 0 Completion Plan
 
@@ -87,4 +87,4 @@ Do not make the React/Vite decision here. The baseline should preserve the exist
 # Moved From Repo
 
 Originally moved from `docs/plans/milestone_zero_baseline_fd2e7653.plan.md`
-during issue [#71](https://github.com/qwtm/image-trail/issues/71).
+during issue [#71](https://github.com/qwts/image-trail/issues/71).
