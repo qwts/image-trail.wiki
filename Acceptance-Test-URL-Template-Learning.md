@@ -18,6 +18,10 @@
 - If a template is configured to hide excluded fields, the panel field list should show only the template's included fields while preserving a settings path to change or clear the template.
 - Parsed-field work-in-progress state is stored as extension-owned metadata for the current hostname/page and selected image context. It may restore active, successful, unchanged, failed, included/excluded, split-field, and draft URL state after panel close, extension reload, or page recovery.
 - Numeric parsed fields infer padding only from leading zeroes by default. For example, `001` increments to `002`, but `1000` decrements to `999`.
+- Parsed text fields accept empty values and delimiter-like input (`/`, `?`, `&`, `=`, `#`, and encoded spellings). The existing path/query rebuild rules apply, and the reparsed projected URL is authoritative even when token kinds, field ids, or field rows change.
+- Empty or otherwise invalid numeric edits are rejected, restore the visible canonical value, and show bounded feedback that does not include the attempted value.
+- A split-child value edit is accepted only when rebuilding and reparsing leaves its active split specification valid. An edit that changes the base token length or tokenization enough to invalidate the split is rejected and restored with bounded privacy-safe feedback.
+- Parsed-field editing captures a session baseline before the first transform. **Reset structure** appears when parsed topology differs from that baseline; it restores the exact baseline URL without saving a template, preserves current active/include/exclude/digit-width/split settings that remain valid, prunes invalid settings, and keeps **Reset all** available to restore the complete original field-state snapshot.
 - Users can set an explicit digit width for a parsed numeric field. Explicit widths are field-scoped parsed-field metadata, survive panel close/reopen for the same selected image context, and are not stored in Recents, pins/bookmarks, or originals.
 - Parsed query field step controls must not shift when a field becomes includable or included; repeated `-`/`+` clicks must not turn into an accidental Include/Exclude click.
 - Parsed-field resume state is not Recents, is not a pin/bookmark, and must not write to host-page `localStorage`.
@@ -40,5 +44,13 @@
 14. Set an explicit digit width such as `5` for a numeric field whose value is `999`; confirm the URL uses `00999`, close/reopen the panel, and confirm the width returns for the same selected image context.
 15. Navigate to a different selected image URL on the same page.
 16. Confirm stale parsed-field markers and digit-width overrides do not apply to the different image.
-17. Clear the template.
-18. Confirm it disappears from Settings and hidden fields are no longer hidden by that template.
+17. Clear a parsed text query value and confirm the projected URL retains the query container (for example, `key=`) while the reparsed field list becomes authoritative.
+18. Clear a whole parsed text path segment and confirm the projected URL and field list reflect the removed segment.
+19. Enter raw and encoded delimiter-like text in path and query fields; confirm location-specific URL encoding and the reparsed field rows match the resulting URL.
+20. Clear a numeric field; confirm its canonical value returns and a bounded error appears without echoing the attempted value.
+21. Apply a split, edit one child without invalidating the split, and confirm it remains split. Then clear or lengthen a child and confirm the edit is rejected, the value returns, and the split remains.
+22. After an accepted edit changes parsed topology, confirm **Reset structure** appears beside **Reset all**. Change valid Include/Exclude or digit-width state, choose **Reset structure**, and confirm the baseline URL returns while valid current settings remain and invalid settings are pruned.
+23. Confirm **Reset all** remains available and restores the original field-state snapshot.
+24. Repeat rejected numeric and split edits in privacy mode; confirm labels, titles, and feedback expose no field values.
+25. Clear the template.
+26. Confirm it disappears from Settings and hidden fields are no longer hidden by that template.
