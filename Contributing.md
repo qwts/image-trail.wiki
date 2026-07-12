@@ -122,7 +122,7 @@ human contributors, plus these extra rules:
   - <validation/manual test focus>
   Split risk: <none, or what may need separate issues/PRs>
   Out of scope: <anything intentionally deferred>
-  Expected PR: normal PR when local validation passes
+  Expected PR: draft PR opened automatically when local validation passes
   ```
 
   The plan can be brief, but it must be specific enough that another developer
@@ -171,6 +171,14 @@ human contributors, plus these extra rules:
   inspect it and preserve user work.
 - Verify before claiming success. At minimum run the same gate CI runs: lint,
   format check, tests, and build.
+- After implementation and required local validation pass, commit and push the
+  scoped branch and open a draft PR automatically. Do not stop at an uncommitted
+  or unpushed handoff merely because the user did not separately request
+  publication.
+- After opening the draft PR, inspect its checks and review feedback. Reply to
+  and address actionable comments, then resolve review threads only after the
+  fix or rationale is visible on the thread. Leave the PR in draft until the
+  user explicitly requests ready-for-review status.
 - If GitHub CodeQL or required checks exist on the PR, wait for them after pushing.
 - Keep the user-facing summary short and factual: what changed, what was tested,
   what remains.
