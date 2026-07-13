@@ -1,6 +1,6 @@
 # pCloud Provider Boundary
 
-Issue: #199
+Issues: #199, #203
 
 ## Scope
 
@@ -11,9 +11,12 @@ Issue: #199
 - Only `api.pcloud.com` and `eapi.pcloud.com` are accepted as API hosts.
 - Back up now creates a password-encrypted durable bookmarks/pins export and uploads it through the background pCloud provider.
 - The backup password is entered for that upload only and is not stored.
-- The background provider creates or reuses `/Image Trail/backups`, uploads with `nopartial=1` and `renameifexists=1`, waits for the uploaded file to appear in `listfolder`, downloads the uploaded bytes through `getfilelink`, and compares local SHA-256 before reporting success.
+- The background provider creates or reuses `/Image Trail/backups`, uploads with `nopartial=1` and `renameifexists=1`, waits for the uploaded file to appear in `listfolder`, and verifies the export before reporting success. The primary path downloads and byte-compares the remote file; the fallback compares pCloud SHA-1 with Image Trail's SHA-1 of the exported bytes.
+- Image Trail computes SHA-256 over the exact encrypted export bytes and records successful verification metadata in trusted extension storage.
+- Backup history is newest-first and limited to 20 records. Each record contains only provider, destination, filename, completion time, size, Image Trail SHA-256, and verification method. It never contains a provider token, password, or backup content.
+- Backup history remains visible after panel/page reload and pCloud disconnect.
 - On verification failure, the background provider attempts to delete the unverified pCloud file and returns a cleanup warning with the file id if deletion fails.
-- Choose restore file intentionally surfaces a next-slice message until restore listing/import work lands.
+- Choose restore file lists encrypted backups, downloads the selected artifact, and routes it through restore preview before import.
 
 ## Manual Check
 
@@ -31,12 +34,14 @@ Issue: #199
 9. Enter a cloud backup password of at least 4 characters.
 10. Click Back up now.
    Expected: the button enters a backing-up state, then reports an uploaded and verified pCloud file.
-11. Confirm the Cloud backup metadata shows filename, size, local SHA-256, API host, and `/Image Trail/backups`.
+11. Confirm Backup history shows pCloud, `/Image Trail/backups`, filename, completion time, size, Image Trail SHA-256, and whether downloaded bytes or pCloud checksum verified the export.
 12. Confirm pCloud contains the uploaded encrypted JSON file under `/Image Trail/backups`.
-13. Click Choose restore file.
-   Expected: the panel reports that restore selection is a later implementation slice.
-14. Click Disconnect.
-   Expected: provider returns to disconnected state and no token is exposed in the panel state or message payloads.
+13. Reload the page, reopen Image Trail Settings and pCloud, and confirm the same backup-history record remains visible.
+14. Click Choose restore file, select the uploaded backup, enter its password, and confirm restore preview appears before any import.
+15. Cancel the preview, then click Disconnect.
+    Expected: the provider returns to disconnected state and backup history remains visible.
+16. Inspect `chrome.storage.local` from the extension service worker.
+    Expected: `imageTrail.backupHistory` contains at most 20 sanitized metadata records; it contains no access token, password, or encrypted backup contents. The connection token record is removed after disconnect.
 
 The redirect registration must be updated whenever the installed extension ID changes.
 Unpacked builds without a manifest key derive their ID from the extension path, so a
@@ -44,5 +49,5 @@ different worktree can require a different pCloud redirect host.
 
 ## Follow-On Work
 
-- List and select restore candidates.
-- Add restore preview, duplicate detection, and backup history.
+- Chunk large cloud backups into a manifest-plus-parts format (#223).
+- Add opt-in local-only backup reminders without automatic uploads (#210).
