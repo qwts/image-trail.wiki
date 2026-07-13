@@ -17,6 +17,8 @@ Purpose: verify that cross-origin capture failures are explicit and recoverable 
 9. Verify capture succeeds, or verify the extension records a clean remote-only failure if the browser, CDN, quota, size, or CORS behavior still prevents local original storage.
 10. Repeat from a clean permission state, deny the prompt, and verify the same source remains selected with an explicit retryable failure.
 11. Click **Dismiss** and verify the failure and its retained retry context clear together.
+12. Repeat the permission-needed state for a recent row and a queue row, delete that source row, and verify the retry action clears without opening a permission prompt.
+13. Delete the source while an approved retry is completing and verify any captured bytes are removed instead of becoming an orphaned original.
 
 ## Expected Result
 
@@ -24,7 +26,9 @@ Purpose: verify that cross-origin capture failures are explicit and recoverable 
 - Permission-related failures are distinguishable from quota, size, CORS, and network failures.
 - Permission retry uses the same target, history row, or bookmark that initiated the failed capture.
 - Denial leaves the failure retryable; success returns through the normal stored-original save and refresh flow.
+- Removing the retained recent or queue source cancels its retry before another permission request.
 - Failed captures do not leave corrupt or partial blob records.
+- A source deletion racing with capture completion deletes the detached captured blob.
 - A remote-only record remains valid when local original storage is not possible.
 
 ## Current validation constraint
