@@ -6,6 +6,7 @@ are pointer stubs unless they are compact agent instructions or entrypoints.
 ## Start Here
 
 - [Contributing](Contributing)
+- [Versioning and Releases](Versioning-and-Releases)
 - [Docs Migration Plan](Docs-Migration-Plan)
 - [Repo Documentation Pointer Map](Repo-Documentation-Pointer-Map)
 - [Agent Feedback And Environment Notes](Agent-Feedback-And-Environment-Notes)

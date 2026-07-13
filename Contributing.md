@@ -10,6 +10,9 @@ user-story, acceptance-test, ADR, and project notes live in the
 are pointer stubs unless they are `AGENTS.md`, `CONTRIBUTING.md`, or root
 `README.md` or root `DESIGN.md`.
 
+The changeset requirement, development/release build identity, and automated
+version PR flow are defined in [Versioning and Releases](Versioning-and-Releases).
+
 ## Before you open a PR
 
 1. **Read the relevant user story** and matching milestone page in the wiki.
