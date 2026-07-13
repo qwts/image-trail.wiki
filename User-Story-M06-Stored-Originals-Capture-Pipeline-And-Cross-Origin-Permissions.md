@@ -139,4 +139,7 @@ These can be added if the existing repository names become too ambiguous:
 ## Open Questions
 
 - Should thumbnails be stored in the same blob store as originals or as separate bounded records?
-- What is the exact UX wording for optional origin permission prompts?
+
+## Resolved Decisions
+
+- A permission-needed capture names the required origin and offers **Grant permission and retry** beside **Dismiss**. Approval retries the same target/history/bookmark capture automatically; denial preserves a retryable failure.
