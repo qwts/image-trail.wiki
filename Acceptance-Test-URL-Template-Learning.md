@@ -13,6 +13,9 @@
   - Same path/query shape can apply to URLs with the same structural field layout.
   - Broad site match applies to the hostname only.
 - Settings must show learned templates for the current hostname and allow users to clear them.
+- Settings may offer up to four deduplicated stepping presets derived from the current URL: numbered filename, gallery path, gallery query, and all detected numeric fields.
+- A preset must show its exact structural field labels before save, exclude session-only split child fields, and persist as an ordinary URL template rather than a second settings format.
+- Saving a preset must not navigate or make an image request. Later Previous/Next use remains subject to the request governor and neighbor preload behavior.
 - Reloading or reopening the panel on the same hostname restores the active template's included fields for Previous/Next navigation.
 - Settings must allow the active template's included fields to be reviewed and changed without clearing the template.
 - If a template is configured to hide excluded fields, the panel field list should show only the template's included fields while preserving a settings path to change or clear the template.
@@ -52,5 +55,9 @@
 22. After an accepted edit changes parsed topology, confirm **Reset structure** appears beside **Reset all**. Change valid Include/Exclude or digit-width state, choose **Reset structure**, and confirm the baseline URL returns while valid current settings remain and invalid settings are pruned.
 23. Confirm **Reset all** remains available and restores the original field-state snapshot.
 24. Repeat rejected numeric and split edits in privacy mode; confirm labels, titles, and feedback expose no field values.
-25. Clear the template.
-26. Confirm it disappears from Settings and hidden fields are no longer hidden by that template.
+25. With a URL containing numeric filename, path, or query fields, open Settings and review Stepping presets.
+26. Confirm no more than four deduplicated presets appear, each lists the exact field labels it will include, and split child fields are not offered.
+27. Save one preset and confirm a normal URL template becomes active with precisely those included fields, without changing the selected image or issuing navigation.
+28. Use Previous/Next and confirm the saved preset steps through the existing throttled and preloaded navigation path.
+29. Clear the template.
+30. Confirm it disappears from Settings and hidden fields are no longer hidden by that template.
