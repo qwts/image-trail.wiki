@@ -45,6 +45,9 @@ Purpose: verify that an explicitly captured original image is stored locally in 
 7. Repeat with a cross-origin missing original that needs optional permission.
 8. Verify repair pauses at the permission boundary, names the required origin, and retains the normal grant-and-retry action.
 9. Grant permission and retry, then verify the selected pin receives the captured original without moving in the queue.
+10. Replace a referenced original row with a thumbnail row using the same blob ID, then repeat repair.
+11. Verify the row is treated as missing and re-captured instead of being reported as already present.
+12. Repeat with a malformed blob row that fails stored-original schema validation and verify the same missing/repair behavior.
 
 ## Expected Result
 
@@ -53,4 +56,4 @@ Purpose: verify that an explicitly captured original image is stored locally in 
 - Storage usage counts and byte totals reflect the capture and deletion.
 - Pinning a recent persists only the chosen row, while capturing a recent persists both the durable pin/bookmark metadata and the linked original bytes.
 - Successful Pin and Capture actions keep visible recent rows honest by showing durable pin/capture state and removing duplicate primary actions without making Recents durable memory.
-- Repair checks only selected durable pins with key-only blob existence checks, never loads or serializes ciphertext during verification, does not duplicate present blobs, and preserves queue order while restoring missing originals through the normal permission-aware capture path.
+- Repair checks only selected durable pins through the schema-valid original-presence index, never loads or serializes ciphertext during verification, treats thumbnail and malformed rows as missing, does not duplicate present originals, and preserves queue order while restoring missing originals through the normal permission-aware capture path.
