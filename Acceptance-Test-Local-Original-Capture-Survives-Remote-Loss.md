@@ -34,6 +34,18 @@ Purpose: verify that an explicitly captured original image is stored locally in 
 10. Reload the panel during the same extension session.
 11. Verify the captured bookmark remains in the queue and can preview/download from the stored original when unlocked.
 
+## Missing-Original Repair Coverage
+
+1. Create three durable queue pins: one with a present encrypted original, one with stored-original metadata whose encrypted blob has been removed, and one without stored-original metadata.
+2. Record each pin's queue order and `queueUpdatedAt`.
+3. Unlock encrypted storage, select all three rows, and choose `Repair selected originals`.
+4. Verify the present original is not re-captured.
+5. Verify the metadata-only and missing-blob originals are captured and linked to their existing durable pins.
+6. Verify queue order and every `queueUpdatedAt` remain unchanged.
+7. Repeat with a cross-origin missing original that needs optional permission.
+8. Verify repair pauses at the permission boundary, names the required origin, and retains the normal grant-and-retry action.
+9. Grant permission and retry, then verify the selected pin receives the captured original without moving in the queue.
+
 ## Expected Result
 
 - The image is not dependent on the original remote URL after capture.
@@ -41,3 +53,4 @@ Purpose: verify that an explicitly captured original image is stored locally in 
 - Storage usage counts and byte totals reflect the capture and deletion.
 - Pinning a recent persists only the chosen row, while capturing a recent persists both the durable pin/bookmark metadata and the linked original bytes.
 - Successful Pin and Capture actions keep visible recent rows honest by showing durable pin/capture state and removing duplicate primary actions without making Recents durable memory.
+- Repair checks only selected durable pins, does not duplicate present blobs, and preserves queue order while restoring missing originals through the normal permission-aware capture path.

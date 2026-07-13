@@ -28,6 +28,7 @@ This milestone adds bounded stored-original capture, local blob persistence, ima
 - Add remote-only fallback records when the user attempted capture but bytes cannot be stored.
 - Add SHA-256 or equivalent exact-byte identity for dedupe and future vector/idempotency workflows.
 - Add storage usage and deletion behavior for stored originals.
+- Add an explicit repair action for selected durable pins whose stored-original reference is absent or points to a missing encrypted blob.
 
 ## Out Of Scope
 
@@ -88,6 +89,7 @@ These can be added if the existing repository names become too ambiguous:
 - Stored original recall displays local bytes without remote network dependency.
 - Delete removes or cleanly detaches blob records and updates storage usage.
 - Remote-only fallback records preserve the attempted capture state when bytes cannot be stored.
+- Selected repair verifies encrypted blob references, re-captures only missing originals through the existing origin-permission flow, and preserves durable queue order.
 
 ## Planning Discipline To Apply Before Build
 
@@ -112,6 +114,7 @@ These can be added if the existing repository names become too ambiguous:
 - Attempt third-party CDN capture, grant permission, and verify success.
 - Attempt oversized image and verify bounded rejection/status.
 - Delete captured original and verify blob/reference cleanup and storage usage update.
+- Remove a selected pin's encrypted blob while retaining its metadata reference, run repair, and verify that the original is re-captured without changing `queueUpdatedAt`.
 
 ## Acceptance Criteria Coverage Review
 
@@ -143,3 +146,4 @@ These can be added if the existing repository names become too ambiguous:
 ## Resolved Decisions
 
 - A permission-needed capture names the required origin and offers **Grant permission and retry** beside **Dismiss**. Approval retries the same target/history/bookmark capture automatically; denial preserves a retryable failure.
+- Missing-original repair is an explicit action on selected durable queue rows. It verifies referenced encrypted blobs before capture, reuses the existing permission-aware capture pipeline, pauses at the first permission boundary, and does not change `queueUpdatedAt`.
