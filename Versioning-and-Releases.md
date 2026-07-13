@@ -3,7 +3,7 @@
 Image Trail uses Changesets to accumulate release intent on `main`. Product PRs
 do not bump the installed extension version directly. A dedicated workflow
 creates or updates one ready version PR that consumes accumulated changesets,
-updates the changelog, and synchronizes the package and extension versions.
+updates the changelog, and synchronizes every committed version artifact.
 
 Publishing to the Chrome Web Store or GitHub Releases is not automated by this
 workflow. Merging a version PR records the release version in the repository;
@@ -13,6 +13,8 @@ distribution remains a separate, explicitly authorized operation.
 
 - `package.json` is the Changesets version source.
 - `extension/manifest.json` must carry the exact same version.
+- The top-level and root-package `package-lock.json` version fields must carry
+  the exact same version.
 - Release versions are stable three-component semantic versions such as
   `0.2.0`. Prerelease or build suffixes are not copied into the manifest.
 - Chrome's manifest version remains numeric: one to four dot-separated integers,
@@ -40,6 +42,11 @@ Choose the semantic bump that matches the release impact:
 - `minor` for compatible features;
 - `major` for intentionally incompatible behavior or data contracts.
 
+The version-policy gate parses each changed changeset. Its frontmatter must
+name `image-trail` with a `patch`, `minor`, or `major` bump. Empty or malformed
+changesets, `none` bumps, unknown packages, and changesets that omit
+`image-trail` fail validation.
+
 The summary becomes a `CHANGELOG.md` entry, so describe the user or operator
 impact rather than implementation mechanics.
 
@@ -58,8 +65,11 @@ users, permissions, storage behavior, or shipped output change.
 
 `npm run check:version-policy` enforces both halves of the policy:
 
-1. `package.json` and `extension/manifest.json` are synchronized and valid.
-2. Release-impacting extension diffs have a changeset or an explicit exemption.
+1. `package.json`, `extension/manifest.json`, and both root
+   `package-lock.json` version fields are synchronized and valid.
+2. Release-impacting extension diffs have a valid changeset or an explicit
+   exemption. A version PR may consume changesets only when the package version
+   advances from its base.
 
 The command runs in `npm run ci` and the required `CI` workflow. Builds also
 check that `extension/dist/build-info.json` matches the manifest version and
@@ -86,7 +96,8 @@ Every push to `main` runs `.github/workflows/version-pr.yml`:
 2. It runs `npm run changeset:version`.
 3. Changesets updates `package.json` and `CHANGELOG.md` and consumes the entries.
 4. `scripts/sync-manifest-version.mjs` validates the new Chrome-compatible
-   version and copies it to `extension/manifest.json`.
+   version and copies it to `extension/manifest.json` plus both root
+   `package-lock.json` version fields.
 5. The action creates or updates one ready PR titled
    `chore: version Image Trail`.
 
@@ -98,7 +109,8 @@ merge, or publish the PR.
 Before merging:
 
 1. Confirm the changelog contains the intended accumulated changes.
-2. Confirm `package.json` and `extension/manifest.json` have the same version.
+2. Confirm `package.json`, `extension/manifest.json`, and both root
+   `package-lock.json` version fields have the same version.
 3. Run `npm run ci`.
 4. Run `npm run build:release` and inspect
    `extension/dist/build-info.json` for the expected version and release mode.
