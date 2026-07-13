@@ -5,9 +5,11 @@ do not bump the installed extension version directly. A dedicated workflow
 creates or updates one ready version PR that consumes accumulated changesets,
 updates the changelog, and synchronizes every committed version artifact.
 
-Publishing to the Chrome Web Store or GitHub Releases is not automated by this
-workflow. Merging a version PR records the release version in the repository;
-distribution remains a separate, explicitly authorized operation.
+Merging a version PR records the release version in the repository. A separate,
+explicitly triggered Release workflow validates that version, creates a tag when
+needed, builds a Chrome Web Store-compatible ZIP, and publishes the ZIP plus its
+SHA-256 checksum on a GitHub Release. Chrome Web Store upload and publication
+remain manual owner operations.
 
 ## Version policy
 
@@ -82,11 +84,24 @@ npm run check:version
 npm run check:changeset
 npm run build
 npm run build:release
+npm run package:release
 ```
 
 `npm run build` writes `mode: "local"` with commit, branch when available, and
 the local worktree label. `npm run build:release` writes `mode: "release"` and
 sets the worktree field to `null`; commit and branch still identify the source.
+
+`npm run package:release` runs the release build and writes:
+
+- `release/image-trail-vX.Y.Z.zip`
+- `release/image-trail-vX.Y.Z.zip.sha256`
+
+The archive contains the contents of `extension/dist`, not the directory itself,
+so `manifest.json` and `build-info.json` are at the ZIP root. The packager rejects
+version drift, a non-release build identity, unsafe archive paths, symbolic links,
+macOS metadata, and an archive whose contents differ from the validated build.
+It requires the `zip` and `unzip` commands available on macOS and GitHub's Ubuntu
+runners.
 
 ## Version PR workflow
 
@@ -101,8 +116,9 @@ Every push to `main` runs `.github/workflows/version-pr.yml`:
 5. The action creates or updates one ready PR titled
    `chore: version Image Trail`.
 
-The workflow has no publish command and does not tag, create releases, approve,
-merge, or publish the PR.
+The version-PR workflow has no publish command and does not tag, create releases,
+approve, merge, or publish the PR. Release creation is owned by the separate
+`.github/workflows/release.yml` workflow.
 
 ## Reviewing and merging a version PR
 
@@ -117,6 +133,58 @@ Before merging:
 5. Merge only when that version is intended to become the repository's release
    baseline.
 
-Chrome Web Store packaging/publishing and GitHub Release creation require their
-own documented workflow and authorization; they are not implied by merging the
-version PR.
+Merging the version PR does not cut a release. Continue with the explicit release
+flow below only when that exact version is intended for distribution.
+
+## Cutting a release
+
+Preferred flow:
+
+1. Merge the ready version PR and wait for required checks on `main`.
+2. Open **Actions → Release → Run workflow**.
+3. Select `main` and enter the exact `package.json` version without the `v`
+   prefix, for example `0.2.4`.
+4. The workflow validates `main`, runs `npm run ci`, builds and verifies the
+   release package, creates or reuses tag `v0.2.4` at that exact commit, and
+   creates the GitHub Release.
+
+The equivalent tag-driven flow is:
+
+```sh
+git switch main
+git pull --ff-only
+git tag -a v0.2.4 -m "Image Trail v0.2.4"
+git push origin v0.2.4
+```
+
+A pushed tag must exactly match the package/manifest version and its commit must
+be on `main`. Otherwise the workflow stops before publishing. Rerunning a release
+refreshes the ZIP and checksum assets with `--clobber`; it does not rewrite the
+release notes.
+
+While Image Trail's repository status is pre-release, the workflow marks GitHub
+Releases as prereleases even though the Chrome manifest uses stable numeric
+versions. Removing that marker requires an explicit release-readiness change; it
+must not happen implicitly because a version PR merged.
+
+## Downloading or submitting the package
+
+The GitHub Release exposes the exact same ZIP for both uses:
+
+- users can download it, extract it, and load the extracted directory as an
+  unpacked extension;
+- an owner can upload the ZIP directly in the Chrome Web Store dashboard because
+  `manifest.json` is already at the archive root.
+
+Verify a downloaded package with the adjacent checksum file:
+
+```sh
+shasum -a 256 -c image-trail-v0.2.4.zip.sha256
+```
+
+Do not re-zip the repository or `extension/dist` directory: doing so can add an
+extra parent directory or local-development files. Chrome Web Store listing
+copy, privacy/data-use answers, permission justifications, screenshots, review
+instructions, upload, and publication are tracked separately from release
+packaging. The workflow contains no store credentials and cannot submit or
+publish the extension.

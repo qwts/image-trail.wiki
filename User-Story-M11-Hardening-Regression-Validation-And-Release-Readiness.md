@@ -2,122 +2,95 @@
 
 # M11: Hardening, Regression Validation, And Release Readiness
 
-**Order:** 11  
-**Type:** Hardening
+**Order:** 11
 
----
+**Type:** Release gate
 
-## User Story
+**Status:** in progress
 
-As a developer, I want the extension to be reliable, recoverable, and privacy-conscious before treating it as the primary workflow.
+## Goal
 
-## Source Context
+Prove that the extension is reliable, recoverable, privacy-conscious, and
+distributable before removing the repository's pre-release status or treating it
+as the primary workflow. This milestone collects evidence and closes blockers; it
+does not absorb new feature work.
 
-This milestone validates Brave/Chromium behavior, storage migrations, encryption boundaries, permission prompts, request throttling, data recovery, and regression parity against the bookmarklet baseline.
+## Completed foundation
 
----
+- [x] Required CI covers version policy, lint, formatting, acceptance coverage,
+  unit/DOM coverage, build, Storybook, path-filtered E2E, CodeQL, type coverage,
+  file-size limits, and product invariants.
+- [x] Recents persistence, `queueUpdatedAt` ordering, and Recall queue-producer
+  boundaries have executable invariant checks.
+- [x] Host access uses action-driven injection plus explicit optional-origin
+  grants; broad install-time host access was removed in #57.
+- [x] Changesets, synchronized package/manifest/lock versions, release build
+  identity, and a rolling version PR were implemented in #387.
+- [x] User-visible flows have an acceptance-coverage map and browser/manual test
+  guidance.
 
-## Scope
+## Remaining tracked work
 
-- Run manual regression tests against M00 fixtures.
-- Verify Brave-specific behavior for extension injection, storage, permissions, image loading, canvas restrictions, and downloads.
-- Review host permission posture.
-- Review encrypted record and key-wrapping assumptions.
-- Test migration failure and recovery behavior.
-- Test import/export restore path with a clean profile.
-- Test storage growth, deletion, and orphan cleanup.
-- Test automation stop/throttle behavior.
-- Document known limitations and recovery steps.
+- [ ] #501 — cut validated GitHub Release assets: a downloadable and Chrome Web
+  Store-ready ZIP plus SHA-256 checksum.
+- [ ] #502 — prepare Chrome Web Store listing assets, privacy/data-use answers,
+  permission justifications, public support/privacy links, and reviewer steps.
+- [ ] #503 — run the final clean-profile regression and recovery sweep and record
+  exact evidence, known limitations, and recovery instructions.
+- [ ] #13 — record the M10 React/Vite decision. Deferral is acceptable, but the
+  decision gate cannot remain ambiguous when M11 closes.
 
-## Out Of Scope
+Defects discovered by #502 or #503 receive focused blocker issues. They are not
+fixed by silently expanding those evidence tickets.
 
-- Server integration.
-- Mobile ingestion.
-- Photo-library replacement semantics.
-- Vector search.
+## Final regression checklist
 
-## Exit Criteria
+Issue #503 owns the execution record for one exact release-candidate commit:
 
-- Known bookmarklet workflows pass or have documented intentional changes.
-- Clean install, upgrade, import, export, and delete flows are manually verified.
-- Permission prompts are narrow and understandable.
-- Storage usage and cleanup behavior are verified.
-- No known migration can silently destroy readable prior data.
-- Known limitations are documented before daily use.
+- [ ] clean install and first action-driven injection in Brave/Chromium;
+- [ ] upgrade and IndexedDB migration from the most recent practical prior
+  version;
+- [ ] encrypted export followed by clean-profile import/restore;
+- [ ] delete, orphan cleanup, and bounded storage-growth behavior;
+- [ ] permission denial, grant, retry, and least-privilege prompts;
+- [ ] automation stop, throttling, cancellation, and interruption behavior;
+- [ ] bookmarklet parity flows from the extension-port acceptance baseline;
+- [ ] intentional behavior differences documented with their rationale;
+- [ ] known limitations and actionable recovery steps published;
+- [ ] required automated gates pass on the tested commit.
 
-## Primary Artifacts
+Each row must end as passed, intentionally changed, or blocked by a linked issue.
+A chat summary or broad “tested manually” statement is not evidence.
 
-- `docs/manual-regression-checklist.md`
-- [Privacy and permissions review](Privacy-And-Permissions-Review)
-- `docs/storage-and-recovery-notes.md`
-- `docs/known-limitations.md`
+## Store and distribution checklist
 
----
+Issues #501 and #502 jointly own this boundary:
 
-## Documentation Review Complete
+- [ ] version, manifest, lockfile, changelog, and release build identity agree;
+- [ ] release ZIP has `manifest.json` at its root and matches its SHA-256 file;
+- [ ] the GitHub Release is marked prerelease while repository status remains
+  pre-release;
+- [ ] single-purpose, permission, and data-use disclosures match shipped behavior;
+- [ ] screenshots, icons, descriptions, category, support URL, and privacy URL are
+  ready;
+- [ ] reviewer steps require no private maintainer credentials;
+- [ ] an owner manually uploads the exact #501 ZIP when submission is authorized.
 
-- **Reviewed source context:** Acceptance baseline, behavior map parity checklist, permission/privacy/storage plans, all milestone outputs.
-- **Most important build guardrails:** evidence-based release review, clean install/upgrade/recovery validation, permission audit, storage/key audit.
-- **Acceptance criteria added from review:** manual regression artifacts, known limitations, recovery notes, documented intentional behavior changes.
-- **Still intentionally out of scope:** new feature expansion, server integration, mobile ingestion, photo-library replacement, vector search.
+Release automation must not contain Chrome Web Store credentials or silently
+publish. Store submission and rollout remain explicit owner actions.
 
-## Acceptance Scenarios
+## Close criteria
 
-- All known bookmarklet parity workflows pass or are documented as intentional changes with migration notes.
-- Clean install, upgrade, migration failure, export/import restore, delete/orphan cleanup, and storage pressure paths are verified.
-- Permission prompts are narrow, understandable, and tied to explicit user actions.
-- Encryption/key wrapping assumptions are reviewed; no long-lived raw keys are found in plaintext storage.
-- Automation/request governance cannot runaway under stress/manual interruption.
-- Known limitations and recovery steps are documented before daily use.
-- Manual regression checklist, privacy review, storage/recovery notes, and known limitations artifacts exist.
+M11 and parent issue #14 can close only when:
 
-## Planning Discipline To Apply Before Build
+1. #501, #502, and #503 are complete;
+2. #13 records an adopt-or-defer decision;
+3. every final checklist row has evidence or a resolved blocker;
+4. no open blocker can cause data loss, plaintext key exposure, uncontrolled
+   requests, misleading permissions, or unrecoverable migration failure;
+5. the exact candidate commit passes required automated gates; and
+6. the known-limitations/recovery record is reviewed before release status
+   changes.
 
-- **Shift-left validation:** confirm contracts, threat model notes, edge cases, and regression checks before implementation begins. Add fixtures or manual checks before wiring broad UI behavior.
-- **DRY and explicit interfaces:** centralize repeated schemas, actions, repository calls, status codes, and DOM cleanup primitives rather than copying logic into views.
-- **Single responsibility:** keep parser, storage, crypto, target DOM integration, background permissions, and UI rendering in their own bounded modules.
-- **React-ready modularity:** views should render from serializable state and dispatch named actions; no view should own parser, crypto, persistence, network governance, or target-image business rules.
-- **Change isolation:** volatile browser APIs, storage formats, permission prompts, LLM endpoints, and future React/Vite rendering must sit behind adapters.
-- **Secure/testable defaults:** default to least privilege, bounded storage/request behavior, typed validation, and pure core functions that can be tested without DOM, network, or extension APIs.
-
-## Implementation Notes
-
-- Use Release Checklist and Threat Model Review patterns; hardening is evidence collection, not feature expansion.
-- Run parity tests from M00 through M09 and update docs with exact pass/fail/deferral.
-- Audit module boundaries for React-ready and framework-independent core promises.
-- Verify observability/status messages are sufficient for user recovery without exposing sensitive data.
-
-## Test Notes
-
-- Run manual regression checklist across Brave/Chromium.
-- Test clean profile import/export restore.
-- Inspect storage for raw key/plaintext sensitive data.
-- Stress automation/request caps and stop behavior.
-
-## Acceptance Criteria Coverage Review
-
-### Missing Before This Planning Pass
-
-- Placeholder sections made the story impossible to execute or verify without rediscovering requirements from the broader docs.
-- The story did not explicitly state the reviewed source documents, the module boundaries that must not be crossed, or the framework-adoption constraints.
-- The story did not call out the concrete pass/fail acceptance criteria needed to prove manual regression artifacts, known limitations, recovery notes, documented intentional behavior changes.
-- The story did not explicitly separate new feature expansion, server integration, mobile ingestion, photo-library replacement, vector search from the work that should be implemented in this milestone.
-
-### Added In This Planning Pass
-
-- Added a documentation-review completion block tying this story to: Acceptance baseline, behavior map parity checklist, permission/privacy/storage plans, all milestone outputs.
-- Added concrete acceptance scenarios for manual regression artifacts, known limitations, recovery notes, documented intentional behavior changes.
-- Added implementation notes that preserve evidence-based release review, clean install/upgrade/recovery validation, permission audit, storage/key audit.
-- Added test notes that can be converted into manual regression checks or automated fixtures before integration.
-- Added open questions for decisions that remain unresolved but should not block documenting the intended architecture.
-
-### Coverage Status
-
-- All placeholder planning sections for this story are filled.
-- The milestone is now traceable from docs to acceptance criteria to implementation patterns and test notes.
-- Remaining uncertainty is isolated under **Open Questions** rather than hidden as missing acceptance criteria.
-
-## Open Questions
-
-- Which items block daily use versus can be documented known limitations?
-- What minimal automated regression suite should gate future changes after M11?
+Server integration, mobile ingestion, photo-library replacement semantics,
+vector search, and unrelated feature expansion remain out of scope.
