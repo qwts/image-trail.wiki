@@ -5,6 +5,7 @@ Issue: #199
 ## Scope
 
 - Settings shows the Cloud backup pCloud provider in the live Import / Export utility stack.
+- Connect pCloud requests optional access only to `https://*.pcloud.com/*` before OAuth; denial does not open OAuth or store a token.
 - Connect pCloud uses the browser extension OAuth token flow through `chrome.identity.launchWebAuthFlow`.
 - The pCloud OAuth access token is stored only in background-owned extension storage and is not returned to the content script or panel UI.
 - Only `api.pcloud.com` and `eapi.pcloud.com` are accepted as API hosts.
@@ -18,17 +19,19 @@ Issue: #199
 
 1. Load the unpacked extension and open Settings.
 2. Expand Cloud backup and confirm pCloud starts disconnected.
-3. Click Connect pCloud and complete the pCloud authorization.
-4. Confirm the provider returns to connected state with the API host visible.
-5. Capture or pin at least one durable queue record.
-6. Enter a cloud backup password of at least 4 characters.
-7. Click Back up now.
+3. Click Connect pCloud and confirm Chromium requests access only to pCloud hosts.
+4. Deny once and confirm OAuth does not open, the provider stays disconnected, and the error explains how to retry.
+5. Click Connect pCloud again, approve the pCloud request, and complete authorization.
+6. Confirm the provider returns to connected state with the API host visible.
+7. Capture or pin at least one durable queue record.
+8. Enter a cloud backup password of at least 4 characters.
+9. Click Back up now.
    Expected: the button enters a backing-up state, then reports an uploaded and verified pCloud file.
-8. Confirm the Cloud backup metadata shows filename, size, local SHA-256, API host, and `/Image Trail/backups`.
-9. Confirm pCloud contains the uploaded encrypted JSON file under `/Image Trail/backups`.
-10. Click Choose restore file.
+10. Confirm the Cloud backup metadata shows filename, size, local SHA-256, API host, and `/Image Trail/backups`.
+11. Confirm pCloud contains the uploaded encrypted JSON file under `/Image Trail/backups`.
+12. Click Choose restore file.
    Expected: the panel reports that restore selection is a later implementation slice.
-11. Click Disconnect.
+13. Click Disconnect.
    Expected: provider returns to disconnected state and no token is exposed in the panel state or message payloads.
 
 ## Follow-On Work

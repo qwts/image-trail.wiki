@@ -31,6 +31,8 @@ Purpose: verify that cross-origin capture failures are explicit and recoverable 
 - A source deletion racing with capture completion deletes the detached captured blob.
 - A remote-only record remains valid when local original storage is not possible.
 
-## Current validation constraint
+## Validation layers
 
-Issue #62 automates retry-context lifecycle, CTA routing, grant success, denial, dismissal, and source linkage. The live Chrome prompt cannot be reproduced while the manifest still grants all HTTP/HTTPS hosts. Run the browser prompt portion of this acceptance test with #57 when broad `host_permissions` are removed.
+- Issue #62 automates retry-context lifecycle, CTA routing, source linkage, deletion races, and completion cleanup.
+- Issue #57 removes required all-sites access so the live Chromium approval and denial prompts are reachable.
+- Playwright uses a generated-only local fixture grant because browser-level extension permission prompts are outside the page automation surface; run steps 8 and 10 in a headful unpacked-extension session.

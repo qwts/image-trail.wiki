@@ -48,7 +48,7 @@ This milestone validates Brave/Chromium behavior, storage migrations, encryption
 ## Primary Artifacts
 
 - `docs/manual-regression-checklist.md`
-- `docs/privacy-and-permissions-review.md`
+- [Privacy and permissions review](Privacy-And-Permissions-Review)
 - `docs/storage-and-recovery-notes.md`
 - `docs/known-limitations.md`
 

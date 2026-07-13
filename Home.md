@@ -20,6 +20,7 @@ are pointer stubs unless they are compact agent instructions or entrypoints.
 - [Architecture Decision Records](Architecture-Decision-Records)
 - [Deprecated Bookmarklet](Deprecated-Bookmarklet)
 - [Extension Build Milestones](Extension-Build-Milestones)
+- [Privacy And Permissions Review](Privacy-And-Permissions-Review)
 
 Repo paths are retained as pointer stubs so existing issue, PR, and comment
 links continue to work.
