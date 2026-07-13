@@ -37,6 +37,9 @@ Suggested disclosure:
 - Page injection still works through `activeTab` when unrelated optional origins are denied.
 - A denied image-origin request remains a named, retryable remote-only capture state.
 - A denied pCloud request does not open OAuth or store a token and shows an explicit disconnected error.
+- pCloud OAuth uses `https://<extension-id>.chromiumapp.org/pcloud`; the installed
+  extension ID must be registered as an allowed redirect host in the pCloud app
+  before Connect pCloud can complete authorization.
 - If a previously granted origin is revoked, the next protected operation returns to its permission-needed path.
 - Existing pCloud users who revoke host access can disconnect and reconnect to approve the narrow pCloud host pattern again.
 
