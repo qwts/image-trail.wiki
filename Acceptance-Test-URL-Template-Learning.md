@@ -16,6 +16,7 @@
 - Settings may offer up to four deduplicated stepping presets derived from the current URL: numbered filename, gallery path, gallery query, and all detected numeric fields.
 - A preset must show its exact structural field labels before save, exclude session-only split child fields, and persist as an ordinary URL template rather than a second settings format.
 - Saving a preset must not navigate or make an image request. Later Previous/Next use remains subject to the request governor and neighbor preload behavior.
+- Numeric and hex path fields, including numbered filenames, use the same governed Previous/Next navigation pipeline as numeric and hex query fields.
 - Reloading or reopening the panel on the same hostname restores the active template's included fields for Previous/Next navigation.
 - Settings must allow the active template's included fields to be reviewed and changed without clearing the template.
 - If a template is configured to hide excluded fields, the panel field list should show only the template's included fields while preserving a settings path to change or clear the template.

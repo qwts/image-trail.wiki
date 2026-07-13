@@ -86,7 +86,7 @@ This milestone extracts and ports URL parsing, URL rebuilding, token field movem
 - If a user manually excludes an automatically included field, later successful
   loads for that field do not automatically include it again during the current
   target session. Manual Include can opt it back in.
-- Global Previous/Next changes all included numeric/hex query fields together
+- Global Previous/Next changes all included numeric/hex path and query fields together
   and falls back to the default numeric/hex field when nothing is included.
 - Hex fields show their decimal value nearby so users can reason about both
   representations while editing.
