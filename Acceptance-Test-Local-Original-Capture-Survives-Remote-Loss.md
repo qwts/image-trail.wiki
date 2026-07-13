@@ -53,4 +53,4 @@ Purpose: verify that an explicitly captured original image is stored locally in 
 - Storage usage counts and byte totals reflect the capture and deletion.
 - Pinning a recent persists only the chosen row, while capturing a recent persists both the durable pin/bookmark metadata and the linked original bytes.
 - Successful Pin and Capture actions keep visible recent rows honest by showing durable pin/capture state and removing duplicate primary actions without making Recents durable memory.
-- Repair checks only selected durable pins, does not duplicate present blobs, and preserves queue order while restoring missing originals through the normal permission-aware capture path.
+- Repair checks only selected durable pins with key-only blob existence checks, never loads or serializes ciphertext during verification, does not duplicate present blobs, and preserves queue order while restoring missing originals through the normal permission-aware capture path.

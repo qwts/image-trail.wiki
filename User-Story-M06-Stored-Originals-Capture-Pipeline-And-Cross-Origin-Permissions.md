@@ -89,7 +89,7 @@ These can be added if the existing repository names become too ambiguous:
 - Stored original recall displays local bytes without remote network dependency.
 - Delete removes or cleanly detaches blob records and updates storage usage.
 - Remote-only fallback records preserve the attempted capture state when bytes cannot be stored.
-- Selected repair verifies encrypted blob references, re-captures only missing originals through the existing origin-permission flow, and preserves durable queue order.
+- Selected repair verifies encrypted blob references with key-only existence checks that do not load or serialize ciphertext, re-captures only missing originals through the existing origin-permission flow, and preserves durable queue order.
 
 ## Planning Discipline To Apply Before Build
 
