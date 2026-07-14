@@ -11,7 +11,7 @@ Tracking: [#507](https://github.com/qwts/image-trail/issues/507). Architecture d
 - `:host` supplies tokens to the injected panel Shadow DOM.
 - `:root` supplies tokens to extension-owned pages and Storybook.
 
-`extension/src/ui/styles/design-system.css` is the injected UI entrypoint. Its order is part of the contract: tokens, primitives, feedback, panel shell, primary workflow, RecordRow, FieldRow, Settings/Help surface, then Settings integrations. `panel.css` imports that entrypoint before remaining legacy panel styles. `gallery.css` imports tokens and RecordRow directly and keeps temporary `--image-trail-gallery-*` compatibility aliases where the semantics match. New code should use `--it-*` tokens directly; Gallery aliases are migration aids, not a second theme.
+`extension/src/ui/styles/design-system.css` is the injected UI entrypoint. Its order is part of the contract: tokens, primitives, feedback, panel shell, primary workflow, RecordRow, FieldRow, Settings/Help surface, then Settings integrations. `panel.css` imports that entrypoint before remaining legacy panel styles. The independent extension Gallery loads `gallery-tokens.css`, which imports the canonical tokens, primitives, feedback, and RecordRow sheets in that order; `gallery.css` owns only Gallery composition. Gallery has no compatibility palette, global legacy button/input theme, or second token source.
 
 The panel's `all: initial` boundary does not reset custom properties, so tokens inherit from the Shadow host while host-page styles remain isolated.
 
@@ -129,8 +129,9 @@ All production primitives are typed DOM factories. They render from serializable
 | RecordRow          | shared visual states for Queue, Recents, Recall, export selection, and Gallery while preserving each source's behavior |
 | FieldRow           | view-model-driven field controls without parser, commit, projection, or navigation ownership                           |
 | Settings adapter   | shared semantics for existing stateful controls, groups, integrations, shortcuts, danger actions, and Help             |
+| Gallery composition | independent extension-page header, search, paging, albums, status, cards, locked, and empty states                    |
 
-Core primitives are tracked in [#510](https://github.com/qwts/image-trail/issues/510), RecordRow in [#512](https://github.com/qwts/image-trail/issues/512), FieldRow in [#513](https://github.com/qwts/image-trail/issues/513), and Settings/Help in [#514](https://github.com/qwts/image-trail/issues/514).
+Core primitives are tracked in [#510](https://github.com/qwts/image-trail/issues/510), RecordRow in [#512](https://github.com/qwts/image-trail/issues/512), FieldRow in [#513](https://github.com/qwts/image-trail/issues/513), Settings/Help in [#514](https://github.com/qwts/image-trail/issues/514), and Gallery/final acceptance in [#515](https://github.com/qwts/image-trail/issues/515).
 
 ### Plain-DOM primitive API
 
@@ -142,7 +143,7 @@ Production factories live in `extension/src/ui/components/primitives.ts`. Import
 - `privacyMasked: true` is a separate typed Input and Toast contract: raw `value` or `message` input is rejected and never copied into rendered DOM.
 - Shared production classes use the `image-trail-ds__*` prefix. Consumers choose semantic options instead of adding appearance classes or inline styles.
 - `SectionHeader` composes caller-owned action elements and exposes collapse/detach callbacks without owning open or detached state.
-- The canonical stylesheet entrypoint is `extension/src/ui/styles/design-system.css`; do not import primitive files in a different order.
+- The injected UI entrypoint is `extension/src/ui/styles/design-system.css`. The extension-owned Gallery intentionally imports the required canonical subset through `gallery-tokens.css` in the same order.
 
 Critique and interaction contracts live in Storybook under **Design System / Core primitives**. Complex queue records and field rows must use their later composed contracts instead of extending these factories with product behavior.
 
@@ -198,6 +199,19 @@ Critique and interaction contracts live in Storybook under **Design System / Fie
 
 Critique and interaction contracts live across the production Settings stories plus **Extension UI / Help**. Acceptance coverage is mapped under `design-system-settings-help` in `tests/e2e/coverage-map.json`.
 
+### Gallery composition
+
+Gallery remains an independent extension page backed by the durable bookmark and album message repositories. `gallery-view.ts` owns record cards and album membership affordances; `gallery-controls-view.ts` owns the header, search, paging, albums, and semantic status composition. Both are state-free view factories. `gallery.ts` retains loading, debounce, repository, preview, notification, and focus ownership.
+
+- The page root opts into the shared primitive scope without importing panel layout, context navigation, destination navigation, or rail behavior.
+- Header, paging, search, page limit, album CRUD, album selection, status, add/remove actions, and empty/error groups use shared Button, IconButton, Input, Card, SectionHeader, StatusPill, and RecordRow contracts.
+- Gallery uses canonical `--it-*` tokens directly. `gallery.css` owns page/grid/popover geometry only and must not add a parallel palette or global control theme.
+- `All Images` remains the default. Search and album views read durable queue records in queue order; viewing, filtering, album membership, and drag/drop must not update `queueUpdatedAt`.
+- Gallery has no Recents surface and never hydrates encrypted original bytes to render. Original preview is requested only after explicit activation of a captured record.
+- Locked and privacy states use display-safe records and shared visual semantics. The page must not expose private URL-derived copy in text, titles, placeholders, or accessible names.
+
+Critique and interaction contracts live in Storybook under **Design System / Gallery**. Packaged-extension coverage lives in `tests/e2e/gallery-design-system.spec.ts`; the full manual and release-screenshot procedure is [Gallery Design System](Acceptance-Test-Gallery-Design-System).
+
 ## Iconography and imagery
 
 - No icon font, SVG set, PNG icon set, emoji, or invented brand logo.
@@ -229,7 +243,7 @@ Known handoff defects:
 
 ## Adoption and acceptance
 
-Adopt in dependency order: tokens, core primitives, panel shell, RecordRow, FieldRow, Settings/Help, then Gallery and final acceptance. Context navigation and advanced rail/reflow behavior are separate epics and must not be introduced as part of visual migration.
+The completed dependency order is tokens, core primitives, panel shell, RecordRow, FieldRow, Settings/Help, then Gallery and final acceptance. Context navigation and advanced rail/reflow behavior remain separate epics and are not part of this visual migration.
 
 Each user-visible slice requires:
 

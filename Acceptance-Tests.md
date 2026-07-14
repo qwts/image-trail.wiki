@@ -8,6 +8,7 @@ Canonical manual acceptance scenarios for Image Trail. Repo files are pointer st
 | `docs/acceptance-tests/detachable-sections.md` | [Detachable Sections](Acceptance-Test-Detachable-Sections) |
 | `docs/acceptance-tests/encrypted-image-downloads.md` | [Encrypted Image Downloads](Acceptance-Test-Encrypted-Image-Downloads) |
 | `docs/acceptance-tests/form-control-consistency.md` | [Form Control Consistency](Acceptance-Test-Form-Control-Consistency) |
+| `docs/acceptance-tests/gallery-design-system.md` | [Gallery Design System](Acceptance-Test-Gallery-Design-System) |
 | `docs/acceptance-tests/gallery-albums.md` | [Gallery Albums](Acceptance-Test-Gallery-Albums) |
 | `docs/acceptance-tests/grab-mode-strategies.md` | [Grab Mode Strategies](Acceptance-Test-Grab-Mode-Strategies) |
 | `docs/acceptance-tests/host-image-projection-ownership.md` | [Host Image Projection Ownership](Acceptance-Test-Host-Image-Projection-Ownership) |
