@@ -11,7 +11,7 @@ Tracking: [#507](https://github.com/qwts/image-trail/issues/507). Architecture d
 - `:host` supplies tokens to the injected panel Shadow DOM.
 - `:root` supplies tokens to extension-owned pages and Storybook.
 
-`panel.css` imports the token file before panel styles. `gallery.css` imports the same file and keeps temporary `--image-trail-gallery-*` compatibility aliases where the semantics match. New code should use `--it-*` tokens directly; Gallery aliases are migration aids, not a second theme.
+`extension/src/ui/styles/design-system.css` is the injected UI entrypoint: it imports tokens first, then control/layout and feedback primitive styles. `panel.css` imports that entrypoint before legacy panel styles. `gallery.css` imports the same token file and keeps temporary `--image-trail-gallery-*` compatibility aliases where the semantics match. New code should use `--it-*` tokens directly; Gallery aliases are migration aids, not a second theme.
 
 The panel's `all: initial` boundary does not reset custom properties, so tokens inherit from the Shadow host while host-page styles remain isolated.
 
@@ -130,6 +130,20 @@ All production primitives are typed DOM factories. They render from serializable
 | FieldRow           | view-model-driven field controls without parser, commit, projection, or navigation ownership                           |
 
 Core primitives are tracked in [#510](https://github.com/qwts/image-trail/issues/510), RecordRow in [#512](https://github.com/qwts/image-trail/issues/512), and FieldRow in [#513](https://github.com/qwts/image-trail/issues/513).
+
+### Plain-DOM primitive API
+
+Production factories live in `extension/src/ui/components/primitives.ts`. Import the named `createButton`, `createIconButton`, `createInput`, `createSelect`, `createToggle`, `createBadge`, `createStatusPill`, `createKbd`, `createToast`, `createCard`, or `createSectionHeader` function and pass its exported readonly options contract. Each factory returns a native element that can be inserted into the existing render tree.
+
+- Callers own state and pass existing callbacks; factories only render DOM and dispatch native events.
+- Buttons are always `type="button"`; inputs, textareas, selects, and checkboxes retain native form and keyboard behavior.
+- Icon-only or non-text content requires an accessible name. Inputs accept either `ariaLabel` or `ariaLabelledBy`.
+- `privacyMasked: true` is a separate typed Input and Toast contract: raw `value` or `message` input is rejected and never copied into rendered DOM.
+- Shared production classes use the `image-trail-ds__*` prefix. Consumers choose semantic options instead of adding appearance classes or inline styles.
+- `SectionHeader` composes caller-owned action elements and exposes collapse/detach callbacks without owning open or detached state.
+- The canonical stylesheet entrypoint is `extension/src/ui/styles/design-system.css`; do not import primitive files in a different order.
+
+Critique and interaction contracts live in Storybook under **Design System / Core primitives**. Complex queue records and field rows must use their later composed contracts instead of extending these factories with product behavior.
 
 ## Iconography and imagery
 
