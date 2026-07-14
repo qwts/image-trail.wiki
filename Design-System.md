@@ -11,7 +11,7 @@ Tracking: [#507](https://github.com/qwts/image-trail/issues/507). Architecture d
 - `:host` supplies tokens to the injected panel Shadow DOM.
 - `:root` supplies tokens to extension-owned pages and Storybook.
 
-`extension/src/ui/styles/design-system.css` is the injected UI entrypoint. Its order is part of the contract: tokens, primitives, feedback, panel shell, primary workflow, then RecordRow. `panel.css` imports that entrypoint before remaining legacy panel styles. `gallery.css` imports tokens and RecordRow directly and keeps temporary `--image-trail-gallery-*` compatibility aliases where the semantics match. New code should use `--it-*` tokens directly; Gallery aliases are migration aids, not a second theme.
+`extension/src/ui/styles/design-system.css` is the injected UI entrypoint. Its order is part of the contract: tokens, primitives, feedback, panel shell, primary workflow, RecordRow, FieldRow, Settings/Help surface, then Settings integrations. `panel.css` imports that entrypoint before remaining legacy panel styles. `gallery.css` imports tokens and RecordRow directly and keeps temporary `--image-trail-gallery-*` compatibility aliases where the semantics match. New code should use `--it-*` tokens directly; Gallery aliases are migration aids, not a second theme.
 
 The panel's `all: initial` boundary does not reset custom properties, so tokens inherit from the Shadow host while host-page styles remain isolated.
 
@@ -128,8 +128,9 @@ All production primitives are typed DOM factories. They render from serializable
 | SectionHeader      | title, collapse, detach, and action slots                                                                              |
 | RecordRow          | shared visual states for Queue, Recents, Recall, export selection, and Gallery while preserving each source's behavior |
 | FieldRow           | view-model-driven field controls without parser, commit, projection, or navigation ownership                           |
+| Settings adapter   | shared semantics for existing stateful controls, groups, integrations, shortcuts, danger actions, and Help             |
 
-Core primitives are tracked in [#510](https://github.com/qwts/image-trail/issues/510), RecordRow in [#512](https://github.com/qwts/image-trail/issues/512), and FieldRow in [#513](https://github.com/qwts/image-trail/issues/513).
+Core primitives are tracked in [#510](https://github.com/qwts/image-trail/issues/510), RecordRow in [#512](https://github.com/qwts/image-trail/issues/512), FieldRow in [#513](https://github.com/qwts/image-trail/issues/513), and Settings/Help in [#514](https://github.com/qwts/image-trail/issues/514).
 
 ### Plain-DOM primitive API
 
@@ -182,6 +183,20 @@ Critique and interaction contracts live in Storybook under **Design System / Rec
 `fields.css` is the sole visual owner for FieldRow, active summary, field controls, state surfaces, privacy masking, narrow reflow, focus, and reduced motion. It is imported by `design-system.css`; do not also import it directly from `panel.css` or reintroduce competing field rules there.
 
 Critique and interaction contracts live in Storybook under **Design System / FieldRow** and **Extension UI / Field Editor**. They cover the state matrix, many candidates, navigable and non-navigable inclusion, failed/unchanged states, split fields, privacy, collapsed summary, narrow layout, actions, and keyboard focus order. Acceptance coverage is mapped under `url-template-learning` in `tests/e2e/coverage-map.json` and closes the focused critique work in [#249](https://github.com/qwts/image-trail/issues/249).
+
+### Settings and Help composition
+
+`extension/src/ui/components/settings-primitive-contracts.ts` is the bounded migration seam for Settings and Help. It applies the shared button, input, select, toggle, provider-status, waiting, and integration semantics to the existing native elements after each view is composed. It must not replace controls, listeners, state, persistence, provider behavior, file handling, focus, or scroll ownership.
+
+- `settings-view.ts` owns the six Settings groups and their remembered open state. Group headings and bodies use the shared Settings classes while retaining native `<details>` behavior.
+- Existing settings factories continue to own their labels, notes, values, actions, and dispatch. The adapter supplies visual semantics; it does not become a second form component system.
+- Encryption uses the shared Badge and Card contracts. pCloud and other provider readouts use the shared StatusPill class and semantic tone mapping while retaining their existing connection and restore behavior.
+- File inputs remain native and visually pair with a shared file-action label. Destructive actions remain in a separately bordered danger region.
+- Help uses the same compact group rhythm and the shared Kbd primitive. Its static content remains privacy-inert.
+
+`settings-surface.css` owns Settings group geometry, labels, native control composition, action groups, file pickers, readouts, focus, narrow reflow, and reduced motion. `settings-integrations.css` owns encryption, provider, restore-preview, template, danger, shortcut, and Help states. New Settings/Help visual behavior belongs in those sheets, not in `panel.css`.
+
+Critique and interaction contracts live across the production Settings stories plus **Extension UI / Help**. Acceptance coverage is mapped under `design-system-settings-help` in `tests/e2e/coverage-map.json`.
 
 ## Iconography and imagery
 
