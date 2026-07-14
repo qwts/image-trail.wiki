@@ -170,6 +170,19 @@ Shell styles live in `panel-shell.css`; navigation and capture styles live in `p
 
 Critique and interaction contracts live in Storybook under **Design System / RecordRow**. Acceptance coverage is mapped under `design-system-record-row` in `tests/e2e/coverage-map.json`.
 
+### FieldRow API
+
+`extension/src/ui/components/field-row.ts` owns the typed, state-free `createFieldRow` factory. The Field Editor passes each production `FieldEditorRowViewModel` plus its existing callbacks; the factory owns shared markup and presentation without taking parser, URL-model, projection, navigation, or persistence ownership.
+
+- State is explicit through `data-state`: `error` outranks `active`, which outranks `success`, `unchanged`, and `default`. Compatibility classes remain only for behavioral tests and migration seams.
+- The production control order is value, radix, digit width, decrement, increment, reset, Trail inclusion, then split controls. Native inputs and buttons preserve keyboard order, accessible names, caret behavior, and commit-before-command behavior.
+- The Field Editor summary exposes the active field and position/count when expanded or collapsed. Privacy mode substitutes `Private field` and never copies URL-derived labels or values into text, titles, placeholders, or accessible names.
+- Numeric display radix changes presentation only; source field type and stored value remain unchanged. Split, reset, step, Trail inclusion, and delimiter/empty commits continue through the existing named callbacks.
+
+`fields.css` is the sole visual owner for FieldRow, active summary, field controls, state surfaces, privacy masking, narrow reflow, focus, and reduced motion. It is imported by `design-system.css`; do not also import it directly from `panel.css` or reintroduce competing field rules there.
+
+Critique and interaction contracts live in Storybook under **Design System / FieldRow** and **Extension UI / Field Editor**. They cover the state matrix, many candidates, navigable and non-navigable inclusion, failed/unchanged states, split fields, privacy, collapsed summary, narrow layout, actions, and keyboard focus order. Acceptance coverage is mapped under `url-template-learning` in `tests/e2e/coverage-map.json` and closes the focused critique work in [#249](https://github.com/qwts/image-trail/issues/249).
+
 ## Iconography and imagery
 
 - No icon font, SVG set, PNG icon set, emoji, or invented brand logo.
