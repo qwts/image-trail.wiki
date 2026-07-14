@@ -1,0 +1,175 @@
+# Image Trail Design System
+
+This page is the canonical contract for Image Trail's production UI. The supplied HTML/React handoff is reference material; production rendering remains typed, plain DOM.
+
+Tracking: [#507](https://github.com/qwts/image-trail/issues/507). Architecture decision: [#13](https://github.com/qwts/image-trail/issues/13).
+
+## Production source of truth
+
+`extension/src/ui/styles/tokens.css` owns the shared tokens. It declares the same values for two environments:
+
+- `:host` supplies tokens to the injected panel Shadow DOM.
+- `:root` supplies tokens to extension-owned pages and Storybook.
+
+`panel.css` imports the token file before panel styles. `gallery.css` imports the same file and keeps temporary `--image-trail-gallery-*` compatibility aliases where the semantics match. New code should use `--it-*` tokens directly; Gallery aliases are migration aids, not a second theme.
+
+The panel's `all: initial` boundary does not reset custom properties, so tokens inherit from the Shadow host while host-page styles remain isolated.
+
+## Token taxonomy
+
+### Surfaces
+
+| Token                                | Value                   | Use                               |
+| ------------------------------------ | ----------------------- | --------------------------------- |
+| `--it-panel-bg`                      | `rgb(0 0 0 / 88%)`      | Injected panel                    |
+| `--it-drawer-bg`                     | `rgb(0 0 0 / 91%)`      | Recall and detached windows       |
+| `--it-header-bg`                     | `rgb(9 9 9 / 98%)`      | Sticky chrome                     |
+| `--it-menu-bg`                       | `#171717`               | Menus and popovers                |
+| `--it-input-bg`                      | `#111`                  | Inputs and thumbnail placeholders |
+| `--it-input-bg-privacy`              | `#080808`               | Masked inputs                     |
+| `--it-control-bg`                    | `#222`                  | Controls                          |
+| `--it-control-bg-hover`              | `#2b2b2b`               | Hovered controls                  |
+| `--it-control-bg-alt`                | `#242424`               | Compact ghost controls            |
+| `--it-fill-3` through `--it-fill-14` | white at 3% through 14% | Layered depth over black          |
+
+### Text, borders, and semantic color
+
+| Group                | Canonical values                               |
+| -------------------- | ---------------------------------------------- |
+| Text ramp            | `#fff`, `#eee`, `#ddd`, `#ccc`, `#aaa`, `#999` |
+| Panel/control border | `#666`, `#555`                                 |
+| Divider/row border   | white 12%, white 13%; row hover white 28%      |
+| Target accent        | `rgb(89 255 178)`                              |
+| Selected-row accent  | `rgb(124 255 168)`                             |
+| Waiting accent       | `rgb(139 246 220)`                             |
+| Focus / active field | `#8fd` / `#9ee`                                |
+| Error / locked       | `rgb(255 112 112)` / `rgb(255 96 112)`         |
+| Warning              | `rgb(226 188 103)`                             |
+| Connected            | `rgb(123 190 138)`                             |
+| Current buffer       | `#58a6ff`                                      |
+
+Accent identifies an outline, glow, or restrained translucent surface. Do not turn mint into a large solid fill. Selected state must remain stronger than the stored-original indicator.
+
+### Typography
+
+- UI: `system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`.
+- Mono: `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`.
+- Sizes: 14px title, 12px heading/base, 11px small, 10px micro, 9px tiny.
+- Weights: 400, 600, 700, and 800 for the strongest toast label.
+- Base line height: 1.4. Tight ramps: 1.25 and 1.2.
+- Uppercase micro-label tracking: `0.03em`.
+
+Use mono for URLs, field values, badges, keycaps, and diagnostics. No webfonts.
+
+### Spacing, radii, and geometry
+
+| Contract                                     | Value                       |
+| -------------------------------------------- | --------------------------- |
+| Control cluster / row / section gaps         | 4px / 6px / 8px             |
+| Panel padding                                | 10px                        |
+| Radius: control / badge / row / card / panel | 4px / 5px / 6px / 7px / 8px |
+| Pill radius                                  | 999px                       |
+| Panel width                                  | 420px, bounded by viewport  |
+| Recall/detached width                        | 340px, bounded by viewport  |
+| Icon button                                  | 26px square                 |
+| Minimum touch target                         | 44px                        |
+| Record thumbnail                             | 44px                        |
+| Record-row minimum height                    | 120px                       |
+
+The system uses intentional 5px, 7px, 9px, and 11px values; it is not a strict 4/8 grid.
+
+### Elevation and focus
+
+- Panel shadow: `0 8px 24px rgb(0 0 0 / 45%)`.
+- Menu shadow: `0 10px 26px rgb(0 0 0 / 42%)`.
+- Target glow: mint 22% ring plus 34% 16px glow.
+- Selected-row glow: green 14% ring plus 16% 12px glow.
+- Wait glow: cyan 72%, 10px.
+- Error glow: red 22%, 18px.
+- Focus ring: `1px solid #8fd`, offset 2px. Existing controls may retain a stronger equivalent until migrated.
+
+## Motion
+
+Motion is restrained and never bouncy:
+
+- fast interactions: 160ms;
+- fades: 170ms;
+- working sweep: 1200ms linear;
+- waiting dot: 900ms;
+- error frame: short three-pulse glow.
+
+Every primitive and composed surface must disable nonessential animation under `prefers-reduced-motion: reduce` without hiding state.
+
+## Privacy and lock treatment
+
+- Encrypted and locked rows use the red-tinted locked surface at opacity 0.72.
+- Key-unavailable rows use opacity 0.34.
+- Masked text uses a faint gradient veil with `blur(0.5px)`.
+- More private states become denser and more opaque, not more transparent.
+- Privacy-safe status, title, tooltip, placeholder, and accessible-name copy must never echo URL-derived text.
+- Do not hydrate encrypted original bytes merely to classify or render a row.
+
+These treatments are visual expressions of existing product boundaries; they do not change storage or persistence behavior.
+
+## Component inventory
+
+All production primitives are typed DOM factories. They render from serializable input and dispatch existing named actions or callbacks. They do not own state, persistence, navigation, or storage.
+
+| Primitive          | Contract                                                                                                               |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Button             | primary, secondary, ghost, danger, active, waiting, disabled, full-width                                               |
+| IconButton         | 26px glyph wrapper with required accessible name and tooltip                                                           |
+| Input / Select     | native semantics, label relationship, error and disabled states                                                        |
+| Toggle             | native checked/disabled semantics with visible state                                                                   |
+| Badge / StatusPill | compact semantic metadata; never color alone                                                                           |
+| Kbd                | mono keyboard hint                                                                                                     |
+| Toast              | status/error feedback without blocking controls                                                                        |
+| Card               | tokenized grouped surface                                                                                              |
+| SectionHeader      | title, collapse, detach, and action slots                                                                              |
+| RecordRow          | shared visual states for Queue, Recents, Recall, export selection, and Gallery while preserving each source's behavior |
+| FieldRow           | view-model-driven field controls without parser, commit, projection, or navigation ownership                           |
+
+Core primitives are tracked in [#510](https://github.com/qwts/image-trail/issues/510), RecordRow in [#512](https://github.com/qwts/image-trail/issues/512), and FieldRow in [#513](https://github.com/qwts/image-trail/issues/513).
+
+## Iconography and imagery
+
+- No icon font, SVG set, PNG icon set, emoji, or invented brand logo.
+- The wordmark is plain `Image Trail`, system UI, 700/14px.
+- Canonical text glyphs: `⚙`, `?`, `−`, `✕`, `⧉`, `◀`, `▶`, `‹`, `›`, `•`, and `▾`.
+- Additional action glyphs in the handoff are `◉`, `⏵`, `⏸`, `⌖`, and `↩`.
+- Status always combines color with text, a dot, or a pill.
+- User thumbnails are the only imagery. Record thumbnails bleed from the left and fade beneath labels using a mask gradient.
+
+## High-fidelity references
+
+The supplied handoff archive contains:
+
+- `screenshots/01-panel.png`: docked panel over a host page;
+- `screenshots/02-mocked-tab.png`: destination reference;
+- `screenshots/03-capture-flash.png`: capture-feedback toast;
+- `tokens/*.css`: canonical values;
+- `ui_kits/workspace/*`: behavior and composition reference only;
+- `_ds_bundle.js`: compiled prototype component bundle.
+
+The prototype must not be copied into the extension. In particular, do not ship React, Babel-in-browser, prototype persistence, remote placeholder images, or host-page `localStorage`.
+
+Known handoff defects:
+
+- the README points to `qwtm/image-trail`; the repository is `qwts/image-trail`;
+- the README references `components/**/*.d.ts` and `components/**/*.prompt.md`, but those files are absent from the archive;
+- prototype `:root` tokens alone do not reach the injected Shadow DOM;
+- prototype `localStorage` persistence contradicts the extension-owned storage boundary.
+
+## Adoption and acceptance
+
+Adopt in dependency order: tokens, core primitives, panel shell, RecordRow, FieldRow, Settings/Help, then Gallery and final acceptance. Context navigation and advanced rail/reflow behavior are separate epics and must not be introduced as part of visual migration.
+
+Each user-visible slice requires:
+
+- a changeset and acceptance-coverage-map update;
+- normal, focus, disabled, waiting, error, narrow, and reduced-motion coverage as applicable;
+- privacy, locked, selected, and stored-original states where records appear;
+- `npm run ci`, relevant Playwright E2E, and Storybook interaction coverage;
+- a manual comparison with the supplied references.
+
+Product invariants remain unchanged: Recents are transient; pins/bookmarks are durable; queue order is `queueUpdatedAt`; Recall pages the queue producer; original blobs remain separate and encrypted.

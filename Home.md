@@ -16,6 +16,7 @@ are pointer stubs unless they are compact agent instructions or entrypoints.
 ## Canonical Repo Documentation Groups
 
 - [Testing Strategy](Testing-Strategy)
+- [Design System](Design-System)
 - [Acceptance Tests](Acceptance-Tests)
 - [User Stories](User-Stories)
 - [Architecture Decision Records](Architecture-Decision-Records)
