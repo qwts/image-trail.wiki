@@ -23,6 +23,7 @@ are pointer stubs unless they are compact agent instructions or entrypoints.
 - [Deprecated Bookmarklet](Deprecated-Bookmarklet)
 - [Extension Build Milestones](Extension-Build-Milestones)
 - [Privacy And Permissions Review](Privacy-And-Permissions-Review)
+- [Page Context Capability Matrix](Page-Context-Capability-Matrix)
 
 Repo paths are retained as pointer stubs so existing issue, PR, and comment
 links continue to work.

@@ -2,6 +2,10 @@
 
 Canonical manual acceptance scenarios for Image Trail. Repo files are pointer stubs only.
 
+Product capability matrices:
+
+- [Page Context Capability Matrix](Page-Context-Capability-Matrix)
+
 | Repository path | Canonical wiki page |
 | --- | --- |
 | `docs/acceptance-tests/bounded-neighbor-preloading.md` | [Bounded Neighbor Preloading](Acceptance-Test-Bounded-Neighbor-Preloading) |
