@@ -1,8 +1,8 @@
 # Image Trail Design System
 
-This page is the canonical contract for Image Trail's production UI. The supplied HTML/React handoff is reference material; production rendering remains typed, plain DOM.
+This page is the canonical contract for Image Trail's production UI. The supplied HTML/React handoff is behavior and composition reference material; production rendering adopts locally bundled React incrementally while retaining typed plain-DOM factories as migration seams.
 
-Tracking: [#507](https://github.com/qwts/image-trail/issues/507). Architecture decision: [#13](https://github.com/qwts/image-trail/issues/13).
+Tracking: [#538](https://github.com/qwts/image-trail/issues/538). Architecture decision: [ADR-0002](ADR-0002-React-UI-Renderer-Boundary), [#539](https://github.com/qwts/image-trail/issues/539).
 
 ## Production source of truth
 
@@ -113,23 +113,23 @@ These treatments are visual expressions of existing product boundaries; they do 
 
 ## Component inventory
 
-All production primitives are typed DOM factories. They render from serializable input and dispatch existing named actions or callbacks. They do not own state, persistence, navigation, or storage.
+Production views render from serializable input and dispatch existing named actions or callbacks. React components and retained typed DOM factories share that boundary; neither owns state, persistence, navigation, or storage.
 
-| Primitive          | Contract                                                                                                               |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| Button             | primary, secondary, ghost, danger, active, waiting, disabled, full-width                                               |
-| IconButton         | 26px glyph wrapper with required accessible name and tooltip                                                           |
-| Input / Select     | native semantics, label relationship, error and disabled states                                                        |
-| Toggle             | native checked/disabled semantics with visible state                                                                   |
-| Badge / StatusPill | compact semantic metadata; never color alone                                                                           |
-| Kbd                | mono keyboard hint                                                                                                     |
-| Toast              | status/error feedback without blocking controls                                                                        |
-| Card               | tokenized grouped surface                                                                                              |
-| SectionHeader      | title, collapse, detach, and action slots                                                                              |
-| RecordRow          | shared visual states for Queue, Recents, Recall, export selection, and Gallery while preserving each source's behavior |
-| FieldRow           | view-model-driven field controls without parser, commit, projection, or navigation ownership                           |
-| Settings adapter   | shared semantics for existing stateful controls, groups, integrations, shortcuts, danger actions, and Help             |
-| Gallery composition | independent extension-page header, search, paging, albums, status, cards, locked, and empty states                    |
+| Primitive           | Contract                                                                                                               |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Button              | primary, secondary, ghost, danger, active, waiting, disabled, full-width                                               |
+| IconButton          | 26px glyph wrapper with required accessible name and tooltip                                                           |
+| Input / Select      | native semantics, label relationship, error and disabled states                                                        |
+| Toggle              | native checked/disabled semantics with visible state                                                                   |
+| Badge / StatusPill  | compact semantic metadata; never color alone                                                                           |
+| Kbd                 | mono keyboard hint                                                                                                     |
+| Toast               | status/error feedback without blocking controls                                                                        |
+| Card                | tokenized grouped surface                                                                                              |
+| SectionHeader       | title, collapse, detach, and action slots                                                                              |
+| RecordRow           | shared visual states for Queue, Recents, Recall, export selection, and Gallery while preserving each source's behavior |
+| FieldRow            | view-model-driven field controls without parser, commit, projection, or navigation ownership                           |
+| Settings adapter    | shared semantics for existing stateful controls, groups, integrations, shortcuts, danger actions, and Help             |
+| Gallery composition | independent extension-page header, search, paging, albums, status, cards, locked, and empty states                     |
 
 Core primitives are tracked in [#510](https://github.com/qwts/image-trail/issues/510), RecordRow in [#512](https://github.com/qwts/image-trail/issues/512), FieldRow in [#513](https://github.com/qwts/image-trail/issues/513), Settings/Help in [#514](https://github.com/qwts/image-trail/issues/514), and Gallery/final acceptance in [#515](https://github.com/qwts/image-trail/issues/515).
 
@@ -149,9 +149,11 @@ Critique and interaction contracts live in Storybook under **Design System / Cor
 
 ### Panel shell and primary workflow
 
-The production shell is split into typed, state-free DOM composition helpers:
+The production shell is the first incremental React boundary:
 
-- `extension/src/ui/components/panel-shell-view.ts` renders the shared header, minimized shell, and targeted toast surface. Callers retain panel state, drag handling, and lifecycle ownership. Privacy mode replaces URL-derived status copy before it reaches visible text, tooltips, titles, or accessible names.
+- `extension/src/ui/react/panel-header.tsx` renders the shared header and destination dock; `extension/src/ui/react/target-picker-view.tsx` renders the stateful Host target. Both receive existing state/actions and own no product state.
+- `extension/src/ui/react/react-subtree.tsx` is the explicit coexistence boundary for mounting and unmounting React inside the existing Shadow DOM and detached-section renderer.
+- `extension/src/ui/components/panel-shell-view.ts` retains minimized-shell and targeted-toast factories while later surfaces migrate. Privacy mode replaces URL-derived status copy before it reaches visible text, tooltips, titles, or accessible names.
 - `extension/src/ui/components/manual-controls-view.ts` renders the primary navigation and capture workflow. Previous, next, capture, slideshow, and Grab Mode remain visible; Field previous/next, retry, and stop actions stay under **More controls**, whose open state remains caller-owned.
 - `extension/src/ui/render.ts` composes sections in the canonical order: Host target, URL editor, Field Editor, then Controls. Existing detach, Recall, focus restoration, scroll restoration, and targeted refresh behavior remain outside the visual factories.
 - `extension/src/ui/components/detachable-section.ts` and `extension/src/ui/section-registry.ts` compose shared section chrome without changing detach, placeholder, drag, or window behavior.
@@ -232,7 +234,7 @@ The supplied handoff archive contains:
 - `ui_kits/workspace/*`: behavior and composition reference only;
 - `_ds_bundle.js`: compiled prototype component bundle.
 
-The prototype must not be copied into the extension. In particular, do not ship React, Babel-in-browser, prototype persistence, remote placeholder images, or host-page `localStorage`.
+The prototype must not be copied into the extension. React is allowed only through the local production boundary in [ADR-0002](ADR-0002-React-UI-Renderer-Boundary); do not ship CDN runtime code, Babel-in-browser, prototype persistence, remote placeholder images, globals, or host-page `localStorage`.
 
 Known handoff defects:
 

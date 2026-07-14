@@ -5,6 +5,8 @@
 **Order:** 10  
 **Type:** Decision gate
 
+**Decision:** Accepted — adopt React incrementally for `ui/` rendering; retain the current esbuild extension bundle and Vite-based Storybook. See [ADR-0002](ADR-0002-React-UI-Renderer-Boundary) and [#539](https://github.com/qwts/image-trail/issues/539).
+
 ---
 
 ## User Story
@@ -109,5 +111,5 @@ This milestone evaluates UI complexity and, if adopted, limits React to panel re
 
 ## Open Questions
 
-- What complexity threshold triggers React adoption?
-- Should a UI test framework be introduced only with React or before?
+- Bundle growth and old DOM/CSS removal remain measured per migration slice.
+- Replacing the packaged extension's esbuild pipeline with Vite is deferred; Vite already owns Storybook and interaction tests.
