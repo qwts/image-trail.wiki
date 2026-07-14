@@ -129,6 +129,7 @@ Production views render from serializable input and dispatch existing named acti
 | RecordRow           | shared visual states for Queue, Recents, Recall, export selection, and Gallery while preserving each source's behavior |
 | FieldRow            | view-model-driven field controls without parser, commit, projection, or navigation ownership                           |
 | Settings adapter    | shared semantics for existing stateful controls, groups, integrations, shortcuts, danger actions, and Help             |
+| Destination shell   | shared real-tab identity, four-route navigation, source-tab status/return, and centered workspace composition          |
 | Gallery composition | independent extension-page header, search, paging, albums, status, cards, locked, and empty states                     |
 
 Core primitives are tracked in [#510](https://github.com/qwts/image-trail/issues/510), RecordRow in [#512](https://github.com/qwts/image-trail/issues/512), FieldRow in [#513](https://github.com/qwts/image-trail/issues/513), Settings/Help in [#514](https://github.com/qwts/image-trail/issues/514), and Gallery/final acceptance in [#515](https://github.com/qwts/image-trail/issues/515).
@@ -214,6 +215,12 @@ Gallery remains an independent extension page backed by the durable bookmark and
 
 Critique and interaction contracts live in Storybook under **Design System / Gallery**. Packaged-extension coverage lives in `tests/e2e/gallery-design-system.spec.ts`; the full manual and release-screenshot procedure is [Gallery Design System](Acceptance-Test-Gallery-Design-System).
 
+### Extension-page destinations
+
+Dashboard, Gallery, Recall, and Settings share a locally bundled React page shell adapted from the handoff UI kit. The shell owns presentation and source-tab lifecycle only. Durable repositories, validated runtime messages, and local page controllers remain framework-independent; no `PanelState`, generic action proxy, prototype global, or host-page `localStorage` crosses the boundary.
+
+The complete field/action ownership matrix, routes, source lifecycle, refresh and duplicate-tab rules, locked/privacy behavior, bounded reads, and acceptance evidence live in [Extension-page destinations](Extension-Page-Destinations). Production code lives under `extension/src/destinations/` plus the retained independent Gallery controller.
+
 ## Iconography and imagery
 
 - No icon font, SVG set, PNG icon set, emoji, or invented brand logo.
@@ -238,7 +245,7 @@ The supplied handoff archive contains:
 
 The approved archive received 2026-07-14 has SHA-256 `5696d46897fcf6ca9ee50064c83d36b95c35a7c8448576df402eccefb6741e3d`. `tests/e2e/visual-acceptance.json` is the versioned inventory and ownership map for all 16 screenshots; `npm run test:e2e:coverage` rejects missing, reordered, or unowned references and verifies every automated acceptance path exists.
 
-Ownership is complete without another issue: #540 owns the attached panel, capture feedback, Settings, Help, detached windows, and standard/narrow artifacts; #508 owns destination surfaces; #506 owns context rails and their reflow interaction. Deferred entries remain explicit in the manifest until those issues land.
+Ownership is complete without another issue: #540 owns the attached panel, capture feedback, Settings, Help, detached windows, and standard/narrow artifacts; #518 owns the real extension-page shell; #508 owns destination surfaces; #506 owns context rails and their reflow interaction. Deferred entries remain explicit in the manifest until those issues land.
 
 The prototype must not be copied into the extension. React is allowed only through the local production boundary in [ADR-0002](ADR-0002-React-UI-Renderer-Boundary); do not ship CDN runtime code, Babel-in-browser, prototype persistence, remote placeholder images, globals, or host-page `localStorage`.
 
@@ -251,7 +258,7 @@ Known handoff defects:
 
 ## Adoption and acceptance
 
-The completed dependency order is tokens, core primitives, panel shell, RecordRow, FieldRow, Settings/Help, then Gallery and final acceptance. Context navigation and advanced rail/reflow behavior remain separate epics and are not part of this visual migration.
+The completed dependency order is tokens, core primitives, panel shell, RecordRow, FieldRow, Settings/Help, then Gallery and final acceptance. Context navigation is specified separately in [Extension-page destinations](Extension-Page-Destinations); advanced rail/reflow behavior remains a separate epic.
 
 Each user-visible slice requires:
 
