@@ -11,7 +11,7 @@ Tracking: [#507](https://github.com/qwts/image-trail/issues/507). Architecture d
 - `:host` supplies tokens to the injected panel Shadow DOM.
 - `:root` supplies tokens to extension-owned pages and Storybook.
 
-`extension/src/ui/styles/design-system.css` is the injected UI entrypoint: it imports tokens first, then control/layout and feedback primitive styles. `panel.css` imports that entrypoint before legacy panel styles. `gallery.css` imports the same token file and keeps temporary `--image-trail-gallery-*` compatibility aliases where the semantics match. New code should use `--it-*` tokens directly; Gallery aliases are migration aids, not a second theme.
+`extension/src/ui/styles/design-system.css` is the injected UI entrypoint. Its order is part of the contract: tokens, primitives, feedback, panel shell, then primary workflow. `panel.css` imports that entrypoint before remaining legacy panel styles. `gallery.css` imports the same token file and keeps temporary `--image-trail-gallery-*` compatibility aliases where the semantics match. New code should use `--it-*` tokens directly; Gallery aliases are migration aids, not a second theme.
 
 The panel's `all: initial` boundary does not reset custom properties, so tokens inherit from the Shadow host while host-page styles remain isolated.
 
@@ -144,6 +144,17 @@ Production factories live in `extension/src/ui/components/primitives.ts`. Import
 - The canonical stylesheet entrypoint is `extension/src/ui/styles/design-system.css`; do not import primitive files in a different order.
 
 Critique and interaction contracts live in Storybook under **Design System / Core primitives**. Complex queue records and field rows must use their later composed contracts instead of extending these factories with product behavior.
+
+### Panel shell and primary workflow
+
+The production shell is split into typed, state-free DOM composition helpers:
+
+- `extension/src/ui/components/panel-shell-view.ts` renders the shared header, minimized shell, and targeted toast surface. Callers retain panel state, drag handling, and lifecycle ownership. Privacy mode replaces URL-derived status copy before it reaches visible text, tooltips, titles, or accessible names.
+- `extension/src/ui/components/manual-controls-view.ts` renders the primary navigation and capture workflow. Previous, next, capture, slideshow, and Grab Mode remain visible; Field previous/next, retry, and stop actions stay under **More controls**, whose open state remains caller-owned.
+- `extension/src/ui/render.ts` composes sections in the canonical order: Host target, URL editor, Field Editor, then Controls. Existing detach, Recall, focus restoration, scroll restoration, and targeted refresh behavior remain outside the visual factories.
+- `extension/src/ui/components/detachable-section.ts` and `extension/src/ui/section-registry.ts` compose shared section chrome without changing detach, placeholder, drag, or window behavior.
+
+Shell styles live in `panel-shell.css`; navigation and capture styles live in `primary-workflow.css`. Both are bounded design-system sheets imported by `design-system.css`. When migrating a surface, remove its superseded rules from `panel.css` instead of layering a duplicate visual implementation over them.
 
 ## Iconography and imagery
 
