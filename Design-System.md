@@ -11,7 +11,7 @@ Tracking: [#507](https://github.com/qwts/image-trail/issues/507). Architecture d
 - `:host` supplies tokens to the injected panel Shadow DOM.
 - `:root` supplies tokens to extension-owned pages and Storybook.
 
-`extension/src/ui/styles/design-system.css` is the injected UI entrypoint. Its order is part of the contract: tokens, primitives, feedback, panel shell, then primary workflow. `panel.css` imports that entrypoint before remaining legacy panel styles. `gallery.css` imports the same token file and keeps temporary `--image-trail-gallery-*` compatibility aliases where the semantics match. New code should use `--it-*` tokens directly; Gallery aliases are migration aids, not a second theme.
+`extension/src/ui/styles/design-system.css` is the injected UI entrypoint. Its order is part of the contract: tokens, primitives, feedback, panel shell, primary workflow, then RecordRow. `panel.css` imports that entrypoint before remaining legacy panel styles. `gallery.css` imports tokens and RecordRow directly and keeps temporary `--image-trail-gallery-*` compatibility aliases where the semantics match. New code should use `--it-*` tokens directly; Gallery aliases are migration aids, not a second theme.
 
 The panel's `all: initial` boundary does not reset custom properties, so tokens inherit from the Shadow host while host-page styles remain isolated.
 
@@ -155,6 +155,20 @@ The production shell is split into typed, state-free DOM composition helpers:
 - `extension/src/ui/components/detachable-section.ts` and `extension/src/ui/section-registry.ts` compose shared section chrome without changing detach, placeholder, drag, or window behavior.
 
 Shell styles live in `panel-shell.css`; navigation and capture styles live in `primary-workflow.css`. Both are bounded design-system sheets imported by `design-system.css`. When migrating a surface, remove its superseded rules from `panel.css` instead of layering a duplicate visual implementation over them.
+
+### RecordRow API
+
+`extension/src/ui/components/record-row.ts` owns the typed, state-free `createRecordRow` factory. Queue, Recents, Recall, and Gallery pass display-safe values plus their existing actions; the factory owns only shared markup and visual-state classes.
+
+- Layout is explicit: `panel`, `recall`, or `gallery`. Panel and Recall keep their existing row interaction target; Gallery receives a native button inside its list item.
+- State is explicit: `default`, `selected`, `locked-encrypted`, or `key-unavailable`. `storedOriginal` remains an independent indicator so captured state never competes with selected state.
+- `privacyMasked` suppresses the supplied thumbnail and adds the shared veil. Callers must still pass privacy-safe source, name, metadata, titles, warnings, and accessible copy; the factory does not accept or sanitize private records.
+- Optional leading and action slots preserve Recall selection controls and Queue/Recents actions without moving product behavior into the primitive.
+- Compatibility class options are temporary migration seams for existing consumer tests and layout rules. New visual state belongs in `record-row.css`, not consumer stylesheets.
+
+`record-row.css` owns the full-height thumbnail bleed and mask, source/name/meta hierarchy, selection and encryption treatments, stored-original dot, privacy veil, focus, narrow Gallery sizing, and reduced-motion behavior. Consumer styles may own list layout and product-specific action placement but must not reimplement those visual states.
+
+Critique and interaction contracts live in Storybook under **Design System / RecordRow**. Acceptance coverage is mapped under `design-system-record-row` in `tests/e2e/coverage-map.json`.
 
 ## Iconography and imagery
 
