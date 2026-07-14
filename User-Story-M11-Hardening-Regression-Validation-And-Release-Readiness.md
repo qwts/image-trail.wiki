@@ -31,8 +31,8 @@ does not absorb new feature work.
 
 ## Remaining tracked work
 
-- [ ] #501 — merge the version PR and verify the automatic version-cut pipeline
-  publishes a downloadable and Chrome Web Store-ready ZIP plus SHA-256 checksum.
+- [x] #501 — v0.2.5 verified the automatic version-cut pipeline publishes a
+  downloadable and Chrome Web Store-ready ZIP plus SHA-256 checksum.
 - [ ] #502 — prepare Chrome Web Store listing assets, privacy/data-use answers,
   permission justifications, public support/privacy links, and reviewer steps.
 - [ ] #503 — run the final clean-profile regression and recovery sweep and record
