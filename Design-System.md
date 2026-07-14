@@ -227,12 +227,18 @@ Critique and interaction contracts live in Storybook under **Design System / Gal
 
 The supplied handoff archive contains:
 
-- `screenshots/01-panel.png`: docked panel over a host page;
-- `screenshots/02-mocked-tab.png`: destination reference;
-- `screenshots/03-capture-flash.png`: capture-feedback toast;
+- `screenshots/01-panel.png` and `03-capture-flash.png`: docked panel and capture-feedback reference;
+- `screenshots/02-mocked-tab.png`, `04-dashboard.png`, `05-gallery.png`, and `06-recall.png`: destination references;
+- `screenshots/07-settings.png` and `11a-settings-display.png` through `15-settings-system.png`: Settings shell and the five required groups;
+- `screenshots/08-context-gallery.png` and `09-context-feed.png`: context-rail references;
+- `screenshots/10-help.png` and `11-detached-windows.png`: Help and detached-window references;
 - `tokens/*.css`: canonical values;
 - `ui_kits/workspace/*`: behavior and composition reference only;
 - `_ds_bundle.js`: compiled prototype component bundle.
+
+The approved archive received 2026-07-14 has SHA-256 `5696d46897fcf6ca9ee50064c83d36b95c35a7c8448576df402eccefb6741e3d`. `tests/e2e/visual-acceptance.json` is the versioned inventory and ownership map for all 16 screenshots; `npm run test:e2e:coverage` rejects missing, reordered, or unowned references and verifies every automated acceptance path exists.
+
+Ownership is complete without another issue: #540 owns the attached panel, capture feedback, Settings, Help, detached windows, and standard/narrow artifacts; #508 owns destination surfaces; #506 owns context rails and their reflow interaction. Deferred entries remain explicit in the manifest until those issues land.
 
 The prototype must not be copied into the extension. React is allowed only through the local production boundary in [ADR-0002](ADR-0002-React-UI-Renderer-Boundary); do not ship CDN runtime code, Babel-in-browser, prototype persistence, remote placeholder images, globals, or host-page `localStorage`.
 
@@ -254,5 +260,7 @@ Each user-visible slice requires:
 - privacy, locked, selected, and stored-original states where records appear;
 - `npm run ci`, relevant Playwright E2E, and Storybook interaction coverage;
 - a manual comparison with the supplied references.
+
+For #540, `tests/e2e/design-baseline.spec.ts` produces deterministic packaged-extension artifacts at 924x540 and 360x740 for the panel shell, successful capture toast, Settings and each group, Help, and detached Settings. These artifacts assert stable geometry and semantics rather than committing platform-sensitive pixel snapshots. The build-info overlay is a local diagnostic and is removed from acceptance captures.
 
 Product invariants remain unchanged: Recents are transient; pins/bookmarks are durable; queue order is `queueUpdatedAt`; Recall pages the queue producer; original blobs remain separate and encrypted.
