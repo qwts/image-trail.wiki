@@ -5,11 +5,12 @@ do not bump the installed extension version directly. A dedicated workflow
 creates or updates one ready version PR that consumes accumulated changesets,
 updates the changelog, and synchronizes every committed version artifact.
 
-Merging a version PR records the release version in the repository. A separate,
-explicitly triggered Release workflow validates that version, creates a tag when
-needed, builds a Chrome Web Store-compatible ZIP, and publishes the ZIP plus its
-SHA-256 checksum on a GitHub Release. Chrome Web Store upload and publication
-remain manual owner operations.
+Merging a version PR is the release-cut action. The version-cut workflow detects
+that synchronized version advance, creates the matching tag, and explicitly
+dispatches the Release workflow. Release then validates the tagged source, builds
+a Chrome Web Store-compatible ZIP, and publishes the ZIP plus its SHA-256
+checksum on a GitHub Release. Chrome Web Store upload and publication remain
+manual owner operations.
 
 ## Version policy
 
@@ -103,9 +104,12 @@ macOS metadata, and an archive whose contents differ from the validated build.
 It requires the `zip` and `unzip` commands available on macOS and GitHub's Ubuntu
 runners.
 
-## Version PR workflow
+## Version-cut workflow
 
-Every push to `main` runs `.github/workflows/version-pr.yml`:
+Every push to `main` runs `.github/workflows/version-cut.yml`. Its two jobs own
+separate halves of the release lifecycle.
+
+While changesets are pending, the version-PR job:
 
 1. `changesets/action` finds accumulated changesets.
 2. It runs `npm run changeset:version`.
@@ -115,10 +119,20 @@ Every push to `main` runs `.github/workflows/version-pr.yml`:
    `package-lock.json` version fields.
 5. The action creates or updates one ready PR titled
    `chore: version Image Trail`.
+6. Because a PR updated with `GITHUB_TOKEN` does not emit a normal
+   `pull_request` workflow run, it explicitly dispatches `ci.yml` onto
+   `changeset-release/main`. That dispatch runs the full CI and E2E gates.
 
-The version-PR workflow has no publish command and does not tag, create releases,
-approve, merge, or publish the PR. Release creation is owned by the separate
-`.github/workflows/release.yml` workflow.
+The version-PR job has no publish command and does not approve or merge the PR.
+Ordinary merges only refresh this rolling PR; they do not cut releases because
+the committed package version did not change.
+
+After the version PR merges, the tag job sees a changed `package.json` version
+with no pending changesets. It verifies that package, manifest, and lockfile
+versions match, creates `v<version>`, and dispatches `.github/workflows/release.yml`
+from `main` with that existing tag as input. A tag pushed by `GITHUB_TOKEN` cannot
+trigger another workflow, so the explicit dispatch is required rather than a
+redundant manual release step.
 
 ## Reviewing and merging a version PR
 
@@ -130,25 +144,28 @@ Before merging:
 3. Run `npm run ci`.
 4. Run `npm run build:release` and inspect
    `extension/dist/build-info.json` for the expected version and release mode.
-5. Merge only when that version is intended to become the repository's release
-   baseline.
-
-Merging the version PR does not cut a release. Continue with the explicit release
-flow below only when that exact version is intended for distribution.
+5. Merge only when that version is intended to be tagged and published as a
+   GitHub prerelease. The merge is the release-cut action.
 
 ## Cutting a release
 
 Preferred flow:
 
-1. Merge the ready version PR and wait for required checks on `main`.
-2. Open **Actions → Release → Run workflow**.
-3. Select `main` and enter the exact `package.json` version without the `v`
-   prefix, for example `0.2.4`.
-4. The workflow validates `main`, runs `npm run ci`, builds and verifies the
-   release package, creates or reuses tag `v0.2.4` at that exact commit, and
-   creates the GitHub Release.
+1. Merge the ready version PR.
+2. The `Version cut` workflow verifies the fresh synchronized version and absence
+   of pending changesets, creates `v0.2.4`, and dispatches `Release`.
+3. `Release` checks out that tag, verifies its commit belongs to `main`, runs
+   `npm run ci`, builds the package, and creates or refreshes the GitHub Release.
+4. Verify the run, downloadable ZIP, and adjacent checksum before distribution.
 
-The equivalent tag-driven flow is:
+Manual recovery for an existing tag uses **Actions → Release → Run workflow**
+from `main` with the full tag, including the `v` prefix. Recovery does not create
+a tag and Release still checks out the supplied tag rather than the dispatching
+branch. Use **Actions → Version cut → Run workflow** when the synchronized current
+version was never tagged; its recovery path creates the missing tag and dispatches
+Release.
+
+The human-tag fallback is:
 
 ```sh
 git switch main
@@ -157,15 +174,15 @@ git tag -a v0.2.4 -m "Image Trail v0.2.4"
 git push origin v0.2.4
 ```
 
-A pushed tag must exactly match the package/manifest version and its commit must
-be on `main`. Otherwise the workflow stops before publishing. Rerunning a release
-refreshes the ZIP and checksum assets with `--clobber`; it does not rewrite the
-release notes.
+A supplied or pushed tag must exactly match the package/manifest version and its
+commit must be on `main`. Otherwise the workflow stops before publishing.
+Rerunning a release refreshes the ZIP and checksum assets with `--clobber`; it
+does not rewrite the release notes.
 
 While Image Trail's repository status is pre-release, the workflow marks GitHub
 Releases as prereleases even though the Chrome manifest uses stable numeric
-versions. Removing that marker requires an explicit release-readiness change; it
-must not happen implicitly because a version PR merged.
+versions. Removing that marker requires an explicit release-readiness change;
+automatic version-cut orchestration does not promote repository release status.
 
 ## Downloading or submitting the package
 
