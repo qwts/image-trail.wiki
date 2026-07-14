@@ -19,8 +19,8 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 
 ## Scope
 
-- Restore core keyboard shortcuts for field movement, image movement, panel hide/show, selection, load, and download actions.
-- Preserve normal typing behavior in inputs and editable UI fields.
+- Maintain one canonical shortcut registry for in-page behavior, Help, Settings, and browser-command documentation.
+- Preserve normal typing, native record-row behavior, and browser/OS modifier shortcuts.
 - Expose extension-level keyboard commands that should appear in Chromium's extension shortcut settings.
 - Add slideshow state machine.
 - Add 404 retry/advance behavior.
@@ -67,8 +67,8 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 
 ## Acceptance Scenarios
 
-- Keyboard shortcuts match bookmarklet routing while typing in inputs/editable fields remains unaffected.
-- Global capture handlers do not double-fire with focused button handlers; Shift+Enter download path is single-dispatch.
+- The canonical bare-key table works while typing/editable controls, native record rows, and Command/Ctrl/Alt combinations remain unaffected.
+- Capture, pin, capture-and-bookmark, and download remain single-dispatch workflows; downloads use the existing download path and never open a tab.
 - Slideshow has explicit idle/running/paused/stopped/error states and can be interrupted by user action.
 - 404 retry/advance obeys configured delay/count and stops safely at limits.
 - Preload is opt-in/bounded and uses the same throttle/cap model as manual and automated navigation.
@@ -76,6 +76,41 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 - UI surfaces throttled, paused, stopped, exhausted, and failed states clearly.
 - Chromium extension keyboard shortcut settings list the Image Trail build-info overlay toggle; Alt/Option+Shift+B remains the suggested page shortcut and command binding when the browser accepts it.
 - The panel Settings Maintenance section surfaces the build-info overlay display toggle and applies it without requiring `chrome://extensions/shortcuts`.
+
+## Canonical Keyboard Contract
+
+### In-page bare keys
+
+These are handled by the content-script keyboard router. Letter matching is case-insensitive. The router ignores `INPUT`, `TEXTAREA`, `SELECT`, `contentEditable`, native record rows, and any event with Command, Ctrl, or Alt held.
+
+| Key | Action |
+| --- | --- |
+| `←` | Previous Trail step |
+| `→` | Next Trail step |
+| `C` | Capture the current original |
+| `↓` | Run the user-assigned Capture original, Download image, or Unassigned action |
+| `P` | Pin the current image |
+| `B` | Capture original and bookmark |
+| `G` | Toggle Grab Mode |
+| `?` | Toggle Help |
+| `,` | Open Settings |
+| `Esc` | Leave Help or a destination, then close the panel |
+
+The Down-arrow assignment is extension-owned durable settings state. It defaults to `Capture original`, is edited under **Settings → Automation → Keybindings**, and must reload in every injected panel when another source tab or the React Settings extension page changes it. `Unassigned` declines the event so native page behavior remains available.
+
+Legacy bare Space, D, Shift+D, Shift+G, R, S, Shift+Enter, and P-as-panel-hide mappings are not part of this table. They must not be intercepted as page shortcuts.
+
+### Browser commands
+
+Modifier-based, user-rebindable commands remain registered in `extension/manifest.json`: Previous/Next Trail step, Download image, Download with Save As, Slideshow, Stop automation, Grab Mode, and Retry navigation. The browser action opens/hides the panel. Help must state this split rather than presenting browser commands as bare keys.
+
+### Capture and download feedback
+
+- A keyed capture stores encrypted original bytes with its durable bookmark and reports `Captured original ✓`.
+- A capture without an unlocked encryption key saves the durable link and reports `Pinned — unlock encryption to store the original`.
+- `P` remains a link-only pin; `B` is the explicit capture-and-bookmark gesture.
+- Feedback uses generic privacy-safe copy, never a URL, title, or filename.
+- The handoff flash is fixed bottom-center, pointer-inert, reduced-motion safe, and auto-dismisses after 1400 ms. Repeated actions clear and restart the timer. Panel teardown clears the timer and DOM; ordinary renders must not erase an active flash.
 
 ## Planning Discipline To Apply Before Build
 
@@ -95,6 +130,7 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 - Keep the build-info overlay visible through a normal Settings control as well as the shortcut command; Settings is the discoverable in-extension surface.
 - Make automation commands cancellable and idempotent because MV3/content lifecycles can interrupt work.
 - Keep keybindings configurable through settings contracts, not hardcoded in views.
+- Keep the plain-DOM injected panel and React extension-page Settings surface on the same settings contract and shortcut registry. React is the UI renderer boundary; controllers, storage, capture, download, and keyboard routing remain framework-independent.
 
 ### Bounded Manual Navigation Input (#373)
 
@@ -127,7 +163,8 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 
 ## Test Notes
 
-- Verify shortcuts in panel controls, history buttons, and text inputs.
+- Verify the exact bare-key registry in panel/page contexts plus exclusions for text inputs, selects, contentEditable, native record rows, and Command/Ctrl/Alt combinations.
+- Verify Down assignment, cross-tab settings reload, source-page reload, existing download routing, Help/Settings/Escape transitions, repeated-key timer reset, active-flash render survival, and teardown cleanup.
 - Verify browser-visible extension commands through `chrome.commands.getAll()` rather than brittle `chrome://extensions/shortcuts` DOM assertions.
 - Verify the build-info overlay Settings checkbox hides and restores the overlay in a Chromium extension smoke test.
 - Start slideshow, interrupt with stop/opposite direction, and verify no pending runaway timer.
@@ -160,4 +197,4 @@ This milestone restores keyboard routing, slideshow behavior, 404 retry/advance,
 ## Open Questions
 
 - What should default request cap/minimum interval be for safe initial release?
-- Resolved in #391: `p` is the in-page hide/close shortcut, panel open/hide is exposed as the browser action command for Chromium extension shortcuts, and legacy `a`–`z` field jumps plus `h` hide/grayscale are intentionally not assigned.
+- Resolved in #519, superseding #391's `P` mapping: `P` pins, `Esc` leaves/closes the active panel surface, and panel open/hide remains the browser action command. Legacy `a`–`z` field jumps and `h` hide/grayscale remain intentionally unassigned.
