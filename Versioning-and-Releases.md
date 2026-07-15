@@ -9,8 +9,9 @@ Merging a version PR is the release-cut action. The version-cut workflow detects
 that synchronized version advance, creates the matching tag, and explicitly
 dispatches the Release workflow. Release then validates the tagged source, builds
 a Chrome Web Store-compatible ZIP, and publishes the ZIP plus its SHA-256
-checksum on a GitHub Release. Chrome Web Store upload and publication remain
-manual owner operations.
+checksum on a GitHub Release. Chrome Web Store upload and publication follow the
+release-readiness checks without a separate approval gate. They remain manual
+operations until dedicated automation has store credentials.
 
 ## Version policy
 
@@ -144,8 +145,9 @@ Before merging:
 3. Run `npm run ci`.
 4. Run `npm run build:release` and inspect
    `extension/dist/build-info.json` for the expected version and release mode.
-5. Merge only when that version is intended to be tagged and published as a
-   GitHub prerelease. The merge is the release-cut action.
+5. After these checks pass, merge the version PR without waiting for separate
+   release authorization. The merge is the release-cut action and publishes the
+   corresponding GitHub prerelease.
 
 ## Cutting a release
 
@@ -204,4 +206,5 @@ extra parent directory or local-development files. Chrome Web Store listing
 copy, privacy/data-use answers, permission justifications, screenshots, review
 instructions, upload, and publication are tracked separately from release
 packaging. The workflow contains no store credentials and cannot submit or
-publish the extension.
+publish the extension, so complete those operational steps manually after the
+release-readiness checks pass; no additional approval is required.

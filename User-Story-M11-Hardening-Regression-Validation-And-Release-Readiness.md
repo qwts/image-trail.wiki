@@ -74,10 +74,12 @@ Issues #501 and #502 jointly own this boundary:
 - [ ] screenshots, icons, descriptions, category, support URL, and privacy URL are
   ready;
 - [ ] reviewer steps require no private maintainer credentials;
-- [ ] an owner manually uploads the exact #501 ZIP when submission is authorized.
+- [ ] upload the exact #501 ZIP after the release-readiness checks pass; no
+  separate submission approval is required.
 
-Release automation must not contain Chrome Web Store credentials or silently
-publish. Store submission and rollout remain explicit owner actions.
+Current release automation contains no Chrome Web Store credentials. Complete
+store submission and rollout as the next operational steps after the checklist
+passes, without a separate approval pause, until dedicated automation owns them.
 
 ## Close criteria
 

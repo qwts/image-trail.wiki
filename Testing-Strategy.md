@@ -42,7 +42,7 @@
   `coverage-map.json` against a named acceptance flow.
 - **QA (manual)** — deliberate, tracked human verification. Not ad hoc: it is the
   `manual` coverage type in the ledger (with a required `reason`) plus the
-  `AGENTS.md` rule to *"provide a manual test run before asking for final signoff."*
+  `AGENTS.md` rule to *"provide a manual test run before the PR enters final review."*
   Manual SOPs live in the wiki.
 
 ## What runs when & where

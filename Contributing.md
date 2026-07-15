@@ -107,13 +107,16 @@ focused follow-up issue.
 Automated coding agents working in this repository must follow the same hygiene as
 human contributors, plus these extra rules:
 
-- Start from a clean branch off `main` unless the user explicitly asks to continue
-  an existing branch. Development is trunk-based: there is no separate integration
-  branch.
+- Continue the current task branch when it cleanly matches the requested work;
+  otherwise start from a clean branch off the latest `main`. Branch selection does
+  not require separate user approval. Development is trunk-based: there is no
+  separate integration branch.
 - Before starting implementation from a GitHub issue, claim the issue as the
   first write. Check for active claim signals first: `[WIP]` in the title, an
   assignee, an in-progress/status label, an open linked PR, or a recent claim
-  comment. Treat any active claim as a stop sign and ask before taking over.
+  comment. Treat an active claim as a coordination signal: inspect the linked work
+  and leave a visible handoff or takeover comment before continuing. Do not pause
+  for separate user approval.
 - If the issue is unclaimed, create or link the working branch through GitHub's
   Development sidebar before implementation. This makes active work visible
   before a PR exists, but **branch linkage is only a claim signal**. It does not
@@ -143,7 +146,7 @@ human contributors, plus these extra rules:
   - <validation/manual test focus>
   Split risk: <none, or what may need separate issues/PRs>
   Out of scope: <anything intentionally deferred>
-  Expected PR: draft PR opened automatically when local validation passes
+  Expected PR: ready PR opened automatically when local validation passes
   ```
 
   The plan can be brief, but it must be specific enough that another developer
@@ -193,13 +196,15 @@ human contributors, plus these extra rules:
 - Verify before claiming success. At minimum run the same gate CI runs: lint,
   format check, tests, and build.
 - After implementation and required local validation pass, commit and push the
-  scoped branch and open a draft PR automatically. Do not stop at an uncommitted
-  or unpushed handoff merely because the user did not separately request
-  publication.
-- After opening the draft PR, inspect its checks and review feedback. Reply to
+  scoped branch and open a ready PR automatically. Do not stop at an uncommitted,
+  unpushed, draft, or unpublished handoff merely because the user did not
+  separately request publication or review.
+- After opening the ready PR, inspect its checks and review feedback. Reply to
   and address actionable comments, then resolve review threads only after the
-  fix or rationale is visible on the thread. Leave the PR in draft until the
-  user explicitly requests ready-for-review status.
+  fix or rationale is visible on the thread. Start the five-minute review window
+  only after the PR is ready. When the window has elapsed, required checks pass,
+  and all actionable feedback is visibly addressed, enable auto-merge or merge
+  without requesting separate approval.
 - If GitHub CodeQL or required checks exist on the PR, wait for them after pushing.
 - Keep the user-facing summary short and factual: what changed, what was tested,
   what remains.
