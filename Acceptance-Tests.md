@@ -29,6 +29,7 @@ Product capability matrices:
 | `docs/acceptance-tests/row-list-visual-system.md`                      | [Row And List Visual System](Acceptance-Test-Row-And-List-Visual-System)                                         |
 | `docs/acceptance-tests/settings-action-hierarchy.md`                   | [Settings Action Hierarchy](Acceptance-Test-Settings-Action-Hierarchy)                                           |
 | `docs/acceptance-tests/settings-utility-layout.md`                     | [Settings Utility Layout](Acceptance-Test-Settings-Utility-Layout)                                               |
+| Searchable metadata privacy policy                                     | [Searchable Metadata Privacy Policy](Acceptance-Test-Searchable-Metadata-Privacy-Policy)                         |
 | `docs/acceptance-tests/storybook-ui-review.md`                         | [Storybook UI Review](Acceptance-Test-Storybook-UI-Review)                                                       |
 | `docs/acceptance-tests/target-picker-captures-only-selected-image.md`  | [Target Picker Captures Only The Selected Image](Acceptance-Test-Target-Picker-Captures-Only-The-Selected-Image) |
 | `docs/acceptance-tests/third-party-cdn-permission-flow.md`             | [Third-Party CDN Permission Flow](Acceptance-Test-Third-Party-CDN-Permission-Flow)                               |

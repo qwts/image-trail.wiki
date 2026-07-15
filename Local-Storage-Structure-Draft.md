@@ -191,8 +191,10 @@ Migration examples:
 `pinSaveStoragePreference` controls only future pin writes:
 
 - `encrypted` means prefer protected pin metadata and encrypted thumbnail storage when encrypted blob storage is unlocked and usable.
-- `plaintext` means save new pins through the plaintext compatibility path even when encrypted storage is unlocked.
-- If encrypted is preferred but encryption is locked, unavailable, or a protected save fails, the pin still saves through the plaintext compatibility path and the panel should show plaintext fallback status.
+- `plaintext` means save new pin relationship metadata through the compatibility path even when protected storage is unlocked. The bookmark relationship payload, including any thumbnail, is still sealed in its AES-GCM envelope.
+- If encrypted is preferred but encryption is locked, unavailable, or a protected save fails, the pin still saves through the compatibility path and the panel should show fallback status. This fallback never writes raw thumbnail bytes to a plaintext IndexedDB field.
+
+Thumbnail storage is always encrypted. Compatibility-path thumbnails live inside the bookmark envelope encrypted by the durable non-extractable bookmark key; protected-pin thumbnails live in the blob-key-encrypted thumbnail repository. The searchable-metadata thumbnail policy therefore has only one effective value, `encrypted`. Legacy settings that say `thumbnail: plaintext` are accepted as migration input and normalized to `encrypted` before persistence.
 
 Changing this setting must not migrate, reseal, rewrite, delete, or rebalance existing pins. Reads, Recall paging, queue ordering, export, delete, and clear behavior continue to follow the durable pin records and relationship rows already in storage.
 
