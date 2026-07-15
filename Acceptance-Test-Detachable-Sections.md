@@ -16,7 +16,7 @@ Purpose: verify the detachable-section pattern (issue #215, epic #393) — eligi
 - Eligible sections (#408): ALL major sections — URL editor, Host target, Parsed fields, Manual controls, Recent history, Queue, Settings. Eligibility is registry-driven (`SECTIONS` in `ui/render.ts`): one declarative entry per section drives the attached composition, detach control injection, surface drag, placeholder, and window; views know nothing about detachment.
 - Drag-out (#215/#408): press-and-drag the ⧉ control — or grab the section itself by its heading/any non-interactive surface — past a small threshold to show the dashed drop ghost; releasing detaches with the window at the drop point. Presses that start on buttons, form controls, summaries, or list rows never start a drag; sub-threshold presses stay inert. A plain click on ⧉ (or Enter/Space) detaches at the default position — the keyboard path never requires the gesture.
 - Escape cancels an in-progress drag: a section drag-out dissolves the ghost and detaches nothing; a detached-window title drag reverts the window to where it started.
-- Detached window geometry does not persist across browser sessions (explicitly out of scope for the first slices).
+- Detached geometry is session-transient by default. When **Restore workspace layout per site** is enabled, the v2 workspace record persists floating position, shade, rail edge, and stack order under an opaque per-install derived key.
 
 ## Manual Script (Recent History Pilot)
 
@@ -59,7 +59,7 @@ Purpose: verify the detachable-section pattern (issue #215, epic #393) — eligi
 2. Turn the setting on. Detach two sections (e.g. Recent history and Queue), drag their windows to distinct spots, and minimize one.
 3. Reload the page and reopen the panel.
    - Both sections open detached, at their saved positions, with the minimized one still collapsed. The saved layout contains section names and geometry only — no image data, URLs, or record content.
-4. Visit a different site: the arrangement there is independent (layouts are per hostname, like the saved panel position).
+4. Visit a page with a different normalized URL structure: the arrangement is independent. Storage keeps only an HMAC-derived opaque key, never the raw URL, hostname, query value, or page label.
 5. Shrink the browser window well below the saved positions and reload — restored windows clamp fully into view instead of opening off-screen.
 6. Rearrange windows: changes save automatically (debounced) while the setting is on. Turn the setting off — the panel behaves exactly as before (session-transient geometry), and the stored layout stays put until reset.
 7. Click **Reset workspace layout**: the saved layout for this site clears, every detached section reattaches, and the panel reports "Workspace layout reset for this site."
@@ -72,4 +72,4 @@ Purpose: verify the detachable-section pattern (issue #215, epic #393) — eligi
 - Storybook: `Extension UI/Detachable sections` (window, narrow, minimized, placeholder, control; play tests) and `Extension UI/Panel layout` (HistoryDetachedPlaceholder, SettingsDetached, SettingsDetachedPrivacyMasked); `Extension UI/Panel layout settings` (#398 workspace restore off/on states with a toggle/reset dispatch play test).
 - #398 unit/DOM: `tests/workspace-layout.test.ts` (sanitize/capture/equality helpers), `tests/workspace-layout-controller.test.ts` (restore gated on the opt-in flag, hydration, debounced change-only saves, immediate capture on opt-in, reset, teardown-invalidated restores), `tests/dom/panel-layout-settings-view.test.ts` (toggle + reset dispatch).
 - #398 E2E: the reload round-trip in `tests/e2e/detachable-sections.spec.ts` (opt in, detach + drag + minimize, reload restores at the saved position, reset reattaches).
-- #520 spike: `tests/workspace-rails-feasibility.test.ts` and `tests/e2e/workspace-rails-spike.spec.ts` cover rail geometry/input thresholds, host-layout failure modes, overlay fallback, exact fixture rollback, and the opaque URL-structure key prototype. The approved #521 production boundary is [ADR-0003: Workspace Rails and Host Reflow Boundary](ADR-0003-Workspace-Rails-And-Host-Reflow-Boundary); the current #398 hostname record remains production behavior until that migration ships.
+- #520–#522: `tests/workspace-rails-feasibility.test.ts`, `tests/e2e/workspace-rails-spike.spec.ts`, and the focused workspace E2E specs cover rail geometry/input thresholds, host-layout safety, overlay fallback, exact cleanup, private URL-structure keys, extension-restart restore/reset, accessibility, and visual states. See [ADR-0003](ADR-0003-Workspace-Rails-And-Host-Reflow-Boundary) and [Workspace Rails Cross-Site Safety](Acceptance-Test-Workspace-Rails-Cross-Site-Safety).

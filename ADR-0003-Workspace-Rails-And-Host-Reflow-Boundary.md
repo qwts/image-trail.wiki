@@ -6,6 +6,7 @@ Accepted — 2026-07-14
 
 Tracking: [#520](https://github.com/qwts/image-trail/issues/520)  
 Implementation: [#521](https://github.com/qwts/image-trail/issues/521)  
+Hardening: [#522](https://github.com/qwts/image-trail/issues/522)
 Parent: [#506](https://github.com/qwts/image-trail/issues/506)
 
 ## Context
@@ -176,14 +177,16 @@ Because #521 performs no host mutation, host rollback is a deliberate no-op. Any
 ## Evidence and validation
 
 - Unit evidence: `tests/workspace-rails-feasibility.test.ts`
-- Browser fixtures: `tests/e2e/workspace-rails-spike.spec.ts`
+- Controller and persistence evidence: `tests/workspace-layout-controller.test.ts`, `tests/workspace-layout-repository.test.ts`, `tests/workspace-layout.test.ts`
+- Browser fixtures: `tests/e2e/workspace-rails-spike.spec.ts`, `tests/e2e/workspace-host-layouts.spec.ts`, `tests/e2e/workspace-lifecycle.spec.ts`, `tests/e2e/workspace-accessibility.spec.ts`, `tests/e2e/workspace-reload-persistence.spec.ts`, `tests/e2e/workspace-visual-states.spec.ts`
 - Acceptance coverage map: `tests/e2e/coverage-map.json`
+- Manual matrix and troubleshooting: [Workspace Rails Cross-Site Safety](Acceptance-Test-Workspace-Rails-Cross-Site-Safety)
 
-The spike is test/documentation only. It adds no permission, production persistence, rail, or host mutation code.
+The #520 spike remains test/documentation only. #521 implemented the React workspace renderer, overlay rails, and private v2 persistence contract. #522 hardens teardown, failed storage operations, interrupted gestures, host hit testing, accessibility, viewport fallback, restart restoration, and cross-site acceptance without adding a host-reflow mode.
 
 ## Consequences
 
 - #506 is narrowed to overlay rails while preserving the handoff's detach, shade, snap, stack, and restore workflow.
-- #521 can implement the screenshot composition without making arbitrary pages responsible for extension layout.
+- #521 implements the screenshot composition without making arbitrary pages responsible for extension layout; #522 proves that boundary across the supported matrix.
 - A site-specific adapter can be proposed later, but it is opt-in architecture work with its own evidence, not a heuristic general fallback.
 - The derived key improves privacy but is installation-local; cross-install workspace-layout portability is not promised.
