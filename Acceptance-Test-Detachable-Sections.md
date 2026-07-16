@@ -17,6 +17,7 @@ Purpose: verify the detachable-section pattern (issue #215, epic #393) — eligi
 - Drag-out (#215/#408): press-and-drag the ⧉ control — or grab the section itself by its heading/any non-interactive surface — past a small threshold to show the dashed drop ghost; releasing detaches with the window at the drop point. Presses that start on buttons, form controls, summaries, or list rows never start a drag; sub-threshold presses stay inert. A plain click on ⧉ (or Enter/Space) detaches at the default position — the keyboard path never requires the gesture.
 - Escape cancels an in-progress drag: a section drag-out dissolves the ghost and detaches nothing; a detached-window title drag reverts the window to where it started.
 - Detached geometry is session-transient by default. When **Restore workspace layout per site** is enabled, the v2 workspace record persists floating position, shade, rail edge, and stack order under an opaque per-install derived key.
+- Detached Recent history and Queue windows start in automatic-size mode: their height grows with newly visible rows up to the viewport cap. The first pointer or keyboard resize switches that window to user-size mode; later rows do not change its chosen size, and the resize handle remains usable. Restoring either section to the panel resets it so the next detach starts in automatic-size mode. Other detached sections retain their fixed user-size behavior.
 
 ## Manual Script (Recent History Pilot)
 
@@ -30,6 +31,19 @@ Purpose: verify the detachable-section pattern (issue #215, epic #393) — eligi
    - The section returns to its original slot; focus lands on the section's detach control.
 6. Minimize the main panel — the window disappears; expand — it returns at its last position.
 7. Privacy mode on: detached rows mask exactly like attached rows.
+
+## Manual Script (Automatic Growth And Resize)
+
+1. With at least one visible Recent history row and Queue row, detach both sections.
+   - Each window reports automatic-size mode and fits its current content.
+2. Load another image, then pin it.
+   - Recent history and Queue grow vertically to fit their new visible rows, stopping at the viewport cap instead of extending off-screen.
+3. Resize each window with the visible resize handle, then repeat with the keyboard resize commands.
+   - The window reports user-size mode, keeps the chosen dimensions, and remains resizable by pointer and keyboard.
+4. Load and pin another image.
+   - Rows appear, but neither user-sized window grows automatically.
+5. Restore Recent history to the panel and detach it again.
+   - It returns to automatic-size mode and once again follows visible content growth.
 
 ## Manual Script (Settings)
 
@@ -69,6 +83,7 @@ Purpose: verify the detachable-section pattern (issue #215, epic #393) — eligi
 - Reducer: `tests/detachable-sections.test.ts` (detach/restore idempotence).
 - DOM: `tests/dom/detachable-section.test.ts` (control/placeholder/window rendering for Recent history, Queue, and Settings; dispatches; Escape incl. the editable-control guard; drag-out threshold/ghost/drop position/click suppression; window drag; scroll preservation; minimize; minimized clearing) and `tests/dom/settings-section.test.ts`.
 - E2E: `tests/e2e/detachable-sections.spec.ts` (browser-level detach/restore, minimize, drag-out placement, Escape, detached Settings following the gear toggle without duplication).
+- #572 E2E: `tests/e2e/detached-auto-grow.spec.ts` (Recent history and Queue auto-growth, viewport-bounded content sizing, pointer/keyboard user resizing, fixed user size after later rows, and automatic-mode reset after restore/re-detach).
 - Storybook: `Extension UI/Detachable sections` (window, narrow, minimized, placeholder, control; play tests) and `Extension UI/Panel layout` (HistoryDetachedPlaceholder, SettingsDetached, SettingsDetachedPrivacyMasked); `Extension UI/Panel layout settings` (#398 workspace restore off/on states with a toggle/reset dispatch play test).
 - #398 unit/DOM: `tests/workspace-layout.test.ts` (sanitize/capture/equality helpers), `tests/workspace-layout-controller.test.ts` (restore gated on the opt-in flag, hydration, debounced change-only saves, immediate capture on opt-in, reset, teardown-invalidated restores), `tests/dom/panel-layout-settings-view.test.ts` (toggle + reset dispatch).
 - #398 E2E: the reload round-trip in `tests/e2e/detachable-sections.spec.ts` (opt in, detach + drag + minimize, reload restores at the saved position, reset reattaches).
