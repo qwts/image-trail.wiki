@@ -12,6 +12,7 @@ Product capability matrices:
 | `docs/acceptance-tests/detachable-sections.md`                         | [Detachable Sections](Acceptance-Test-Detachable-Sections)                                                       |
 | Encrypted session inactivity                                           | [Encrypted Session Inactivity](Acceptance-Test-Encrypted-Session-Inactivity)                                     |
 | Overlook interop contract and pairing                                  | [Interop Contract and Pairing](Acceptance-Test-Interop-Contract-And-Pairing)                                     |
+| Overlook record translation                                            | [Overlook Record Translation](Acceptance-Test-Overlook-Record-Translation)                                       |
 | `docs/acceptance-tests/encrypted-image-downloads.md`                   | [Encrypted Image Downloads](Acceptance-Test-Encrypted-Image-Downloads)                                           |
 | `docs/acceptance-tests/form-control-consistency.md`                    | [Form Control Consistency](Acceptance-Test-Form-Control-Consistency)                                             |
 | `docs/acceptance-tests/gallery-design-system.md`                       | [Gallery Design System](Acceptance-Test-Gallery-Design-System)                                                   |
