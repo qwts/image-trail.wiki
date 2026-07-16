@@ -47,7 +47,10 @@ The receiver validates canonical identity before translation. Replaying an
 accepted or terminal response returns the exact durable acknowledgement. A
 retryable rejection may be replaced by a fresh acknowledgement after target
 verification succeeds; the superseded outbox response is marked delivered.
-Reusing a pairing/message identity under another transfer fails closed.
+Reusing a pairing/message identity under another transfer fails closed. Replay
+identity is also bound to the immutable canonical record id and body, album
+membership, and review category; changing any of them under the same message
+identity is rejected instead of returning a stale acknowledgement.
 
 An accepted acknowledgement proves durable metadata. If the canonical original
 is `available`, it must also report `originalVerification: verified`; the target
