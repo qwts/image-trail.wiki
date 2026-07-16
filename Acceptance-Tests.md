@@ -15,6 +15,7 @@ Product capability matrices:
 | Overlook record translation                                            | [Overlook Record Translation](Acceptance-Test-Overlook-Record-Translation)                                       |
 | Acknowledged Move journals                                             | [Acknowledged Move Journals](Acceptance-Test-Acknowledged-Move-Journals)                                         |
 | Deterministic reviewed Sync                                            | [Deterministic Reviewed Sync](Acceptance-Test-Deterministic-Reviewed-Sync)                                       |
+| Isolated encrypted interop transports                                  | [Isolated Encrypted Interop Transports](Acceptance-Test-Isolated-Encrypted-Interop-Transports)                   |
 | `docs/acceptance-tests/encrypted-image-downloads.md`                   | [Encrypted Image Downloads](Acceptance-Test-Encrypted-Image-Downloads)                                           |
 | `docs/acceptance-tests/form-control-consistency.md`                    | [Form Control Consistency](Acceptance-Test-Form-Control-Consistency)                                             |
 | `docs/acceptance-tests/gallery-design-system.md`                       | [Gallery Design System](Acceptance-Test-Gallery-Design-System)                                                   |

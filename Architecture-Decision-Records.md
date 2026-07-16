@@ -11,3 +11,4 @@ Canonical architecture decision records. Repo files are pointer stubs only.
 | Overlook record translation and durable custody | [ADR-0005: Overlook Record Translation and Durable Pin Custody](ADR-0005-Overlook-Record-Translation-And-Durable-Pin-Custody)     |
 | Acknowledged Move journals and deletion guards  | [ADR-0006: Acknowledged Move Journals and Source Deletion Guards](ADR-0006-Acknowledged-Move-Journals-And-Source-Deletion-Guards) |
 | Deterministic reviewed Sync journals            | [ADR-0007: Deterministic Reviewed Sync Journals](ADR-0007-Deterministic-Reviewed-Sync-Journals)                                   |
+| Isolated encrypted interop transports           | [ADR-0008: Isolated Encrypted Interop Transports](ADR-0008-Isolated-Encrypted-Interop-Transports)                                 |
