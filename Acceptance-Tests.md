@@ -10,6 +10,7 @@ Product capability matrices:
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `docs/acceptance-tests/bounded-neighbor-preloading.md`                 | [Bounded Neighbor Preloading](Acceptance-Test-Bounded-Neighbor-Preloading)                                       |
 | `docs/acceptance-tests/detachable-sections.md`                         | [Detachable Sections](Acceptance-Test-Detachable-Sections)                                                       |
+| Encrypted session inactivity                                           | [Encrypted Session Inactivity](Acceptance-Test-Encrypted-Session-Inactivity)                                     |
 | `docs/acceptance-tests/encrypted-image-downloads.md`                   | [Encrypted Image Downloads](Acceptance-Test-Encrypted-Image-Downloads)                                           |
 | `docs/acceptance-tests/form-control-consistency.md`                    | [Form Control Consistency](Acceptance-Test-Form-Control-Consistency)                                             |
 | `docs/acceptance-tests/gallery-design-system.md`                       | [Gallery Design System](Acceptance-Test-Gallery-Design-System)                                                   |
