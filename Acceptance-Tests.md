@@ -27,6 +27,7 @@ Product capability matrices:
 | `docs/acceptance-tests/m00-planning-baseline-review.md`                | [M00 Planning Baseline Review](Acceptance-Test-M00-Planning-Baseline-Review)                                     |
 | `docs/acceptance-tests/multi-select-image-download.md`                 | [Multi-Select Image Download](Acceptance-Test-Multi-Select-Image-Download)                                       |
 | `docs/acceptance-tests/oversized-original-is-bounded.md`               | [Oversized Original Is Bounded](Acceptance-Test-Oversized-Original-Is-Bounded)                                   |
+| Overlook Transfer and Sync UI                                          | [Overlook Transfer and Sync UI](Acceptance-Test-Overlook-Transfer-And-Sync-UI)                                   |
 | `docs/acceptance-tests/panel-layout-stability.md`                      | [Panel Layout Stability](Acceptance-Test-Panel-Layout-Stability)                                                 |
 | `docs/acceptance-tests/pcloud-api-spike.md`                            | [pCloud API Spike](Acceptance-Test-pCloud-API-Spike)                                                             |
 | `docs/acceptance-tests/pcloud-provider-boundary.md`                    | [pCloud Provider Boundary](Acceptance-Test-pCloud-Provider-Boundary)                                             |
