@@ -52,10 +52,10 @@ Issue #503 owns the execution record for one exact release-candidate commit:
   version;
 - [ ] encrypted export followed by clean-profile import/restore;
 - [ ] delete, orphan cleanup, and bounded storage-growth behavior;
-- [ ] permission denial, grant, retry, and least-privilege prompts;
+- [x] permission denial, grant, retry, and least-privilege prompts;
 - [x] automation stop, throttling, cancellation, and interruption behavior;
 - [x] bookmarklet parity flows from the extension-port acceptance baseline;
-- [ ] intentional behavior differences documented with their rationale;
+- [x] intentional behavior differences documented with their rationale;
 - [ ] known limitations and actionable recovery steps published;
 - [x] required automated gates pass on the tested commit.
 
@@ -84,6 +84,25 @@ Completed manual evidence on the exact v0.17.0 package:
   one panel.
 - Fresh privacy defaults prefer encrypted pin saves, keep thumbnail storage
   encrypted and non-downgradable, and default automatic lock to ten minutes.
+- Creating the first key unlocked encrypted capture. The first original-capture
+  attempt failed closed until the optional origin grant was approved; Brave
+  requested only “Read and change your data on 127.0.0.1”. The built-in retry
+  then captured the original without requiring a second capture action.
+- Forcing the MV3 service worker through `brave://serviceworker-internals`
+  preserved the unlocked session, protected queue row, and `Original stored`
+  relationship. Re-capturing the same original returned
+  `Original already stored` and left encrypted-original usage at one 432-byte
+  record.
+- The selected original exported as a 1,011-byte encrypted JSON file with
+  SHA-256
+  `953ece4602a5b85c4eab7987f1e0ca522837f4e3305230618365e7d3c74f4d1e`.
+  The password-wrapped key backup saved separately on the owner’s Desktop with
+  SHA-256
+  `2d985170853b2431a9373d648e73772aaefdd47dddd608af47bd2bebd959c4f1`.
+- A wrong key-backup password failed closed. Importing the saved backup restored
+  key reference `blob:34be0ce4-9e51-407d-bf3d-495ac97b4734`, unlocked the
+  workspace, and made the protected row plus its stored-original relationship
+  readable again. Thumbnails remained zero plaintext storage records.
 
 Automated evidence from a detached checkout of the exact v0.17.0 tag:
 
@@ -103,14 +122,44 @@ Automated evidence from a detached checkout of the exact v0.17.0 tag:
   forbidden queue sort; and interoperability custody does not reach host-page,
   provider, log, or extension-storage APIs.
 
-The remaining rows are deliberately still open. The clean profile is paused at
-first-key creation so the owner can enter the test credential directly; after
-that handoff, #503 must still verify v0.16.0-to-v0.17.0 durable/encrypted state,
-wrong-password and correct-password recovery, encrypted capture across an MV3
-restart, export/import into a second clean profile, deletion/orphan cleanup and
-bounded growth, and optional-origin denial/grant/retry. The final
-known-limitations/recovery record and checklist reconciliation remain part of the
-same issue.
+The remaining rows are deliberately still open. #503 must still verify the
+final encrypted-image import result in the second profile, captured-original
+deletion plus orphan cleanup, and the direct v0.16.0-to-v0.17.0 packaged upgrade.
+The native key-backup chooser also exposed #606: when the chooser returns focus
+to the visually hidden file input, attached Settings can scroll to its trailing
+groups. Key import still succeeds and Settings state is not lost, but #606 must
+merge and receive packaged chooser verification before #503 closes.
+
+### Intentional differences from the bookmarklet baseline
+
+- Recents are session-only review state. They never become durable unless the
+  user explicitly pins or captures them; durable rows live in Queue and Recall.
+- Host access is granted from an explicit browser action and optional per-origin
+  retry instead of broad install-time page access.
+- Captured originals and thumbnails are encrypted extension-owned records. A
+  durable pin can exist without an original, and a locked workspace renders no
+  protected row content beneath its opaque lock surface.
+- Slideshow and retry work are governed and interruptible. Manual opposite
+  navigation stops active automation rather than racing it.
+
+### Recovery guidance and current limitations
+
+- Keep the exported key-backup JSON separate from encrypted image/full-backup
+  files. The backup password unwraps the key; it is not stored in either file.
+- A wrong password or corrupt key backup fails closed. Re-select the original
+  key-backup file, import it with the correct backup password, then unlock the
+  workspace with the encrypted-originals password.
+- If capture reports that optional origin access is required, approve only the
+  named image origin and use the built-in retry. Denial does not create a
+  plaintext original or partial durable relationship.
+- Repeated capture of a row that already owns an original is bounded and reports
+  `Original already stored`; it does not append another encrypted blob.
+- Until #606 merges, returning from a key-backup chooser can scroll attached
+  Settings near Utilities/System. Scroll back within Settings; the destination
+  and selected backup remain intact, and import can still complete.
+- Do not clear a stored key without a verified key backup. If the key is lost,
+  encrypted originals remain intentionally unreadable; metadata-only durable
+  pins can still be retained or removed according to normal queue cleanup rules.
 
 ## Store and distribution checklist
 
