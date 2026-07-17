@@ -33,3 +33,7 @@ Automated evidence:
 - `tests/interop-transport.test.ts`
 - `tests/interop-provider-adapters.test.ts`
 - `tests/invariants.test.ts`
+
+Released-provider evidence and recovery steps are recorded through
+[Interop Closeout Evidence](Interop-Closeout-Evidence). Mocked provider results
+cannot mark those owner-run checks verified.

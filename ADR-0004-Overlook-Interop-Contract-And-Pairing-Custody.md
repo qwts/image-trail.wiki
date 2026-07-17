@@ -106,3 +106,6 @@ files, or persistent temporary files.
 - `tests/interop-contract.test.ts`
 - the interoperability custody check in `tests/invariants.test.ts`
 - [Interop Contract and Pairing acceptance](Acceptance-Test-Interop-Contract-And-Pairing)
+- [Interop Closeout Evidence](Interop-Closeout-Evidence), whose canonical
+  checksum-gated map separates automated proof from required released-provider
+  evidence.
