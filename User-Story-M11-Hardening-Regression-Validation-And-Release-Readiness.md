@@ -33,11 +33,11 @@ does not absorb new feature work.
 
 - [x] #501 — v0.2.5 verified the automatic version-cut pipeline publishes a
   downloadable and Chrome Web Store-ready ZIP plus SHA-256 checksum.
-- [ ] #502 — prepare Chrome Web Store listing assets, privacy/data-use answers,
+- [x] #502 — prepare Chrome Web Store listing assets, privacy/data-use answers,
   permission justifications, public support/privacy links, and reviewer steps.
 - [ ] #503 — run the final clean-profile regression and recovery sweep and record
   exact evidence, known limitations, and recovery instructions.
-- [ ] #13 — record the M10 React/Vite decision. Deferral is acceptable, but the
+- [x] #13 — record the M10 React/Vite decision. Deferral is acceptable, but the
   decision gate cannot remain ambiguous when M11 closes.
 
 Defects discovered by #502 or #503 receive focused blocker issues. They are not
@@ -47,20 +47,70 @@ fixed by silently expanding those evidence tickets.
 
 Issue #503 owns the execution record for one exact release-candidate commit:
 
-- [ ] clean install and first action-driven injection in Brave/Chromium;
+- [x] clean install and first action-driven injection in Brave/Chromium;
 - [ ] upgrade and IndexedDB migration from the most recent practical prior
   version;
 - [ ] encrypted export followed by clean-profile import/restore;
 - [ ] delete, orphan cleanup, and bounded storage-growth behavior;
 - [ ] permission denial, grant, retry, and least-privilege prompts;
-- [ ] automation stop, throttling, cancellation, and interruption behavior;
-- [ ] bookmarklet parity flows from the extension-port acceptance baseline;
+- [x] automation stop, throttling, cancellation, and interruption behavior;
+- [x] bookmarklet parity flows from the extension-port acceptance baseline;
 - [ ] intentional behavior differences documented with their rationale;
 - [ ] known limitations and actionable recovery steps published;
-- [ ] required automated gates pass on the tested commit.
+- [x] required automated gates pass on the tested commit.
 
 Each row must end as passed, intentionally changed, or blocked by a linked issue.
 A chat summary or broad “tested manually” statement is not evidence.
+
+### Current #503 execution record
+
+The exact candidate is the published v0.17.0 release at commit
+`482b984eb67f`. The published ZIP SHA-256 is
+`b52e464bd8e76a79099d02da4f8cb509e967f66169f6370e12d1cb897b4ad7a1`.
+The direct practical upgrade baseline is v0.16.0 at commit `f20e206ccbe0`,
+whose published ZIP SHA-256 is
+`95f08133a54d1610d96734ae39b36e1ec5bbce2244b224da672613c767aa24a0`.
+
+Completed manual evidence on the exact v0.17.0 package:
+
+- A fresh Brave profile loaded the release package. The first toolbar action
+  granted current-site access, injected exactly one panel, and auto-selected the
+  sole image on the single-image fixture.
+- A numeric query-field Trail started, paused, resumed, and stopped when manual
+  Prev interrupted the resumed slideshow. The panel reported
+  `Slideshow: stopped` after the interruption.
+- The three-image fixture reported exactly three qualifying images without
+  auto-selecting one. Closing and reinvoking the browser action restored exactly
+  one panel.
+- Fresh privacy defaults prefer encrypted pin saves, keep thumbnail storage
+  encrypted and non-downgradable, and default automatic lock to ten minutes.
+
+Automated evidence from a detached checkout of the exact v0.17.0 tag:
+
+- `npm run lint`, `npm run format:check`, `npm test`, and `npm run build` passed.
+  Lint reported no `envelope.updatedAt` restricted-syntax violation; strict type
+  coverage passed at 99.82%.
+- `npm run test:e2e` passed all 104 Playwright tests, including automation
+  governance, encrypted capture/export, key-backup wrong-password recovery,
+  bounded original storage, permission retry, extension-process restart, and
+  packaged private-workspace restart coverage.
+- `npm run test:cov` passed at 83.31% lines/statements, 82.24% branches, and
+  85.83% functions.
+- `npm run test:stories:ci` passed 28 suites and 180 interaction tests.
+- The executable invariants passed: Recents exposes no durable write path; queue
+  ordering uses `queueUpdatedAt`, never encrypted-envelope `updatedAt`; Recall
+  pages the queue producer instead of the blob store; ESLint rejects the
+  forbidden queue sort; and interoperability custody does not reach host-page,
+  provider, log, or extension-storage APIs.
+
+The remaining rows are deliberately still open. The clean profile is paused at
+first-key creation so the owner can enter the test credential directly; after
+that handoff, #503 must still verify v0.16.0-to-v0.17.0 durable/encrypted state,
+wrong-password and correct-password recovery, encrypted capture across an MV3
+restart, export/import into a second clean profile, deletion/orphan cleanup and
+bounded growth, and optional-origin denial/grant/retry. The final
+known-limitations/recovery record and checklist reconciliation remain part of the
+same issue.
 
 ## Store and distribution checklist
 
