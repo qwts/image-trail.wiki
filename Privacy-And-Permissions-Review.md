@@ -11,7 +11,8 @@ and encrypted backups.
 
 - Image Trail runs on a page only after the user invokes the extension action or
   a configured extension shortcut.
-- Session Recents are transient and are not restored after the browser session.
+- Session Recents use browser-managed `chrome.storage.session`: they survive
+  MV3 service-worker suspension but are not restored after the browser session.
 - Pins, bookmark metadata, settings, and encryption state are stored in
   extension-owned browser storage. Captured original bytes are stored separately
   in the encrypted original/blob store.

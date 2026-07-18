@@ -6,11 +6,13 @@ Purpose: verify that recent history stays transient while the extension-owned se
 
 ## Product Rules
 
-- Recents are transient session state, not durable memory.
+- Recents are transient browser-session state, not durable memory. They survive
+  MV3 service-worker suspension through `chrome.storage.session` and clear when
+  the browser session ends.
 - The visible recent-row limit and max kept recent-row limit are stored in extension-owned settings.
 - Overflow behavior is explicit:
   - `Drop oldest` removes overflow rows from transient session recents.
-  - `Keep hidden this session` keeps overflow rows only in service-worker memory, hides rows after the visible limit, and drops rows past `Max kept recents`.
+  - `Keep hidden this session` keeps overflow rows only in browser-session storage, hides rows after the visible limit, and drops rows past `Max kept recents`.
 - Pinning, bookmarking, and captured-original semantics remain separate from recents retention.
 
 ## Manual Acceptance
@@ -27,6 +29,10 @@ Purpose: verify that recent history stays transient while the extension-owned se
 10. Set `Visible recents` smaller again, then click `Show hidden recents`.
 11. Verify hidden session recents reappear without reloading the browser extension, but never beyond `Max kept recents`.
 12. Navigate to another site and verify the same setting value applies there.
+13. Stop or idle out the extension service worker, reopen the panel, and verify
+    the retained Recents and their order are unchanged.
+14. End the browser session, start a new one, and verify Recents are empty while
+    durable pins/bookmarks/originals remain.
 
 ## Expected Result
 
@@ -34,4 +40,6 @@ Purpose: verify that recent history stays transient while the extension-owned se
 - The visible and max kept settings are extension-owned and apply consistently across sites.
 - Overflow rows are either dropped or hidden in-session according to the selected setting.
 - Hidden rows kept for the current session can be shown again from Settings without an extension reload, up to the max kept setting.
+- Service-worker suspension does not end the browser session or clear Recents.
+- A new browser session starts with no Recents.
 - Durable pins/bookmarks/originals are not created or deleted by changing recents retention.
