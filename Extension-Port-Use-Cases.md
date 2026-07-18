@@ -76,10 +76,12 @@ Living notes from manual Mile 9 testing. These scenarios should be converted int
 - `Delete original` removes only the encrypted original blob reference and keeps the visible row.
 - `Remove` removes the visible row and must also decrement/delete any captured original blob reference attached to that row.
 - Orphan cleanup must not decrypt blob contents.
-- Orphan cleanup should compare plaintext operational blob IDs against referenced blob IDs from durable bookmarks and current recent-history rows.
+- Orphan cleanup compares plaintext operational blob IDs against referenced blob IDs from durable bookmarks and browser-session recent-history rows.
+- An unreferenced original is counted and selected for cleanup only after its creation time is at least one hour old. This grace period protects the capture-to-durable-link handoff; invalid or future creation times fail safe and remain protected.
+- The unused-original count and cleanup action use the same eligible-ID set, so the displayed count matches what cleanup can hard-delete.
 - Orphan cleanup must be unavailable while encrypted originals are locked.
 - The service worker must refuse orphan cleanup while locked even if a stale UI or direct message tries to invoke it.
-- Manual orphan tests are easiest when deleting bookmark metadata while leaving the blob row intact; recent-history-only tests may look flaky because recent history is service-worker memory.
+- Manual orphan tests are easiest when deleting bookmark metadata while leaving an older blob row intact; newly captured rows remain protected throughout the one-hour grace period.
 - Future improvement: show cleanup only when unused originals are detected, or show an unused-original count before deletion.
 
 ## Sensitive metadata and future encryption work
