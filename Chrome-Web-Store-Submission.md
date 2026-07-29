@@ -69,16 +69,20 @@ icon and contains no unshipped product claim.
 
 ## Permission justifications
 
-| Permission                            | Dashboard justification                                                                                                                                                             |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `activeTab`                           | Gives temporary access to the current tab only after the user invokes Image Trail.                                                                                                  |
-| `scripting`                           | Injects the packaged Image Trail panel into that user-invoked active tab; there is no static content-script registration.                                                           |
-| `downloads`                           | Saves only user-requested image exports, encrypted image files, key backups, and full encrypted backups.                                                                            |
-| `storage`                             | Stores extension-owned settings, durable local records, encryption session state, and provider connection state. Host-page `localStorage` is not used.                              |
-| `identity`                            | Starts an OAuth flow only when the user explicitly connects a supported provider.                                                                                                   |
-| `declarativeNetRequestWithHostAccess` | Applies temporary pCloud request headers only after the user grants the narrow pCloud host pattern.                                                                                 |
-| `nativeMessaging`                     | Optional signed local Overlook/iCloud bridge. This permission is a submission blocker until #608/#609 prove the production host, or it must be removed from the submitted manifest. |
-| Optional `http://*/*`, `https://*/*`  | Allows Chromium to ask for one explicit image/provider origin at the moment a protected operation needs it. No origin is granted at install time.                                   |
+| Permission                            | Dashboard justification                                                                                                                                |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `activeTab`                           | Gives temporary access to the current tab only after the user invokes Image Trail.                                                                     |
+| `scripting`                           | Injects the packaged Image Trail panel into that user-invoked active tab; there is no static content-script registration.                              |
+| `downloads`                           | Saves only user-requested image exports, encrypted image files, key backups, and full encrypted backups.                                               |
+| `storage`                             | Stores extension-owned settings, durable local records, encryption session state, and provider connection state. Host-page `localStorage` is not used. |
+| `identity`                            | Starts an OAuth flow only when the user explicitly connects a supported provider.                                                                      |
+| `declarativeNetRequestWithHostAccess` | Applies temporary pCloud request headers only after the user grants the narrow pCloud host pattern.                                                    |
+| Optional `http://*/*`, `https://*/*`  | Allows Chromium to ask for one explicit image/provider origin at the moment a protected operation needs it. No origin is granted at install time.      |
+
+The baseline release manifest does not request `nativeMessaging`. Transfer &
+Sync and that permission remain behind the explicit
+`IMAGE_TRAIL_ENABLE_INTEROP=1` experimental build gate until #590, #608, and
+#609 provide the released cross-product and signed-host evidence.
 
 ## Privacy dashboard
 
@@ -142,7 +146,7 @@ row is filled.
 - [x] 440×280 promotional tile versioned and dimension-tested.
 - [x] Data categories, limited-use statement, and remote-code declaration documented.
 - [x] Reviewer path requires no publisher/private credentials.
-- [ ] Resolve `nativeMessaging` policy blocker through #608/#609 or remove the permission.
+- [x] Remove `nativeMessaging` and unfinished Transfer & Sync from the baseline release.
 - [ ] Fill the exact upload-package row from the final release.
 - [ ] Recheck this copy against the final manifest and release behavior.
 

@@ -8,6 +8,9 @@ detached-workspace state.
 
 ## Automated evidence
 
+- `tests/e2e/interop-ui.spec.ts` proves the baseline package omits
+  `nativeMessaging`, the Queue and Gallery entry points, and the active interop
+  runtime. The same spec retains an explicitly enabled experimental path.
 - `tests/dom/interop-workflow-view.test.ts` covers exact review and custody
   counts, provider and pairing gating, apply-to-all conflict intent, and the
   opaque locked surface.
@@ -17,9 +20,18 @@ detached-workspace state.
 - Existing Queue, Gallery, secure-session, and detached-window Playwright specs
   remain the regression gate for targeted overlay behavior.
 
+## Feature-gate boundary
+
+Baseline and release builds keep Transfer & Sync disabled. Build with
+`IMAGE_TRAIL_ENABLE_INTEROP=1` to add the experimental UI/runtime and
+`nativeMessaging` permission for the manual script below. Do not ship or
+advertise that build until #590, #608, and #609 close with released-product
+evidence.
+
 ## Manual script
 
-1. Open Transfer & Sync from one Queue row, a multi-selection, Gallery, a
+1. Build with `IMAGE_TRAIL_ENABLE_INTEROP=1`. Open Transfer & Sync from one
+   Queue row, a multi-selection, Gallery, a
    captured original, and the Queue collection action.
 2. Confirm the entry context and exact total are retained. Until an isolated
    provider and pairing bundle exist, eligibility remains unchecked, all review

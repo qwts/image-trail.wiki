@@ -56,15 +56,14 @@ The automated E2E build adds a generated-only `http://127.0.0.1/*` required host
 
 ## Named permission rationale
 
-| Permission                            | Product use                                                                                                                                                                             |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `activeTab`                           | Temporary access to the current page after an explicit extension gesture.                                                                                                               |
-| `scripting`                           | Inject the content script into that active page.                                                                                                                                        |
-| `storage`                             | Extension-owned settings and the background-owned pCloud connection record.                                                                                                             |
-| `downloads`                           | Export images and encrypted artifacts through Chromium downloads.                                                                                                                       |
-| `identity`                            | Run explicit pCloud and Google Drive OAuth flows selected by the user.                                                                                                                  |
-| `nativeMessaging`                     | Reserved for the optional signed local Overlook/iCloud bridge. The bridge is not release-ready; #608 and #609 must pass or this permission must be removed before Web Store submission. |
-| `declarativeNetRequestWithHostAccess` | Apply short-lived pCloud request-header rules only after pCloud host access is granted.                                                                                                 |
+| Permission                            | Product use                                                                             |
+| ------------------------------------- | --------------------------------------------------------------------------------------- |
+| `activeTab`                           | Temporary access to the current page after an explicit extension gesture.               |
+| `scripting`                           | Inject the content script into that active page.                                        |
+| `storage`                             | Extension-owned settings and the background-owned pCloud connection record.             |
+| `downloads`                           | Export images and encrypted artifacts through Chromium downloads.                       |
+| `identity`                            | Run explicit pCloud and Google Drive OAuth flows selected by the user.                  |
+| `declarativeNetRequestWithHostAccess` | Apply short-lived pCloud request-header rules only after pCloud host access is granted. |
 
 The production manifest contains no remotely hosted script, `eval`-based code
 loader, or required all-sites access. All executable JavaScript ships inside the
@@ -83,9 +82,11 @@ Suggested disclosure:
 - Google Drive connection, when enabled in a release, uses the least-privilege
   `drive.file` boundary so the app can access only files it created or the user
   explicitly selected.
-- The Overlook/iCloud native host is optional and local to macOS. It must accept
-  only the released Image Trail extension origin. As of 2026-07-17 this route is
-  blocked by #608 and #609 and must not be advertised as available.
+- Baseline and release builds omit `nativeMessaging` and hide Transfer & Sync.
+  The permission and workflow are added only to an explicit experimental build
+  with `IMAGE_TRAIL_ENABLE_INTEROP=1`. The optional local Overlook/iCloud host
+  must accept only the released Image Trail extension origin; #590, #608, and
+  #609 remain release blockers before that gate can be enabled for users.
 - Provider uploads contain password-encrypted backup or encrypted interop
   objects, not a plaintext user library.
 
