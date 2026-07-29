@@ -6,7 +6,7 @@ Related Photos issue: qwts/photos#548
 ## Expected Behavior
 
 - Direct `.ts`, `.mts`, and `.m2ts` files and URLs are accepted only after a bounded, signature-first MPEG transport-stream inspection. A suffix or `video/mp2t` declaration alone is not trusted.
-- The initial playable matrix is H.264 video with optional AAC audio. Valid containers with MPEG-2 Video, MP2, or another unapproved stream remain preserved-only and never claim playback.
+- The initial playable matrix is H.264 Constrained Baseline, Baseline, Main, or High video with optional AAC LC audio. Unknown profiles, H.264 High 10/4:2:2/4:4:4, non-LC AAC, MPEG-2 Video, MP2, and other unapproved streams remain preserved-only and never claim playback.
 - Capture stores one exact encrypted original separately from the durable queue record. The authenticated record keeps the safe filename, verified `video/mp2t` MIME type, extension, SHA-256 identity, byte length, dimensions, duration, and bounded stream facts.
 - The probe accepts sustained 188-byte transport packets and 192-byte M2TS packets. PAT, PMT, PCR, H.264 SPS, MPEG-2 sequence headers, and AAC ADTS inspection have fixed packet, byte, stream, metadata, dimension, duration, and file-size limits.
 - Queue, Recall, and Gallery rows use a deterministic inactive SVG poster with codec and duration status. The poster contains no script or external resource.
