@@ -22,6 +22,7 @@ Related Photos issue: qwts/photos#548
 Checked-in fixtures have deterministic SHA-256 identities:
 
 - `supported-h264-aac.mpegts`: `a327f9d90565a7672ce85ac341066e0da7ea89caf9b053c32352ece756dfd754`
+- `supported.m2ts` (deterministic 192-byte packet conversion used by packaged E2E): `da3d70e6479b8ce82d73ffa6b31b930a1555cb1c6e4d523854076ed2fab092d9`
 - `preserved-mpeg2-mp2.mpegts`: `095b7bfb8cfb4f4eaaa37bc7600a5870b3d3a8561769bcbdaa17e6603fb4a756`
 - `truncated-h264-aac.mpegts`: `f9501eddbe99dcb75e6414e32ac4e4b2b59cdc347eaa23b1e5c426507c567b59`
 - `spoofed-jpeg.bin`: `5fefb55d3e27603a91f828fcb10e8529f8cde7ce010c08391ea8b79af72d54bb`
@@ -40,7 +41,7 @@ if rg -n 'nativeMessaging' extension/dist/manifest.json extension/dist; then exi
 
 Expected:
 
-- The focused packaged-extension flow imports the supported fixture from a direct URL and the preserved-only fixture from a local file, proves encrypted-original custody, displays stable posters, exports exact hashes and filenames, and rejects truncated media without changing durable state.
+- The focused packaged-extension flow imports the true 192-byte M2TS fixture from a direct URL and the preserved-only fixture from a local file, proves encrypted-original custody, displays stable posters, exports exact hashes and filenames, and rejects truncated media without changing durable state.
 - The supported preview has native controls, starts paused, reaches playback, exposes a decoded PNG first-frame poster, and reports bounded readiness, pause, completion, or failure status. The MPEG-2 plus MP2 preview remains explicitly preserved-only.
 - Unit and DOM tests cover 188/192-byte cadence, cross-packet PMT reconstruction, PAT/PMT/PCR facts, H.264 and MPEG-2 dimensions and frame rate, H.264/AAC/MPEG-2 profiles, known hashes, fetch and data-URL limits, transactional rollback, encrypted retrieval, static posters, downloads, backups, and Photos-compatible metadata.
 - The supported fixture reports H.264 Constrained Baseline plus AAC LC, 64 by 64 coded and display dimensions, and 15 frames per second. The preserved-only fixture reports MPEG-2 Main plus MP2 with the same dimensions and frame rate.
