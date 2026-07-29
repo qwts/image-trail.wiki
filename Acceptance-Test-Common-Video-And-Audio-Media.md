@@ -5,7 +5,7 @@ Related Photos issue: qwts/photos#549
 
 ## Expected Behavior
 
-- MP4/M4V/M4A, MOV/QuickTime, WebM, Matroska, AVI, MPEG Program Stream, and raw MPEG Layer II audio are accepted only after bounded signature-first inspection. A suffix or declared MIME type never establishes trust.
+- MP4/M4V/M4A, MOV/QuickTime, WebM, Matroska, AVI, MPEG Program Stream, and raw MPEG Layer II/III audio are accepted only after bounded signature-first inspection. A suffix or declared MIME type never establishes trust.
 - The probe records bounded container, stream, codec, profile, level, bit-depth, channel, sample-rate, language, duration, coded/display dimensions, rotation, frame-rate/VFR, audio-presence, and HDR transfer facts when the container safely exposes them.
 - Capture stores the exact original bytes in the encrypted original store. Durable queue records retain only authenticated custody metadata and a deterministic inert SVG poster; media data URLs never enter queue or recent metadata.
 - Native preview capability is derived from the current browser every time and is never persisted or transferred as truth. MP4/MOV H.264, HEVC, or ProRes and WebM VP8/VP9/AV1 candidates use native controls only when `canPlayType` accepts the exact MIME/codec tuple.
@@ -23,12 +23,14 @@ The synthetic FFmpeg fixture corpus is bit-exact across regeneration:
 
 - `h264-aac.mp4`: `255d0bf97174c3be46680efa94e9fc5a0fc22509c94cf7e92e805bd013eca020`
 - `iphone-rotated.mov`: `9e7eda91717cc4c8c304974975e189d081257ed8df53e6601d5212d700339cf2`
+- `iphone-slow-motion-vfr.mp4`: `a1121f3cf00078c6c5a7019b439a78515fdf92e1f08ff0d9ff3be2a64e9e4316`
 - `iphone-hevc-main10-hdr.mov`: `6e75d7664ba9c6d7123813fa9dbdc015a32948d68dc9d86b2deaa745ac7b8390`
 - `prores-pcm.mov`: `8aa692fbe3501faeb445a525c128f6b69ad1997c2cbca71f3958ebfacd99e069`
 - `vp9-opus.webm`: `4a8c4a40b6283e06510e062b88e75fc09fd5adeec1ff773ffd3bd7ed1c89e819`
 - `h264-aac.mkv`: `20373b49b438841a6a54964e4bb4a2a70df9f25b1b5146e0ece8afd15d29bb67`
 - `mpeg4-mp3.avi`: `edff26feba6f40509d808778cdbe7aa8b77ff7a857f5ed52c739fc0188b26731`
 - `mpeg2-mp2.mpg`: `f5867a92ba980288d15ee08d3a210fef9c9b82a22a22c853d1c2771057889ae7`
+- `mpeg1-mp3.mpg`: `894bd1f3f57deb7927fc356faf82094e4b9b9622e10ec27048a6cd7a74eda9e0`
 - `audio-only.mp2`: `bdb86d88f9a86682178857e90c64327b041ff2e8a58a05fd20022741c5c38cf3`
 - `truncated.mp4` and `spoofed.mp4`: malformed negative fixtures
 
@@ -47,7 +49,7 @@ Expected:
 
 - The focused packaged-extension flow imports MP4, Matroska, MP2, and WebM from local files and a direct URL; proves encrypted custody, stable inert posters, authenticated extension labels, exact MP4 export, and atomic truncated/spoofed rejection.
 - WebM preview has focusable native controls, starts paused, decodes, captures one PNG first-frame poster, plays only after activation, and reports pause/completion. Matroska and MP2 remain explicitly preserved-only.
-- Unit and DOM tests cover every checked-in container and codec, exact hashes, rotation, HEVC Main 10/PQ, ProRes, signature correction, bounds, encrypted retrieval, transaction rollback, posters, native/preserved preview paths, backup/restore, and strict interop metadata.
+- Unit and DOM tests cover every checked-in container and codec, exact hashes, rotation, variable frame rate, MPEG-1/MP3, HEVC Main 10/PQ, ProRes, signature correction, bounds, encrypted retrieval, transaction rollback, posters, native/preserved preview paths, backup/restore, and strict interop metadata.
 - The full Playwright gate passes with baseline interoperability disabled, and the release scan produces no match.
 
 ## Manual Check
@@ -55,7 +57,7 @@ Expected:
 1. Build the release package with `npm run build:release`, then inspect source and built manifests.
    Expected: `nativeMessaging` is absent from `permissions` and `optional_permissions`, and Transfer & Sync is absent.
 2. Load the unpacked release and unlock encrypted originals.
-3. Import representative iPhone H.264 and HEVC MOV files, ProRes MOV, MP4, WebM, MKV, AVI, MPEG-PS, and MP2 from local files. Import one direct HTTPS source after the intentional origin-permission prompt.
+3. Import representative iPhone H.264, slow-motion VFR, and HEVC MOV/MP4 files, ProRes MOV, WebM, MKV, AVI, MPEG-1/MP3, MPEG-2/MP2, and raw MP2 from local files. Import one direct HTTPS source after the intentional origin-permission prompt.
    Expected: each valid source creates one durable row with a stable poster, verified label, dimensions when available, and stored-original indicator.
 4. Observe Queue, Recall, and Gallery for at least 10 seconds.
    Expected: no media autoplays or flickers; selected and stored-original states remain distinct.
