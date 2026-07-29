@@ -21,6 +21,7 @@ Product capability matrices:
 | `docs/acceptance-tests/gallery-design-system.md`                       | [Gallery Design System](Acceptance-Test-Gallery-Design-System)                                                   |
 | `docs/acceptance-tests/gallery-albums.md`                              | [Gallery Albums](Acceptance-Test-Gallery-Albums)                                                                 |
 | GIF and WebP media                                                     | [GIF and WebP Media](Acceptance-Test-GIF-And-WebP-Media)                                                         |
+| MPEG-TS media                                                          | [MPEG-TS Media](Acceptance-Test-MPEG-TS-Media)                                                                   |
 | `docs/acceptance-tests/grab-mode-strategies.md`                        | [Grab Mode Strategies](Acceptance-Test-Grab-Mode-Strategies)                                                     |
 | `docs/acceptance-tests/host-image-projection-ownership.md`             | [Host Image Projection Ownership](Acceptance-Test-Host-Image-Projection-Ownership)                               |
 | `docs/acceptance-tests/key-backup-restore.md`                          | [Key Backup Restore](Acceptance-Test-Key-Backup-Restore)                                                         |
