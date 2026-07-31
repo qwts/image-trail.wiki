@@ -6,12 +6,13 @@ creates or updates one ready version PR that consumes accumulated changesets,
 updates the changelog, and synchronizes every committed version artifact.
 
 Merging a version PR is the release-cut action. The version-cut workflow detects
-that synchronized version advance, creates the matching tag, and explicitly
-dispatches the Release workflow. Release then validates the tagged source, builds
-a Chrome Web Store-compatible ZIP, and publishes the ZIP plus its SHA-256
-checksum on a GitHub Release. Chrome Web Store upload and publication follow the
-release-readiness checks without a separate approval gate. They remain manual
-operations until dedicated automation has store credentials.
+that synchronized version advance and creates the matching tag as
+`chores-dumb[bot]`. The tag push starts the Release workflow, which validates the
+tagged source, builds a Chrome Web Store-compatible ZIP, and publishes the ZIP
+plus its SHA-256 checksum on a GitHub Release as the same bot. Chrome Web Store
+upload and publication follow the release-readiness checks without a separate
+approval gate. They remain manual operations until dedicated automation has
+store credentials.
 
 ## Version policy
 
@@ -107,33 +108,43 @@ runners.
 
 ## Version-cut workflow
 
-Every push to `main` runs `.github/workflows/version-cut.yml`. Its two jobs own
-separate halves of the release lifecycle.
+Every push to `main` runs `.github/workflows/version-cut.yml`. Its prepare,
+publish, and tag jobs keep dependency execution separate from repository
+credentials while owning the two halves of the release lifecycle.
 
 While changesets are pending, the version-PR job:
 
-1. `changesets/action` finds accumulated changesets.
-2. It runs `npm run changeset:version`.
-3. Changesets updates `package.json` and `CHANGELOG.md` and consumes the entries.
-4. `scripts/sync-manifest-version.mjs` validates the new Chrome-compatible
+1. A read-only dependency job finds accumulated changesets and runs
+   `npm run changeset:version`.
+2. Changesets updates `package.json` and `CHANGELOG.md` and consumes the entries.
+3. `scripts/sync-manifest-version.mjs` validates the new Chrome-compatible
    version and copies it to `extension/manifest.json` plus both root
    `package-lock.json` version fields.
-5. The action creates or updates one ready PR titled
-   `chore: version Image Trail`.
-6. Because a PR updated with `GITHUB_TOKEN` does not emit a normal
-   `pull_request` workflow run, it explicitly dispatches `ci.yml` onto
-   `changeset-release/main`. That dispatch runs the full CI and E2E gates.
+4. The job validates and uploads the generated version patch without carrying
+   repository write credentials.
+5. A clean publishing job mints a short-lived `chores-dumb[bot]` installation
+   token, verifies that at most one open same-repository
+   `changeset-release/main` → `main` PR exists, and force-pushes the rolling
+   branch.
+6. It creates or refreshes the ready PR titled
+   `chore: version Image Trail`. The App-authored PR emits ordinary
+   `pull_request` CI and E2E runs.
 
-The version-PR job has no publish command and does not approve or merge the PR.
-Ordinary merges only refresh this rolling PR; they do not cut releases because
-the committed package version did not change.
+The exact same-repository head and base are the trust boundary. The workflow
+does not restrict refreshes based on the existing PR author. App-token minting
+is mandatory and fails closed before the branch or PR write; the human
+`RELEASE_TOKEN` and the Actions `GITHUB_TOKEN` are not write fallbacks.
+
+The version-PR path does not publish a product release, approve the PR, or merge
+it. Ordinary merges only refresh this rolling PR; they do not cut releases
+because the committed package version did not change.
 
 After the version PR merges, the tag job sees a changed `package.json` version
 with no pending changesets. It verifies that package, manifest, and lockfile
-versions match, creates `v<version>`, and dispatches `.github/workflows/release.yml`
-from `main` with that existing tag as input. A tag pushed by `GITHUB_TOKEN` cannot
-trigger another workflow, so the explicit dispatch is required rather than a
-redundant manual release step.
+versions match, mints a new `chores-dumb[bot]` installation token, and pushes
+`v<version>`. That App-authored tag push starts `.github/workflows/release.yml`
+directly. Release mints its own `chores-dumb[bot]` token to create or refresh the
+GitHub Release assets.
 
 ## Reviewing and merging a version PR
 
@@ -155,7 +166,7 @@ Preferred flow:
 
 1. Merge the ready version PR.
 2. The `Version cut` workflow verifies the fresh synchronized version and absence
-   of pending changesets, creates `v0.2.4`, and dispatches `Release`.
+   of pending changesets and creates `v0.2.4` as `chores-dumb[bot]`.
 3. `Release` checks out that tag, verifies its commit belongs to `main`, runs
    `npm run ci`, builds the package, and creates or refreshes the GitHub Release.
 4. Verify the run, downloadable ZIP, and adjacent checksum before distribution.
@@ -163,9 +174,16 @@ Preferred flow:
 Manual recovery for an existing tag uses **Actions → Release → Run workflow**
 from `main` with the full tag, including the `v` prefix. Recovery does not create
 a tag and Release still checks out the supplied tag rather than the dispatching
-branch. Use **Actions → Version cut → Run workflow** when the synchronized current
-version was never tagged; its recovery path creates the missing tag and dispatches
-Release.
+branch. To recover a missing rolling PR or a synchronized current version that
+was never tagged, send the `version-cut-recovery` repository dispatch after the
+`chores-dumb[bot]` App secrets are available. The workflow recreates or refreshes
+the rolling PR, or creates the missing tag; if the tag already exists without a
+release, it dispatches Release with that tag.
+
+```sh
+gh api --method POST repos/qwts/image-trail/dispatches \
+  -f event_type=version-cut-recovery
+```
 
 The human-tag fallback is:
 
