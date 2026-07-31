@@ -43,6 +43,7 @@ Product capability matrices:
 | `docs/acceptance-tests/storybook-ui-review.md`                         | [Storybook UI Review](Acceptance-Test-Storybook-UI-Review)                                                       |
 | `docs/acceptance-tests/target-picker-captures-only-selected-image.md`  | [Target Picker Captures Only The Selected Image](Acceptance-Test-Target-Picker-Captures-Only-The-Selected-Image) |
 | `docs/acceptance-tests/third-party-cdn-permission-flow.md`             | [Third-Party CDN Permission Flow](Acceptance-Test-Third-Party-CDN-Permission-Flow)                               |
+| Trusted privileged activation                                          | [Trusted Privileged Activation](Acceptance-Test-Trusted-Privileged-Activation)                                   |
 | `docs/acceptance-tests/url-review-status-import-export.md`             | [URL Review Status Import/Export](Acceptance-Test-URL-Review-Status-Import-Export)                               |
 | `docs/acceptance-tests/url-template-learning.md`                       | [URL Template Learning](Acceptance-Test-URL-Template-Learning)                                                   |
 | Workspace rails cross-site safety                                      | [Workspace Rails Cross-Site Safety](Acceptance-Test-Workspace-Rails-Cross-Site-Safety)                           |
