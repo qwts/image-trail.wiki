@@ -13,8 +13,10 @@ Purpose: verify that recent history stays transient while the extension-owned se
 - Overflow behavior is explicit:
   - `Drop oldest` removes overflow rows from transient session recents.
   - `Keep hidden this session` keeps overflow rows only in browser-session storage, hides rows after the visible limit, and drops rows past `Max kept recents`.
+  - `Auto-pin overflow` is opt-in and sends each overflow row through the normal durable pin-save path. It follows the encrypted-pin preference and its locked plaintext fallback, never captures original bytes, and retains a row in session storage when the durable save fails.
+- Auto-pin does not re-save an already durable URL, so recognizing an existing pin must not change queue order or reseal metadata.
 - `Review recent session` temporarily reveals retained overflow up to `Max kept recents`. `Finish review` returns to the configured visible limit. Review mode is not a persisted setting.
-- Pinning, bookmarking, and captured-original semantics remain separate from recents retention.
+- Pinning, bookmarking, and captured-original semantics remain separate from recents retention except for the explicit `Auto-pin overflow` promotion policy; promotion creates only the durable pin, never a captured original.
 
 ## Manual Acceptance
 
@@ -33,16 +35,22 @@ Purpose: verify that recent history stays transient while the extension-owned se
 13. Navigate to another site and verify the same setting value applies there and review mode is no longer active.
 14. Stop or idle out the extension service worker, reopen the panel, and verify
     the retained Recents and their order are unchanged.
-15. End the browser session, start a new one, and verify Recents are empty while
+15. Choose `Auto-pin overflow`, set `Visible recents` lower than `Max kept recents`, and add enough new images to overflow the visible limit.
+16. Verify the oldest overflow row leaves Recents and appears at the Queue front as a durable pin. Verify it has no stored-original indicator and still offers the explicit `Capture` action.
+17. Repeat once with encrypted pin saves preferred and unlocked, then once with plaintext preferred. Verify the resulting pin storage follows that preference. Lock encrypted pin storage while encrypted saves remain preferred and verify the fallback status truthfully reports a plaintext save.
+18. Make durable saving fail, add another overflow row, and verify the row remains available in the browser-session Recents store for retry rather than being dropped.
+19. Pin a URL normally, note its Queue position and metadata, then make the same URL an auto-pin overflow candidate. Verify it is removed from Recents without being re-saved, reordered, or resealed.
+20. End the browser session, start a new one, and verify Recents are empty while
     durable pins/bookmarks/originals remain.
 
 ## Expected Result
 
 - Recents remain site-scoped transient rows.
 - The visible and max kept settings are extension-owned and apply consistently across sites.
-- Overflow rows are either dropped or hidden in-session according to the selected setting.
+- Overflow rows are dropped, hidden in-session, or explicitly promoted to durable pins according to the selected setting.
 - Hidden rows kept for the current session can be reviewed without an extension reload, up to the max kept setting, and `Finish review` restores the visible limit.
 - Session review neither changes retention settings nor creates durable queue, Recall, or original records.
+- Auto-pin uses the normal durable save preference and locked fallback, never captures original bytes, retains failed promotions in session, and leaves existing durable queue order unchanged.
 - Service-worker suspension does not end the browser session or clear Recents.
 - A new browser session starts with no Recents.
-- Durable pins/bookmarks/originals are not created or deleted by changing recents retention.
+- Durable pins are created only by the explicit auto-pin policy; captured originals are never created or deleted by changing recents retention.
