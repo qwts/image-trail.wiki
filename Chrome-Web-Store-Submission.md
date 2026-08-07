@@ -2,7 +2,7 @@
 
 Issue: #502  
 Parent release gate: #14  
-Last reviewed: 2026-07-17
+Last reviewed: 2026-08-07
 
 This is the canonical Chrome Web Store dashboard copy, asset inventory,
 reviewer path, and owner-only submission checklist. It is intentionally more
@@ -11,16 +11,23 @@ ships in the exact upload package.
 
 ## Listing fields
 
-| Dashboard field | Submission value                                                                                               |
-| --------------- | -------------------------------------------------------------------------------------------------------------- |
-| Name            | Image Trail                                                                                                    |
-| Summary         | Turn image URL patterns into navigable trails, durable galleries, encrypted captures, and recoverable backups. |
-| Category        | Photos                                                                                                         |
-| Language        | English                                                                                                        |
-| Mature content  | No                                                                                                             |
-| Homepage        | https://github.com/qwts/image-trail                                                                            |
-| Support         | https://github.com/qwts/image-trail/issues                                                                     |
-| Privacy policy  | https://github.com/qwts/image-trail/wiki/Privacy-And-Permissions-Review                                        |
+| Dashboard field   | Submission value                                                                                               |
+| ----------------- | -------------------------------------------------------------------------------------------------------------- |
+| Name              | Image Trail                                                                                                    |
+| Summary           | Turn image URL patterns into navigable trails, durable galleries, encrypted captures, and recoverable backups. |
+| Category          | Photos                                                                                                         |
+| Language          | English                                                                                                        |
+| Mature content    | No                                                                                                             |
+| Homepage          | https://github.com/qwts/image-trail                                                                            |
+| Support           | https://github.com/qwts/image-trail/issues                                                                     |
+| Privacy policy    | https://github.com/qwts/image-trail/wiki/Privacy-And-Permissions-Review                                        |
+| Promotional video | Not supplied. There is no audited promotional video for v0.26.6.                                               |
+
+The official listing guidance was re-audited on 2026-08-07. It describes a
+YouTube promotional video among the listing information to provide, while the
+asset guidance treats video as optional promotional media. If the live
+dashboard requires a video, stop and file a focused blocker instead of
+improvising an unaudited product claim.
 
 ### Single purpose
 
@@ -119,8 +126,8 @@ the internal acceptance path.
 
 ## Exact upload package
 
-Do not upload an arbitrary local `extension/dist` directory. Record all of the
-following after the final release commit is on `main`:
+Do not upload an arbitrary local `extension/dist` directory. The published
+v0.26.6 release is the audited upload candidate. The evidence records:
 
 - Git commit and release tag;
 - release ZIP filename and public release URL;
@@ -128,13 +135,20 @@ following after the final release commit is on `main`:
 - manifest version inside the ZIP;
 - successful `npm run ci`, `npm run test:e2e:release`, and release artifact audit.
 
-The exact upload row remains intentionally blank until the store-assets PR is
-merged and the final release package is produced. #502 must not close before the
-row is filled.
+| Commit/tag                                                                                                                                                                                                | ZIP                                                                                                                | SHA-256                                                            | Manifest version |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | ---------------- |
+| [`6fbd99522e1e9541620780df9cbeadde06db3a47`](https://github.com/qwts/image-trail/commit/6fbd99522e1e9541620780df9cbeadde06db3a47) / [`v0.26.6`](https://github.com/qwts/image-trail/releases/tag/v0.26.6) | [`image-trail-v0.26.6.zip`](https://github.com/qwts/image-trail/releases/download/v0.26.6/image-trail-v0.26.6.zip) | `8fc3454bd65302933e3f4cb4b82c4bf78ae2f904b93e691ef9ee8fc15fdb388e` | `0.26.6`         |
 
-| Commit/tag                  | ZIP     | SHA-256 | Manifest version |
-| --------------------------- | ------- | ------- | ---------------- |
-| Pending final release build | Pending | Pending | Pending          |
+The release `SHA256SUMS` verifies the downloaded ZIP. Its manifest requests
+`activeTab`, `scripting`, `downloads`, `identity`, `storage`, and
+`declarativeNetRequestWithHostAccess`, plus optional HTTP/HTTPS host access. A
+scan of the entire extracted package found no `nativeMessaging` occurrence.
+The exact [CI](https://github.com/qwts/image-trail/actions/runs/31051521404),
+[version-cut](https://github.com/qwts/image-trail/actions/runs/31051521263), and
+[release](https://github.com/qwts/image-trail/actions/runs/31051828001) workflows
+all succeeded. The repository evidence lock records the ZIP size, package and
+asset hashes, manifest snapshot, and workflow URLs in
+[`store-assets/submission-v0.26.6.json`](https://github.com/qwts/image-trail/blob/main/store-assets/submission-v0.26.6.json).
 
 ## Pre-submission checklist
 
@@ -147,17 +161,18 @@ row is filled.
 - [x] Data categories, limited-use statement, and remote-code declaration documented.
 - [x] Reviewer path requires no publisher/private credentials.
 - [x] Remove `nativeMessaging` and unfinished Transfer & Sync from the baseline release.
-- [ ] Fill the exact upload-package row from the final release.
-- [ ] Recheck this copy against the final manifest and release behavior.
+- [x] Fill the exact upload-package row from the final release.
+- [x] Recheck this copy against the final manifest and release behavior.
 
 ## Owner-only dashboard steps
 
 1. Create or open the Chrome Web Store draft and upload only the exact package above.
 2. Enter the listing and privacy values from this page without broadening any claim.
 3. Upload the three versioned assets and verify Chrome did not crop the icon/tile unexpectedly.
-4. Complete account, trader, distribution, pricing, and region fields according to the owner's current legal choices.
-5. Preview every locale and the privacy disclosure.
-6. Save the draft, download or screenshot the dashboard summary for release evidence, and submit for review.
+4. If the live dashboard requires a promotional video, stop and file a focused blocker; do not invent one during submission.
+5. Complete account, trader, distribution, pricing, and region fields according to the owner's current legal choices.
+6. Preview every locale and the privacy disclosure.
+7. Save the draft, download or screenshot the dashboard summary for release evidence, and submit for review.
 
 Uploading, entering owner/legal declarations, and clicking **Submit for review**
 are owner-only operations and are outside #502's implementation scope.

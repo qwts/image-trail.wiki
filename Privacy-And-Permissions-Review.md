@@ -2,6 +2,8 @@
 
 Issues: #57, #14, #502, #560, #590, #608, #609
 
+Last reviewed: 2026-08-07
+
 This page is Image Trail's public privacy policy and permission rationale. Image
 Trail is a user-invoked browser extension for inspecting image URL patterns,
 navigating related images, and keeping optional local pins, encrypted captures,
@@ -103,6 +105,7 @@ Suggested disclosure:
 
 ## Verification
 
+- The audited v0.26.6 upload candidate is pinned in the [Chrome Web Store Submission](Chrome-Web-Store-Submission) exact-package row and repository `store-assets/submission-v0.26.6.json`; its extracted baseline manifest omits `nativeMessaging`.
 - `tests/manifest-commands.test.ts` guards the absence of required all-sites access and static injection.
 - `tests/permissions.test.ts` guards exact origin patterns and fail-closed browser API behavior.
 - `tests/pcloud-permissions.test.ts` guards the narrow pCloud request and denial boundary.
