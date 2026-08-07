@@ -1,7 +1,7 @@
-# Common Video and Audio Media
+# Acceptance Test: Common Video And Audio Media
 
-Issue: #679  
-Related Photos issue: qwts/photos#549
+Issue: [#679](https://github.com/qwts/image-trail/issues/679)  
+Related Photos issue: [qwts/photos#549](https://github.com/qwts/photos/issues/549)
 
 ## Expected Behavior
 
@@ -16,6 +16,10 @@ Related Photos issue: qwts/photos#549
 - The additive Photos interoperability media block preserves portable facts but excludes device playability. Inbound metadata must agree on media kind, MIME type, container, extension, and bounds before it can enrich an authenticated original.
 - Transcoding, editing, DRM, streaming playlists, list autoplay, and codec installation are out of scope.
 - Interoperability remains experimental and opt-in. Source, baseline, and release manifests contain no `nativeMessaging`; only `IMAGE_TRAIL_ENABLE_INTEROP=1` may add it.
+
+## Current-Stack Revalidation
+
+The recovered implementation was replayed onto the current stacked source on 2026-08-07 without reviving its obsolete prerequisite merges. The current guarded unit/DOM suite passes with 441 DOM tests, including the complete deterministic signature, custody, preview, backup, and interop matrix. Typecheck, formatting, version policy, dependency/cycle/dead-code checks, size ratchets, and 99.82% strict type coverage also pass. Packaged Chromium, Storybook, coverage, release-artifact, and exact-permission evidence remains an exact-head CI gate before the PR can leave draft.
 
 ## Packaged Automated Evidence
 
