@@ -1,5 +1,7 @@
 # Overlook Transfer and Sync UI
 
+Last reviewed: 2026-08-07
+
 ## Purpose
 
 Verify that Image Trail exposes one compact, truthful workflow for Move to
@@ -13,7 +15,9 @@ detached-workspace state.
   runtime. The same spec retains an explicitly enabled experimental path.
 - `tests/dom/interop-workflow-view.test.ts` covers exact review and custody
   counts, provider and pairing gating, apply-to-all conflict intent, and the
-  opaque locked surface.
+  opaque locked surface. It also mounts a production-style closed Shadow DOM
+  and proves the opener roots the workflow inside the extension panel rather
+  than the host page body.
 - `extension/src/ui/components/interop-workflow-view.stories.ts` covers review,
   conflicts, transferring, paused, awaiting acknowledgement, partial failure,
   completion, disconnected provider, narrow, keyboard, and locked states.
@@ -33,19 +37,23 @@ evidence.
 1. Build with `IMAGE_TRAIL_ENABLE_INTEROP=1`. Open Transfer & Sync from one
    Queue row, a multi-selection, Gallery, a
    captured original, and the Queue collection action.
-2. Confirm the entry context and exact total are retained. Until an isolated
+2. In the in-page production panel, confirm the workflow is visible and styled
+   inside the panel. Inspect the host page and confirm its `document.body` did
+   not gain an `.image-trail-interop-scrim` child. Close the workflow and
+   confirm focus returns to the invoking control.
+3. Confirm the entry context and exact total are retained. Until an isolated
    provider and pairing bundle exist, eligibility remains unchecked, all review
    and acknowledgement counts remain zero, and Start stays disabled.
-3. In Storybook, exercise Move and Sync, every review category, all three
+4. In Storybook, exercise Move and Sync, every review category, all three
    conflict choices, Apply to all, pause, cancel, resume, reconnect, disconnect,
    partial failure, awaiting acknowledgement, and completion.
-4. Confirm progress always displays processed, acknowledged, and finalized
+5. Confirm progress always displays processed, acknowledged, and finalized
    counts separately. Metadata-only and unavailable originals must never be
    described as verified originals.
-5. Repeat in a narrow panel and a detached Queue window. Close the workflow and
+6. Repeat in a narrow panel and a detached Queue window. Close the workflow and
    confirm Queue order, selection, Gallery context, scroll, and window geometry
    did not change.
-6. Lock Image Trail while protected content exists. The workflow must render
+7. Lock Image Trail while protected content exists. The workflow must render
    only the lock explanation and Close action: no rows, thumbnails, names,
    counts, conflicts, or provider details may exist beneath or inside it.
 
