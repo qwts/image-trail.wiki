@@ -12,7 +12,7 @@ Verify that Image Trail can remember a conservative, exact-host Grab preference 
 - A rule matches one normalized hostname only. It does not match parent domains, subdomains, paths, ports, or wildcard patterns.
 - `Pin metadata only` retains the conservative behavior explicitly.
 - `Pin + capture encrypted original` still requires an explicit Grab Mode click. It pins the durable Queue row first and only then sends the image through the existing encrypted-original capture flow.
-- Explicit Pin and Capture controls keep their existing meanings.
+- The default Capture action and its Shift-modified Pin state keep their existing meanings.
 - A capture failure, locked key, or denied permission leaves the durable pin intact and reports the existing honest capture recovery state.
 - A successful capture links the separately stored encrypted original to the Queue record without changing `queueUpdatedAt` merely for the metadata refresh.
 - The follow-on Recent is transient session state. The rule is extension-owned local settings state and never uses host-page `localStorage`.
