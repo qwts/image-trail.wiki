@@ -1,6 +1,6 @@
 # Overlook Transfer and Sync UI
 
-Last reviewed: 2026-08-07
+Last reviewed: 2026-08-30
 
 ## Purpose
 
@@ -11,8 +11,17 @@ detached-workspace state.
 ## Automated evidence
 
 - `tests/e2e/interop-ui.spec.ts` proves the baseline package omits
-  `nativeMessaging`, the Queue and Gallery entry points, and the active interop
-  runtime. The same spec retains an explicitly enabled experimental path.
+  `nativeMessaging`, the live-local Chromium probe, the Queue and Gallery entry
+  points, and the active interop runtime. The same spec retains an explicitly
+  enabled experimental path that injects fake Native Messaging and WebSocket
+  boundaries inside the service worker and verifies redemption, reviewed open,
+  encrypted-object acknowledgement, exact progress, heartbeat, and close.
+- `tests/interop-live-local.test.ts` covers strict schema-v2 bootstrap,
+  released-extension and pairing authority, exact loopback endpoint and
+  protocol, ready/not-running/missing-host/locked/incompatible/unavailable and
+  expired/rejected states, ciphertext frame and in-flight bounds, checksums,
+  one/many-object acknowledgement flow, cancellation, and fresh-bootstrap
+  reconnect after worker loss.
 - `tests/dom/interop-workflow-view.test.ts` covers exact review and custody
   counts, provider and pairing gating, apply-to-all conflict intent, and the
   opaque locked surface. It also mounts a production-style closed Shadow DOM
@@ -56,6 +65,23 @@ evidence.
 7. Lock Image Trail while protected content exists. The workflow must render
    only the lock explanation and Close action: no rows, thumbnails, names,
    counts, conflicts, or provider details may exist beneath or inside it.
+8. With the signed Overlook build running and an existing pairing, start a local
+   Move. Confirm only the released Image Trail extension reaches
+   `com.qwts.overlook.interop`; the returned endpoint is the exact
+   `127.0.0.1` session URL, and the WebSocket advertises
+   `overlook.interop.v1`. Stop Overlook, lock it, expire a capability, and reject
+   the extension Origin in turn; confirm the runtime reports a truthful
+   unavailable, locked, capability-rejected, or origin-rejected state without
+   silently choosing a cloud provider.
+9. Transfer one object and then enough objects to exercise the negotiated byte
+   window. Confirm progress distinguishes sent from durably acknowledged bytes,
+   checksum corruption and oversized frames fail closed, cancellation pauses
+   without source deletion, and a browser sleep or service-worker restart uses
+   a new native bootstrap before resuming the durable journal.
+10. Inspect the host page DOM, content messages, extension storage, service
+    worker logs, and Overlook logs. No capability secret, plaintext original,
+    filename, or ciphertext payload may appear there; only encrypted objects
+    cross the background-owned WebSocket.
 
 ## Live-provider boundary
 

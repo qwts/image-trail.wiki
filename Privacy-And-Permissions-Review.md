@@ -1,8 +1,8 @@
 # Privacy And Permissions Review
 
-Issues: #57, #14, #502, #560, #590, #608, #609
+Issues: #57, #14, #502, #560, #590, #608, #609, #675
 
-Last reviewed: 2026-08-07
+Last reviewed: 2026-08-30
 
 This page is Image Trail's public privacy policy and permission rationale. Image
 Trail is a user-invoked browser extension for inspecting image URL patterns,
@@ -66,6 +66,7 @@ The automated E2E build adds a generated-only `http://127.0.0.1/*` required host
 | `downloads`                           | Export images and encrypted artifacts through Chromium downloads.                       |
 | `identity`                            | Run explicit pCloud and Google Drive OAuth flows selected by the user.                  |
 | `declarativeNetRequestWithHostAccess` | Apply short-lived pCloud request-header rules only after pCloud host access is granted. |
+| `nativeMessaging`                     | In experimental builds only, ask the signed Overlook host for a one-use, loopback-only local-session capability. |
 
 The production manifest contains no remotely hosted script, `eval`-based code
 loader, or required all-sites access. All executable JavaScript ships inside the
@@ -86,9 +87,22 @@ Suggested disclosure:
   explicitly selected.
 - Baseline and release builds omit `nativeMessaging` and hide Transfer & Sync.
   The permission and workflow are added only to an explicit experimental build
-  with `IMAGE_TRAIL_ENABLE_INTEROP=1`. The optional local Overlook/iCloud host
-  must accept only the released Image Trail extension origin; #590, #608, and
-  #609 remain release blockers before that gate can be enabled for users.
+  with `IMAGE_TRAIL_ENABLE_INTEROP=1`. The permission does not let Image Trail
+  enumerate or invoke arbitrary native applications: the background worker
+  addresses only the signed `com.qwts.overlook.interop` host. Its live-local
+  bootstrap accepts only the released Image Trail extension identity and a
+  previously paired operation, then returns one capability for an exact
+  `ws://127.0.0.1:<port>/session/<uuid>` endpoint. The capability expires within
+  15 seconds, is redeemed as the first WebSocket frame, and is never written to
+  extension storage, sent to a content script or host page, or logged.
+- Live-local data frames contain only the existing encrypted interoperability
+  objects. The service worker enforces the 64 KiB control-frame, 4 MiB
+  ciphertext-frame, and negotiated 8 MiB in-flight ceilings; complete objects
+  are checksum-verified before durable acknowledgement. Browser sleep, worker
+  suspension, disconnect, or cancellation discards the socket authority and
+  requires a fresh native bootstrap while the durable encrypted journal remains
+  paused. #590, #608, and #609 remain release blockers before the experimental
+  gate can be enabled for users.
 - Provider uploads contain password-encrypted backup or encrypted interop
   objects, not a plaintext user library.
 
@@ -109,6 +123,13 @@ Suggested disclosure:
 - `tests/manifest-commands.test.ts` guards the absence of required all-sites access and static injection.
 - `tests/permissions.test.ts` guards exact origin patterns and fail-closed browser API behavior.
 - `tests/pcloud-permissions.test.ts` guards the narrow pCloud request and denial boundary.
+- `tests/interop-live-local.test.ts` guards strict bootstrap authority, exact
+  loopback endpoints, capability expiry and replay failure, bounded encrypted
+  framing, acknowledgement backpressure, cancellation, heartbeat, and
+  fresh-bootstrap reconnect.
+- `tests/e2e/interop-ui.spec.ts` proves the live-local probe is absent from the
+  baseline package and exercises the injected native/socket seam only in an
+  explicit experimental Chromium test build.
 - `tests/e2e/extension-smoke.spec.ts` exercises on-demand injection with only the generated local fixture grant.
 - [Third-Party CDN Permission Flow](Acceptance-Test-Third-Party-CDN-Permission-Flow) covers live capture approval, denial, and retry.
 - [pCloud Provider Boundary](Acceptance-Test-pCloud-Provider-Boundary) covers the pCloud grant before OAuth.
